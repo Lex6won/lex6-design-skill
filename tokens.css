@@ -61,8 +61,8 @@
   --line-inverse: rgba(186, 192, 239, 0.12);
 
   --accent: #0084bb;             /* 혁신 하늘 원색: 체크·스위치·진행률·선택 테두리·초점 */
-  --accent-strong: #0077a8;      /* 흰 글자가 올라가는 바탕: 주요 버튼·선택한 날짜 */
-  --accent-hover: #00658f;
+  --accent-strong: #0084bb;      /* 주요 버튼·선택한 날짜 바탕 = 혁신 하늘 원색(사용자 결정 2026-12-05, 흰 글자 4.18:1이라 버튼 글자는 굵게) */
+  --accent-hover: #0077a8;       /* 누를 때 한 단계 진하게 */
   --accent-soft: #e8f4f9;        /* 배지·선택 배경 */
   --accent-soft-fg: #00658f;     /* 옅은 바탕 위 글자 5.75:1 */
 
@@ -209,7 +209,7 @@
     --text-accent: #3eb0e0; --text-inverse: #f2f4fa; --text-inverse-2: #979fb9;
     --line: rgba(186, 192, 239, 0.10); --line-strong: rgba(185, 201, 247, 0.20);
     --line-dashed: rgba(185, 201, 247, 0.16); --line-inverse: rgba(186, 192, 239, 0.12);
-    --accent: #0084bb; --accent-strong: #0077a8; --accent-hover: #00658f; --accent-soft: rgba(0, 132, 187, 0.20); --accent-soft-fg: #8fd0ee;
+    --accent: #0084bb; --accent-strong: #0084bb; --accent-hover: #0077a8; --accent-soft: rgba(0, 132, 187, 0.20); --accent-soft-fg: #8fd0ee;
     --success: #6bb92d; --success-soft: rgba(107, 185, 45, 0.16);
     --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.14);
     --danger: #fb7185;  --danger-soft: rgba(251, 113, 133, 0.14);
@@ -229,7 +229,7 @@
   --text-accent: #3eb0e0; --text-inverse: #f2f4fa; --text-inverse-2: #979fb9;
   --line: rgba(186, 192, 239, 0.10); --line-strong: rgba(185, 201, 247, 0.20);
   --line-dashed: rgba(185, 201, 247, 0.16); --line-inverse: rgba(186, 192, 239, 0.12);
-  --accent: #0084bb; --accent-strong: #0077a8; --accent-hover: #00658f; --accent-soft: rgba(0, 132, 187, 0.20); --accent-soft-fg: #8fd0ee;
+  --accent: #0084bb; --accent-strong: #0084bb; --accent-hover: #0077a8; --accent-soft: rgba(0, 132, 187, 0.20); --accent-soft-fg: #8fd0ee;
   --success: #6bb92d; --success-soft: rgba(107, 185, 45, 0.16);
   --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.14);
   --danger: #fb7185;  --danger-soft: rgba(251, 113, 133, 0.14);

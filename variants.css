@@ -116,11 +116,8 @@ html[data-style="gong"] .feature { border-radius: var(--r-lg); background: var(-
 [data-style="gong"] .tabs button { font-weight: 700; }
 [data-style="gong"] .tabs > .seg-ind { height: 3px; background: var(--accent-strong); }
 html[data-style="gong"] .band-inverse .tabs > .seg-ind { background: var(--text-inverse); }
-/* 안내 상자: 왼쪽 4px 색 띠 + 옅은 바탕(포털 notice) */
-[data-style="gong"] .alert { border-radius: var(--r-md); box-shadow: inset 4px 0 0 var(--accent), inset 0 0 0 1px var(--line); background: var(--accent-soft); color: var(--text-2); }
-[data-style="gong"] .alert--success { box-shadow: inset 4px 0 0 var(--success), inset 0 0 0 1px var(--line); background: var(--success-soft); }
-[data-style="gong"] .alert--warning { box-shadow: inset 4px 0 0 var(--warning), inset 0 0 0 1px var(--line); background: var(--warning-soft); }
-[data-style="gong"] .alert--danger { box-shadow: inset 4px 0 0 var(--danger), inset 0 0 0 1px var(--line); background: var(--danger-soft); }
+/* 안내 상자: 결과 같은 원칙 — 바탕은 옅은 무채색 한 가지, 아이콘만 의미색, 실패만 옅은 빨강 바탕(2026-12-05 사용자 지적: 색이 많고 산만) */
+[data-style="gong"] .alert { border-radius: var(--r-md); }
 /* 표: 남색 머리 + 흰 굵은 글자(전자정부 표 느낌) */
 [data-style="gong"] .table th { background: var(--gong-th); color: var(--gong-th-fg); font-weight: 800; border-bottom: 0; }
 [data-style="gong"] .table th[aria-sort] button::after { color: var(--gong-th-fg); opacity: 0.6; }
@@ -316,11 +313,8 @@ html[data-style="portal"] .feature .mini { background: var(--surface-muted); box
 [data-style="portal"] .tabs > .seg-ind { height: 4px; border-radius: 999px; background: var(--pt-blue); }
 html[data-style="portal"] .band-inverse .tabs > .seg-ind { background: var(--pt-lime); }
 html[data-style="portal"] .band-inverse .tabs button[aria-selected="true"] { color: #ffffff; }
-/* 안내: 옅은 면 + 왼쪽 4px 색 띠(예전 포털 notice), 둥글게 */
-[data-style="portal"] .alert { border-radius: var(--r-md); background: var(--surface-muted); box-shadow: inset 4px 0 0 var(--pt-blue); color: var(--text-2); }
-[data-style="portal"] .alert--success { background: var(--success-soft); box-shadow: inset 4px 0 0 var(--success); }
-[data-style="portal"] .alert--warning { background: var(--warning-soft); box-shadow: inset 4px 0 0 var(--warning); }
-[data-style="portal"] .alert--danger { background: var(--danger-soft); box-shadow: inset 4px 0 0 var(--danger); }
+/* 안내: 결과 같은 원칙 — 바탕은 옅은 무채색 한 가지, 아이콘만 의미색, 실패만 옅은 빨강 바탕(2026-12-05 사용자 지적: 색이 많고 산만) */
+[data-style="portal"] .alert { border-radius: var(--r-md); }
 /* 표: 옅은 하늘 머리 + 남색 굵은 글자 */
 [data-style="portal"] .table th { background: var(--pt-th); color: var(--pt-th-fg); font-weight: 800; border-bottom: 0; }
 [data-style="portal"] .table th[aria-sort] button::after { color: var(--pt-th-fg); opacity: 0.6; }

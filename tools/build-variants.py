@@ -29,7 +29,7 @@ DIFF = """
     <summary>결 <small>비교 기준. 결 표준 그대로 · 업무 도구·관리자·일반 웹·앱</small></summary>
     <div class="vx-grid">
       <div><b>바탕</b><span>흰 바탕 + 파랑 기운의 쿨 그레이</span></div>
-      <div><b>강조</b><span><em>혁신 하늘 하나</em>. 주요 버튼은 진한 단계 #0077a8</span></div>
+      <div><b>강조</b><span><em>혁신 하늘 원색 #0084bb 하나</em>(주요 버튼도 원색, 링크 글자만 #0077a8)</span></div>
       <div><b>구조</b><span>1px 옅은 괘선, 그림자는 떠 있는 것만, 상태는 아이콘 모서리 점</span></div>
       <div><b>글자</b><span>Pretendard(없으면 Inter + Noto Sans KR), 본문 17px</span></div>
       <div><b>크기</b><span>위 '크기'로 <em>보통·크게·아주 크게</em> — 글자와 버튼·입력칸이 함께 커짐(네 디자인 공통)</span></div>

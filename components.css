@@ -62,7 +62,7 @@ html::after {
 }
 .btn:active { transform: translateY(1px); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
-.btn-primary { background: var(--accent-strong); color: var(--text-on-accent); box-shadow: var(--btn-highlight); }
+.btn-primary { background: var(--accent-strong); color: var(--text-on-accent); font-weight: var(--fw-semibold); box-shadow: var(--btn-highlight); } /* 혁신 하늘 원색 위 흰 글자가 흐려 보이지 않게 굵게 */
 .btn-primary:hover { background: var(--accent-hover); }
 .btn-secondary { background: var(--surface-muted); color: var(--text-1); }
 .btn-secondary:hover { background: color-mix(in srgb, var(--surface-muted) 80%, var(--text-1) 8%); }

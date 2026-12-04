@@ -59,7 +59,7 @@ module.exports = {
 ```toml
 [theme]
 base = "light"
-primaryColor = "#0077a8"   # 혁신 하늘(흰 글씨 버튼용 진한 단계)
+primaryColor = "#0084bb"   # 경기 혁신 하늘 원색(주요 버튼)
 backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f7f8fb"
 textColor = "#13151b"
