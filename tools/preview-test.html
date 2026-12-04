@@ -35,7 +35,8 @@ document.getElementById("f").addEventListener("load", async () => {
 
     // 0. 서명: 오른쪽 아래, 반투명, 누르기를 막지 않음
     const sg = w.getComputedStyle(d.documentElement, "::after");
-    ok("서명 표시(© 2026 Lex6, 오른쪽 아래 고정·반투명·클릭 통과)", sg.content === '"© 2026 Lex6"' && sg.position === "fixed" && parseFloat(sg.opacity) < 1 && sg.pointerEvents === "none" && sg.right !== "auto" && sg.bottom !== "auto", sg.content + " " + sg.position + " op=" + sg.opacity + " r=" + sg.right + " b=" + sg.bottom);
+    const sgMask = sg.maskImage || sg.webkitMaskImage || "";
+    ok("서명 표시(워드마크 © 2026 LEX6, 오른쪽 아래 고정·반투명·클릭 통과)", sg.content === '""' && sgMask.indexOf("data:image/svg+xml") >= 0 && parseFloat(sg.width) > 60 && parseFloat(sg.height) >= 10 && sg.position === "fixed" && parseFloat(sg.opacity) < 1 && sg.pointerEvents === "none" && sg.right !== "auto" && sg.bottom !== "auto", "mask=" + (sgMask ? "있음" : "없음") + " " + sg.width + "x" + sg.height + " " + sg.position + " op=" + sg.opacity + " r=" + sg.right + " b=" + sg.bottom);
 
     // 2. 선택 상자
     const dept = d.querySelector('[data-ds="select"]');

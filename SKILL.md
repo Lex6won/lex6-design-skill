@@ -3,7 +3,7 @@ name: design-standard
 description: 사용자 개인 디자인 표준 "결"(웹·앱 공통). 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. AccessGrid(구조·괘선)와 Refero(쿨 그레이·칩·사이드바·유리)를 합친 토큰·컴포넌트·레이아웃 규칙. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "결 디자인". 발표 덱·영상·포스터는 대상이 아니다(deck-forge·hyperframes 소관).
 ---
 
-# 결 디자인 표준 v1.8
+# 결 디자인 표준 v1.9
 
 > 정본 파일: [tokens.css](tokens.css) · [components.css](components.css) · [components.js](components.js) · 시안: [preview.html](preview.html)
 > 제정 2026-11-21. 근거 분석은 [references/sources.md](references/sources.md).
@@ -45,7 +45,7 @@ description: 사용자 개인 디자인 표준 "결"(웹·앱 공통). 화면이
 8. **그림 대신 실제 제품 화면.** 일러스트·스톡 이미지 대신 단순화한 UI 조각(결과 카드, 폼, 표 일부)을 보여 준다.
 9. **읽는 글자는 4.5:1 이상.** `--text-3`(#6b7186)이 하한이고, `--text-disabled`(#9fa5ba)는 비활성·자리표시자 전용이다.
 10. **한글 기준.** `word-break: keep-all`, 본문 행간 1.6 이상, 터치 영역 44px 이상, 모바일 입력 글자 16px 이상(iOS 확대 방지).
-11. **서명은 항상.** 모든 화면 오른쪽 아래에 "© 2026 Lex6"이 반투명하게 들어간다. tokens.css·components.css를 불러오면 자동이다. 지우거나 가리거나 문구를 바꾸지 않는다. 아래 고정 탭바와 겹칠 때만 `--sign-bottom`으로 위치를 올린다. Streamlit·React Native처럼 components.css를 쓰지 않는 곳은 adapters.md의 방법으로 같은 자리에 넣는다.
+11. **서명은 의무.** 결·공·브루 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, `--sign-mark`)이 반투명하게 들어간다. tokens.css·components.css를 불러오면 자동이다. 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 낙관(`assets/brand/lex6-seal*.svg`)은 아이콘·문서용이며 서명 자리에 쓰지 않는다. 아래 고정 탭바와 겹칠 때만 `--sign-bottom`으로 위치를 올린다. Streamlit·React Native처럼 components.css를 쓰지 않는 곳은 adapters.md의 방법으로 같은 자리에 넣는다.
 
 ## 4. 토큰 요약
 
@@ -180,7 +180,7 @@ description: 사용자 개인 디자인 표준 "결"(웹·앱 공통). 화면이
 - [ ] `lang="ko"`, `word-break: keep-all`, 숫자 열에 `tabular-nums`
 - [ ] 장식(점선 격자·어두운 띠)이 화면당 1회 이하다
 - [ ] 빈 상태·오류 상태·로딩 상태 문구가 있다
-- [ ] 오른쪽 아래에 서명 "© 2026 Lex6"이 보이고, 탭바·버튼 글자와 겹치지 않는다
+- [ ] 오른쪽 아래에 서명 워드마크 "© 2026 LEX6"이 보이고(라이트·다크·공·브루 모두), 탭바·버튼 글자와 겹치지 않는다
 - [ ] 움직임 줄이기 설정을 존중한다(켜고 보면 숫자·링이 최종값, 반복 움직임 없음)
 - [ ] 반복 움직임은 기다리는 동안에만 있고, 나머지 움직임은 300ms 안에 끝난다(숫자·링만 800ms)
 - [ ] 빈 화면이 9가지 이유 중 어느 것인지 정하고 그에 맞는 문구와 행동 하나를 넣었다
@@ -219,6 +219,7 @@ T=~/.claude/skills/design-standard/tools
 | `README.md` · `docs/apply-guide.md` | 소개, Claude·ChatGPT·Gemini·Codex·Cursor·Copilot 적용 방법 |
 | `integrations/core-rules.md` | AI 도구용 규칙 정본. 도구별 파일은 `tools/package.py`가 만든다 |
 | `tools/package.py` | 도구별 규칙 파일 + 배포 압축 파일(전체, claude.ai 스킬용) 만들기 |
+| `assets/brand/` + `tools/make-brand.py` | 서명 워드마크·Lex6 낙관 벡터(SVG·PDF)와 PNG. 워드마크를 고치면 make-brand.py 출력으로 tokens.css `--sign-mark`·`--sign-ratio`와 adapters.md 5절을 맞춘다 |
 | `tailwind-preset.js` | Tailwind v3 프리셋(토큰을 CSS 변수로 연결) |
 | `tokens.ts` | React Native·Expo·JS용 토큰 객체 |
 | `references/web.md` | 웹 랜딩·업무앱 레이아웃 상세 |
@@ -230,6 +231,7 @@ T=~/.claude/skills/design-standard/tools
 
 ## 10. 변경 이력
 
+- v1.9 (2026-12-05) 서명을 글자에서 워드마크 그림으로 바꿨다. 사용자가 시안 다섯 개(필기 서명·워드마크·모노그램·낙관·결 엠블럼) 중 워드마크를 서명으로, 낙관을 별도 활용 파일로 골랐다. 서명은 결·공·브루 모든 디자인에 의무다. `html::after`가 `--sign-mark`(선으로 그린 SVG) 마스크에 `--sign-color`(=`--text-3`)를 칠하므로 글꼴 없이 같은 모양이고 라이트·다크를 따른다. 높이 11px, 불투명도 0.6, 인쇄·고대비 모드에서도 나온다. 낙관은 `assets/brand/`에 SVG 3종(투명·단색 바탕·먹색)·PDF·PNG(1024/256/64)로 두었다.
 - v1.8 (2026-12-04) 글자·버튼 크기를 키우고 크기 단계를 넣었다(사용자 요청: 전체적으로 글씨와 버튼이 작다, 조절할 수 있게). 기본 본문 16→17, 버튼·입력 40→44(작게 36·크게 52·아주 크게 64), 칩 36→38, 배지 22→24, 체크박스 18→20. `html[data-size="lg"|"xl"]`과 `data-ds-size` 버튼(크기 기억)을 추가했다. 표 최소 폭은 글자 크기를 따라 넓어지고, 숫자·날짜 칸은 줄바꿈하지 않는다. 점검 도구는 탭 줄을 스크롤 상자로 본다.
 - v1.7 (2026-12-04) 버튼 크기 '아주 크게'(`.btn-xl`, 높이 60·글자 18px·최소 폭 168, 휴대폰 54) 추가. 사용자 요청: 히어로·강조 버튼이 작아서 눈에 띄지 않는다. 시안의 랜딩 히어로와 마지막 행동 유도 구역 버튼을 xl로 바꿨고, 공·브루 변주에도 같은 크기로 적용했다.
 - v1.6.1 (2026-12-04) 서명 문구를 "© 2026 Lex6won"에서 "© 2026 Lex6"으로 바꿨다(사용자 요청).

@@ -66,9 +66,10 @@ textColor = "#13151b"
 font = "sans serif"
 ```
 더 맞추려면 `st.markdown("<style>…</style>", unsafe_allow_html=True)`로 tokens.css 일부(글꼴, 모서리 8/12, 버튼 높이 40)를 주입한다. 버튼은 `type="primary"`를 한 화면에 하나만 쓴다.
-서명은 같은 `<style>` 안에 넣는다(Streamlit은 tokens.css를 통째로 불러오지 않으므로 값을 직접 쓴다).
+서명(워드마크)은 같은 `<style>` 안에 넣는다(Streamlit은 tokens.css를 통째로 불러오지 않으므로 값을 직접 쓴다). 그림은 `assets/brand/lex6-wordmark.svg`와 같은 모양이다.
 ```css
-html::after { content: "© 2026 Lex6"; position: fixed; right: 16px; bottom: 12px; z-index: 999990; font-size: 11px; letter-spacing: .02em; color: #6b7186; opacity: .55; pointer-events: none; user-select: none; }
+html::after { content: ""; position: fixed; right: 16px; bottom: 12px; z-index: 999990; width: 93.6px; height: 11px; opacity: .6; pointer-events: none; user-select: none;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-1 -1 136.2 16%22%3E%3Cg fill=%22none%22 stroke=%22%236b7186%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath transform=%22translate(0.00 0)%22 d=%22M7 0a7 7 0 1 0 0 14a7 7 0 1 0 0-14ZM9.4 5.2A3.1 3.1 0 1 0 9.4 8.8%22/%3E%3Cpath transform=%22translate(25.40 0)%22 d=%22M.4 3.6C.4 1.5 2.2 0 4.5 0S8.6 1.5 8.6 3.6C8.6 5.6 7.2 6.9 5.2 8.4L0 14H9%22/%3E%3Cpath transform=%22translate(37.60 0)%22 d=%22M4.5 0C7 0 9 2.6 9 7S7 14 4.5 14 0 11.4 0 7 2 0 4.5 0Z%22/%3E%3Cpath transform=%22translate(49.80 0)%22 d=%22M.4 3.6C.4 1.5 2.2 0 4.5 0S8.6 1.5 8.6 3.6C8.6 5.6 7.2 6.9 5.2 8.4L0 14H9%22/%3E%3Cpath transform=%22translate(62.00 0)%22 d=%22M7.8 1.4C6.9 .5 5.8 0 4.6 0C1.8 0 0 3 0 9.5M0 9.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0%22/%3E%3Cpath transform=%22translate(90.60 0)%22 d=%22M0 0V14H8%22/%3E%3Cpath transform=%22translate(101.80 0)%22 d=%22M8 0H0V14H8M0 7H6.5%22/%3E%3Cpath transform=%22translate(113.00 0)%22 d=%22M0 0L9 14M9 0L0 14%22/%3E%3Cpath transform=%22translate(125.20 0)%22 d=%22M7.8 1.4C6.9 .5 5.8 0 4.6 0C1.8 0 0 3 0 9.5M0 9.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0%22/%3E%3C/g%3E%3C/svg%3E"); }
 ```
 
 ## 6. React Native / Expo

@@ -1,4 +1,4 @@
-# 결 디자인 표준 (v1.8)
+# 결 디자인 표준 (v1.9)
 
 웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만들기 위한 개인 디자인 표준입니다.
 색·글꼴·간격 토큰, 부품 CSS, 동작 JS, 시안, 자동 점검 도구, AI 도구 연동 파일을 한곳에 담았습니다.
@@ -6,7 +6,8 @@
 - 강조색: 경기도 도정슬로건 지정 색상 "경기 혁신 하늘"(#0084bb)
 - 한국어 기준: Pretendard, `word-break: keep-all`, 날짜 "2026. 11. 27.(금)"
 - 라이트·다크, 글자 크기 단계(보통·크게·아주 크게), 움직임 줄이기 설정 지원
-- 화면 오른쪽 아래 서명 "© 2026 Lex6" 자동 표시
+- 모든 화면 오른쪽 아래에 서명 워드마크 "© 2026 LEX6" 자동 표시(의무, 끄는 방법 없음)
+- Lex6 낙관(도장) 벡터 파일 `assets/brand/` — 아이콘·문서·발표 등 어디에든
 
 ## 디자인 세 가지
 
@@ -52,6 +53,7 @@
 | `tokens.ts` / `tailwind-preset.js` | React Native·Tailwind용 |
 | `SKILL.md`, `references/` | 규칙 전체(Claude 스킬 형식), 부품·웹·앱·연결법 |
 | `integrations/` | ChatGPT·Claude 프로젝트·AGENTS.md·Cursor·Copilot용 규칙 파일 |
+| `assets/brand/` | 서명 워드마크·낙관 SVG(벡터)·PNG·PDF |
 | `tools/` | 넘침 점검(`layout-audit.html`), 동작 테스트, 비교 시안 생성, 배포 묶음 만들기 |
 | `docs/apply-guide.md` | **도구별 적용 방법** |
 
