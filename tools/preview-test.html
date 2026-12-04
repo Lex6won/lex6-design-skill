@@ -1,0 +1,274 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>preview-test</title>
+<!-- 결 디자인 표준 시안(preview.html)의 동작 회귀 테스트(기본 48 + 움직임 28 + 서명 1항목). 표준 CSS/JS를 고친 뒤 돌린다 -->
+<iframe id="f" src="../preview.html#controls" style="width:1440px;height:1000px"></iframe>
+<pre id="out">running</pre>
+<script>
+const out = document.getElementById("out");
+const res = [];
+const ok = (name, cond, extra) => res.push((cond ? "PASS " : "FAIL ") + name + (extra ? " :: " + extra : ""));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// scrollIntoView는 바깥 테스트 페이지까지 스크롤해 iframe을 화면 밖으로 밀고, 크롬은 화면 밖 iframe의 화면 갱신을 멈춘다.
+// 그래서 iframe 안쪽만 스크롤하고 바깥은 맨 위에 고정한다
+const reveal = (w, el) => { w.scrollTo(0, w.scrollY + el.getBoundingClientRect().top - 200); window.scrollTo(0, 0); };
+document.getElementById("f").addEventListener("load", async () => {
+  try {
+    const w = document.getElementById("f").contentWindow, d = w.document;
+    const errs = [];
+    // 화면 진입 감지·스크롤 이벤트는 화면 갱신(프레임) 때만 전달된다. 헤드리스 가상 시간은 sleep을 순식간에 건너뛰어
+    // 프레임 없이 시간이 지나 버리므로, 시간 대신 '실제 프레임'을 기다리며 조건을 확인한다(최대 20프레임)
+    const rafReal = w.requestAnimationFrame.bind(w);
+    // 화면 진입 감지는 헤드리스에서 프레임이 멈추면 한참 늦게 온다. 몇 프레임 기다려도 안 오면 등록된 콜백을 직접 실행해
+    // '보이면 이렇게 동작한다'는 우리 코드를 확인하고, 어느 경로였는지 결과에 적는다
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.top < w.innerHeight * 0.92 && r.bottom > 0; };
+    const fire = (el) => { if (el.__dsOnVisible) { const f = el.__dsOnVisible; el.__dsOnVisible = null; f(); return "헤드리스 프레임 부족 → 등록된 콜백 직접 실행"; } return "실제 화면 진입 감지"; };
+    const until = async (f, n = 20) => { for (let i = 0; i < n && !f(); i++) await Promise.race([new Promise((r) => rafReal(() => r())), sleep(1000)]); return f(); };
+    w.addEventListener("error", (e) => errs.push(e.message));
+    await sleep(800);
+    const click = (el) => { el.dispatchEvent(new w.PointerEvent("pointerdown", { bubbles: true, composed: true })); el.click(); };
+    const vis = (el) => !!el && !el.closest("[hidden]") && w.getComputedStyle(el).display !== "none";
+
+    // 1. 팝오버는 처음에 모두 닫혀 있어야 한다
+    const openAtLoad = Array.from(d.querySelectorAll(".popover")).filter(vis).length;
+    ok("팝오버 초기 닫힘", openAtLoad === 0, "열린 수=" + openAtLoad);
+
+    // 0. 서명: 오른쪽 아래, 반투명, 누르기를 막지 않음
+    const sg = w.getComputedStyle(d.documentElement, "::after");
+    ok("서명 표시(© 2026 Lex6, 오른쪽 아래 고정·반투명·클릭 통과)", sg.content === '"© 2026 Lex6"' && sg.position === "fixed" && parseFloat(sg.opacity) < 1 && sg.pointerEvents === "none" && sg.right !== "auto" && sg.bottom !== "auto", sg.content + " " + sg.position + " op=" + sg.opacity + " r=" + sg.right + " b=" + sg.bottom);
+
+    // 2. 선택 상자
+    const dept = d.querySelector('[data-ds="select"]');
+    click(dept.querySelector("[data-ds-trigger]"));
+    ok("선택 상자 열림", vis(dept.querySelector(".popover")));
+    const opt = dept.querySelectorAll('[role="option"]')[1];
+    click(opt);
+    ok("선택 상자 값 반영", dept.querySelector(".value").textContent === "정보보안팀", dept.querySelector(".value").textContent);
+    ok("선택 후 닫힘", !vis(dept.querySelector(".popover")));
+    // 검색 필터
+    click(dept.querySelector("[data-ds-trigger]"));
+    const s = dept.querySelector(".popover-search input"); s.value = "예산"; s.dispatchEvent(new w.Event("input", { bubbles: true }));
+    const shown = Array.from(dept.querySelectorAll('[role="option"]')).filter((o) => !o.hidden).length;
+    ok("선택 상자 검색", shown === 1, "보이는 수=" + shown);
+    s.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    ok("Enter로 선택", dept.querySelector(".value").textContent === "예산담당관", dept.querySelector(".value").textContent);
+
+    // 3. 바깥 누르면 닫힘
+    click(dept.querySelector("[data-ds-trigger]"));
+    click(d.querySelector(".view-head"));
+    ok("바깥 클릭 시 닫힘", !vis(dept.querySelector(".popover")));
+
+    // 4. 날짜 하나
+    const dp = d.querySelector('[data-ds="datepicker"][data-mode="single"]');
+    ok("날짜 초기값", dp.querySelector(".value").textContent === "2026. 11. 27.(금)", dp.querySelector(".value").textContent);
+    click(dp.querySelector("[data-ds-trigger]"));
+    ok("달력 열림", vis(dp.querySelector(".popover")));
+    click(dp.querySelector('[data-date="2026-11-30"]'));
+    ok("날짜 고르면 닫히고 값 반영", !vis(dp.querySelector(".popover")) && dp.querySelector(".value").textContent === "2026. 11. 30.(월)", dp.querySelector(".value").textContent);
+    click(dp.querySelector("[data-ds-trigger]"));
+    click(dp.querySelector('[data-cal="next"]'));
+    ok("다음 달 이동(닫히지 않음)", vis(dp.querySelector(".popover")) && dp.querySelector(".cal-title").textContent === "2026년 12월", dp.querySelector(".cal-title").textContent);
+    ok("성탄절 공휴일 표시", dp.querySelector('[data-date="2026-12-25"]').classList.contains("is-holiday"));
+    click(d.querySelector(".view-head"));
+
+    // 5. 기간
+    const rp = d.querySelector('[data-ds="datepicker"][data-mode="range"]');
+    ok("기간 초기값", rp.querySelector(".value").textContent === "2026. 11. 1.(일) ~ 11. 21.(토)", rp.querySelector(".value").textContent);
+    click(rp.querySelector("[data-ds-trigger]"));
+    click(rp.querySelector('[data-date="2026-11-10"]'));
+    click(rp.querySelector('[data-date="2026-11-03"]'));
+    ok("기간 역순 클릭 정렬", rp.querySelector(".value").textContent === "2026. 11. 3.(화) ~ 11. 10.(화)", rp.querySelector(".value").textContent);
+    ok("기간 중간 칸 표시", rp.querySelectorAll(".cal-day.in-range").length === 6, "in-range=" + rp.querySelectorAll(".cal-day.in-range").length);
+    ok("기간은 적용 전까지 열림", vis(rp.querySelector(".popover")));
+    click(rp.querySelector('[data-preset="month"]'));
+    ok("바로가기(이번 달)", /~/.test(rp.querySelector(".value").textContent), rp.querySelector(".value").textContent);
+    click(rp.querySelector('[data-cal-action="apply"]'));
+    ok("적용 누르면 닫힘", !vis(rp.querySelector(".popover")));
+
+    // 6. 다중 선택
+    const ms = d.querySelector('[data-ds="multiselect"]');
+    ok("다중 선택 초기 태그 2개", ms.querySelectorAll(".tag").length === 2);
+    const inp = ms.querySelector(".tag-input input");
+    inp.focus();
+    ok("입력 포커스 시 열림", vis(ms.querySelector(".popover")));
+    click(ms.querySelectorAll('[role="option"]')[2]);
+    ok("항목 추가", ms.querySelectorAll(".tag").length === 3);
+    inp.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Backspace", bubbles: true }));
+    ok("Backspace로 마지막 빼기", ms.querySelectorAll(".tag").length === 2);
+    click(ms.querySelector(".tag button"));
+    ok("× 로 빼기", ms.querySelectorAll(".tag").length === 1);
+    click(d.querySelector(".view-head"));
+
+    // 7. 체크 그룹
+    const cg = d.querySelector('[data-ds="check-group"]'), all = cg.querySelector("[data-check-all]");
+    ok("전체 선택 일부 상태", all.indeterminate === true);
+    click(all);
+    ok("전체 선택 누르면 모두 체크", Array.from(cg.querySelectorAll('input[type="checkbox"]')).every((b) => b.checked));
+
+    // 8. 금액·글자수·슬라이더·증감
+    const amt = d.getElementById("f-amt");
+    ok("금액 쉼표", amt.value === "125,000,000", amt.value);
+    ok("금액 한글 단위", d.querySelector('[data-amount-hint="f-amt"]').textContent === "1억 2,500만 원", d.querySelector('[data-amount-hint="f-amt"]').textContent);
+    ok("글자 수", /\/ 200자$/.test(d.querySelector("#c-input .counter").textContent), d.querySelector("#c-input .counter").textContent);
+    ok("슬라이더 출력", d.querySelector('[data-ds-output-for="f-days"]').textContent === "3일 전");
+    click(d.querySelector('.stepper [data-step="1"]'));
+    ok("증감 +1", d.getElementById("f-ppl").value === "9", d.getElementById("f-ppl").value);
+
+    // 9. 표 선택·일괄 바·정렬
+    const tb = d.getElementById("docTable"), bar = d.querySelector('[data-ds-bulk-for="docTable"]');
+    ok("일괄 바 초기 숨김", !vis(bar));
+    const head = tb.querySelector("thead .check-cell input");
+    click(head);
+    ok("모두 고르기 → 일괄 바 5건", vis(bar) && bar.querySelector("[data-ds-count]").textContent === "5", bar.querySelector("[data-ds-count]").textContent);
+    click(bar.querySelector("[data-ds-clear-selection]"));
+    ok("선택 해제 → 바 숨김", !vis(bar));
+    const amtBtn = tb.querySelectorAll("th[aria-sort] button")[2];
+    click(amtBtn);
+    const first = tb.tBodies[0].rows[0].children[5].textContent;
+    ok("사업비 오름차순 정렬", first.trim() === "0", first);
+    click(amtBtn);
+    ok("사업비 내림차순 정렬", tb.tBodies[0].rows[0].children[5].textContent.trim() === "125,000,000");
+
+    // 10. 메뉴 → 삭제 대화상자
+    const menu = d.querySelector('[data-ds="menu"]');
+    click(menu.querySelector("[data-ds-trigger]"));
+    ok("메뉴 열림", vis(menu.querySelector(".popover")));
+    click(menu.querySelector(".menu-item.danger"));
+    const del = d.getElementById("dlg-delete");
+    ok("메뉴에서 삭제 대화상자 열림", del.open && !vis(menu.querySelector(".popover")));
+    click(del.querySelector("[data-ds-close]"));
+    ok("취소로 닫힘", !del.open);
+
+    // 11. 반려: 빈 사유 막기
+    click(d.querySelector('[data-ds-open="dlg-reject"]'));
+    const rj = d.getElementById("dlg-reject");
+    rj.querySelector("form").requestSubmit(rj.querySelector('button[value="reject"]'));
+    ok("빈 사유 반려 막음", rj.open && !d.getElementById("reject-err").hidden);
+    d.getElementById("reject-reason").value = "예산 산출 근거를 붙여 주세요";
+    rj.querySelector("form").requestSubmit(rj.querySelector('button[value="reject"]'));
+    await sleep(50);
+    ok("사유 넣으면 반려되고 닫힘", !rj.open);
+
+    // 12. 서랍·명령 찾기·토스트
+    click(d.querySelector('[data-ds-open="drawer-doc"]'));
+    const dr = d.getElementById("drawer-doc");
+    await sleep(450);
+    const anims = dr.getAnimations().map((a) => a.animationName + ":" + a.playState + "@" + Math.round(a.currentTime)).join(",");
+    const r1 = dr.getBoundingClientRect().right;
+    dr.style.animation = "none";
+    const r2 = dr.getBoundingClientRect().right;
+    dr.style.animation = "";
+    ok("서랍 열림(오른쪽 붙음, 애니메이션 제외)", dr.open && Math.abs(r2 - d.documentElement.clientWidth) <= 1, "애니중 right=" + r1 + " / 끈 뒤 right=" + r2 + " / clientWidth=" + d.documentElement.clientWidth + " / anims=" + anims);
+    click(dr.querySelector(".drawer-head [data-ds-close]"));
+    ok("서랍 닫힘", !dr.open);
+    d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+    const pal = d.getElementById("palette");
+    ok("Ctrl+K 명령 찾기", pal.open);
+    const pin = pal.querySelector(".palette-input input"); pin.value = "휴가"; pin.dispatchEvent(new w.Event("input", { bubbles: true }));
+    ok("명령 검색", Array.from(pal.querySelectorAll('[role="option"]')).filter((o) => !o.hidden).length === 1);
+    pin.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    ok("Enter로 이동 후 닫힘", !pal.open);
+    await sleep(50);
+    ok("토스트 표시", !!d.querySelector(".toast-stack .toast"), d.querySelector(".toast-stack") ? d.querySelector(".toast-stack").textContent : "");
+
+    // 14. 움직임 (v1.4)
+    // 헤드리스 크롬(가상 시간)은 화면 갱신 프레임이 1초에 2번뿐이고 CSS 전환·애니메이션도 멈춰 있다.
+    // 그래서 프레임은 16ms 타이머로 흉내 내고, 전환 중인 값 대신 최종으로 설정된 값(인라인 스타일)을 확인한다.
+    w.requestAnimationFrame = (cb) => w.setTimeout(() => cb(w.performance.now()), 16);
+    w.cancelAnimationFrame = (id) => w.clearTimeout(id);
+    const motion = d.getElementById("c-motion");
+    // 미끄러짐: 고른 탭 아래로 표시가 옮겨 간다
+    const mtabs = motion.querySelector(".tabs");
+    const ind = mtabs.querySelector(":scope > .seg-ind");
+    ok("탭 미끄러짐 표시 생성", !!ind && mtabs.classList.contains("has-ind"));
+    const tb2 = mtabs.querySelectorAll('[role="tab"]')[2];
+    click(tb2); await sleep(100);
+    ok("탭 표시가 고른 탭으로 이동", ind && ind.style.transform === "translateX(" + tb2.offsetLeft + "px)" && ind.style.width === tb2.offsetWidth + "px", ind ? ind.style.transform + " " + ind.style.width + " / 기대 x=" + tb2.offsetLeft + " w=" + tb2.offsetWidth : "");
+    const seg = motion.querySelector(".segmented"), segInd = seg.querySelector(":scope > .seg-ind");
+    ok("세그먼트 고른 칸 자체 배경은 투명(표시가 대신)", w.getComputedStyle(seg.querySelector('[aria-selected="true"]')).backgroundColor === "rgba(0, 0, 0, 0)" && !!segInd);
+
+    // 번호 단계
+    const stepsEl = d.getElementById("stepsDemo"), sNext = d.getElementById("stepsNext"), sPrev = d.getElementById("stepsPrev");
+    click(sNext); await sleep(50);
+    const lis = stepsEl.querySelectorAll(":scope > li");
+    ok("단계 다음: 2단계 끝남, 3단계 현재", lis[1].classList.contains("is-done") && lis[2].classList.contains("is-current") && lis[2].getAttribute("aria-current") === "step");
+    ok("끝난 단계 원에 체크 표시", w.getComputedStyle(lis[1].querySelector(".step-dot"), "::after").content !== "none");
+    click(sNext); await sleep(50);
+    ok("마지막 단계에서 버튼 문구 '상신'", lis[3].classList.contains("is-current") && sNext.textContent === "상신", sNext.textContent);
+    click(sPrev); await sleep(50); click(sPrev); await sleep(50);
+    ok("단계 이전", lis[1].classList.contains("is-current") && !lis[1].classList.contains("is-done") && sNext.textContent === "다음");
+
+    // 숫자 올라가기·진행 링
+    click(motion.querySelector('[data-ds-replay="mo-count"]')); await sleep(250);
+    const dds = Array.from(d.querySelectorAll("#mo-count dd"));
+    ok("숫자 올라가는 중(중간값)", dds[0].textContent !== "128,440건", dds[0].textContent);
+    await sleep(1000);
+    ok("숫자 최종값 복원", dds.map((x) => x.textContent).join("|") === "128,440건|99.95%|3.2일", dds.map((x) => x.textContent).join("|"));
+    ok("진행 링 최종값 86", d.querySelector("#mo-count .ring").style.getPropertyValue("--p") === "86" && d.querySelector("#mo-count .ring span").textContent === "86");
+
+    // 순차 등장: 보이면 is-in
+    const stg = d.querySelector('#mo-stagger [data-ds="stagger"]');
+    reveal(w, stg);
+    ok("순차 등장 등록: 보이기 전 대기 + 화면 안으로 스크롤됨", (stg.classList.contains("is-armed") && (!!stg.__dsOnVisible || stg.classList.contains("is-in"))) && inView(stg), "top=" + Math.round(stg.getBoundingClientRect().top) + " ih=" + w.innerHeight);
+    await until(() => stg.classList.contains("is-in"), 5);
+    let how = fire(stg);
+    ok("순차 등장 실행(is-in)", stg.classList.contains("is-in") && stg.children[3].style.getPropertyValue("--i") === "3", how);
+
+    // 지우기·되돌리기
+    const rl = d.getElementById("rmList"), li0 = rl.querySelector("li");
+    click(li0.querySelector("[data-ds-remove]")); await sleep(450);
+    ok("지운 행 숨김", li0.hidden);
+    const undo = Array.from(d.querySelectorAll(".toast-action")).pop();
+    ok("되돌리기 토스트", !!undo && undo.textContent === "되돌리기");
+    if (undo) click(undo);
+    await sleep(450);
+    ok("되돌리기로 복원(인라인 스타일 정리)", !li0.hidden && li0.style.height === "" && li0.style.opacity === "");
+    rl.querySelectorAll("[data-ds-remove]").forEach((b) => click(b)); await sleep(450);
+    ok("모두 지우면 빈 화면", !d.getElementById("rmEmpty").hidden);
+    click(d.getElementById("rmRefill")); await sleep(50);
+    ok("예시 다시 채우기", rl.querySelectorAll("li:not([hidden])").length === 3 && d.getElementById("rmEmpty").hidden);
+
+    // 빈 화면 9가지
+    ok("빈 화면 9가지", d.querySelectorAll("#c-empty .empty-case").length === 9);
+
+    // 고정 바: 스크롤하면 그림자
+    // 브라우저의 scroll 이벤트도 프레임 때만 오므로, 스크롤한 뒤 scroll 이벤트를 직접 보내 판정 로직을 확인한다
+    const tbar = d.querySelector(".toolbar");
+    window.scrollTo(0, 0); w.scrollTo(0, 600); d.dispatchEvent(new w.Event("scroll")); await sleep(60);
+    ok("도구막대 붙으면 is-stuck", tbar.classList.contains("is-stuck"));
+    w.scrollTo(0, 0); d.dispatchEvent(new w.Event("scroll")); await sleep(60);
+    ok("맨 위로 오면 is-stuck 해제", !tbar.classList.contains("is-stuck"), "wsy=" + w.scrollY + " top=" + tbar.getBoundingClientRect().top);
+
+    // 15. 마스크 리빌 · 랜딩 스크롤 리빌 (v1.5)
+    const mm = d.querySelector("#mo-mask .mask-reveal .line > span");
+    ok("마스크 리빌: 줄은 잘림 상자, 글자는 올라오는 애니메이션", w.getComputedStyle(mm.parentNode).overflow === "hidden" && w.getComputedStyle(mm).animationName === "ds-mask-up");
+    click(d.querySelector('[data-ds-replay="mo-mask"]')); await sleep(30);
+    ok("마스크 리빌 다시 보기 후 인라인 정리", mm.style.animation === "");
+    w.location.hash = "web"; await sleep(200);
+    const heroT = d.querySelector("#view-web .hero .mask-reveal");
+    ok("랜딩 첫 화면 제목에 마스크 리빌(2줄)", !!heroT && heroT.querySelectorAll(":scope > .line").length === 2 && heroT.textContent === "AI로 만든 서비스,배포 전에 점검하세요.");
+    ok("마스크 리빌은 랜딩 한 곳뿐", d.querySelectorAll("#view-web .mask-reveal").length === 1);
+    const feat = d.querySelector("#view-web .features");
+    ok("기능 소개 블록: 보이기 전 대기(is-armed)", feat.classList.contains("is-armed") && !feat.classList.contains("is-in"));
+    reveal(w, feat);
+    ok("기능 소개 블록: 화면 안으로 스크롤됨", inView(feat), "top=" + Math.round(feat.getBoundingClientRect().top));
+    await until(() => feat.classList.contains("is-in"), 5);
+    how = fire(feat);
+    ok("기능 소개 블록: 화면에 들어오면 떠오름(is-in)", feat.classList.contains("is-in"), how);
+    ok("섹션 제목·본문 문단은 대기 상태가 아님", !d.querySelector("#view-web .statement").closest(".stagger") && w.getComputedStyle(d.querySelector("#view-web .statement p")).opacity === "1");
+    w.location.hash = "controls"; await sleep(150);
+
+    // 13. 다크 테마에서 달력 선택색
+    d.documentElement.setAttribute("data-theme", "dark");
+    const sel = d.querySelector('[data-ds="calendar"] .is-selected');
+    // 기대값을 고정하지 않고 토큰(--accent-strong)을 같은 방식으로 계산해 비교한다
+    const probe = d.createElement("i"); probe.style.background = "var(--accent-strong)"; d.body.appendChild(probe);
+    const want = w.getComputedStyle(probe).backgroundColor; probe.remove();
+    ok("다크: 선택 날짜 배경 = --accent-strong", w.getComputedStyle(sel).backgroundColor === want && want !== "rgba(0, 0, 0, 0)", w.getComputedStyle(sel).backgroundColor + " / 기대 " + want);
+
+    ok("스크립트 오류 없음", errs.length === 0, errs.join(" | "));
+  } catch (e) { res.push("ERROR " + e.message + " " + e.stack); }
+  out.textContent = res.join("\n");
+  document.title = "done";
+});
+</script>

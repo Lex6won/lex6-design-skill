@@ -1,0 +1,70 @@
+# 결 디자인 표준 (v1.8)
+
+웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만들기 위한 개인 디자인 표준입니다.
+색·글꼴·간격 토큰, 부품 CSS, 동작 JS, 시안, 자동 점검 도구, AI 도구 연동 파일을 한곳에 담았습니다.
+
+- 강조색: 경기도 도정슬로건 지정 색상 "경기 혁신 하늘"(#0084bb)
+- 한국어 기준: Pretendard, `word-break: keep-all`, 날짜 "2026. 11. 27.(금)"
+- 라이트·다크, 글자 크기 단계(보통·크게·아주 크게), 움직임 줄이기 설정 지원
+- 화면 오른쪽 아래 서명 "© 2026 Lex6" 자동 표시
+
+## 디자인 세 가지
+
+| 이름 | 쓰는 곳 | 특징 | 상태 |
+|---|---|---|---|
+| **결** | 업무 도구·관리자·일반 웹·앱 | 흰 바탕, 쿨 그레이, 혁신 하늘 하나만 강조, 1px 괘선 | 표준 |
+| **공** | 공공 서비스 포털 | 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리 | 시안 |
+| **브루** | 시민 안내·홍보·모집 | 각진 네오브루탈리즘, 먹선·딱딱한 그림자, 노랑 주조·핑크 강조 | 시안 |
+
+공·브루는 `variants.css`를 더 불러오고 `<html data-style="gong">` 또는 `<html data-style="bru">`를 달면 됩니다.
+
+## 미리 보기
+
+브라우저로 바로 엽니다(설치 없음).
+- `preview.html` — 결 시안 다섯 화면(토큰·컴포넌트 / 폼·도구 / 웹 랜딩 / 업무앱 / 모바일 앱)
+- `variants.html` — 같은 화면을 결·공·브루로 바꿔 보는 비교 시안
+
+## 가장 빠른 시작 (HTML)
+
+```html
+<html lang="ko">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="design/tokens.css">
+  <link rel="stylesheet" href="design/components.css">
+  <!-- 공·브루를 쓸 때만: <link rel="stylesheet" href="design/variants.css"> -->
+</head>
+<body>
+  <button class="btn btn-primary">요청 보내기</button>
+  <script src="design/components.js"></script>
+</body>
+</html>
+```
+
+## 폴더
+
+| 경로 | 내용 |
+|---|---|
+| `tokens.css` | **정본.** 색·글꼴·간격·모서리·움직임·크기 단계·서명 |
+| `components.css` / `components.js` | 부품 모양 / 동작(`data-ds` 속성, 의존성 없음) |
+| `variants.css` | 공·브루 값(시안) |
+| `tokens.ts` / `tailwind-preset.js` | React Native·Tailwind용 |
+| `SKILL.md`, `references/` | 규칙 전체(Claude 스킬 형식), 부품·웹·앱·연결법 |
+| `integrations/` | ChatGPT·Claude 프로젝트·AGENTS.md·Cursor·Copilot용 규칙 파일 |
+| `tools/` | 넘침 점검(`layout-audit.html`), 동작 테스트, 비교 시안 생성, 배포 묶음 만들기 |
+| `docs/apply-guide.md` | **도구별 적용 방법** |
+
+## 적용 방법
+
+Claude(claude.ai·Claude Code), ChatGPT, Gemini, Codex, Cursor, GitHub Copilot에 넣는 방법은 [docs/apply-guide.md](docs/apply-guide.md)에 있습니다.
+
+## 고친 뒤 할 일
+
+```bash
+python -I tools/build-variants.py          # 결 시안을 고쳤으면 비교 시안 다시 만들기
+python -I tools/package.py <폴더>          # 도구별 규칙 파일과 압축 파일 다시 만들기
+```
+그다음 `tools/layout-audit.html`과 `tools/preview-test.html`을 브라우저로 열어 넘침 0건, 테스트 통과를 확인합니다.
+
+© 2026 Lex6

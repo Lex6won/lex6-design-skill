@@ -1,0 +1,43 @@
+# 결 디자인 표준 — AI 도구용 규칙 (v1.8)
+
+화면이 있는 개발(웹페이지, 랜딩, 대시보드, 업무 도구, 모바일 앱, HTML 시안)을 할 때 이 규칙을 따른다.
+이 내용은 ChatGPT·Claude 프로젝트 지침, AGENTS.md, Cursor 규칙, Copilot 지침에 그대로 붙여 쓴다.
+
+## 파일과 불러오는 순서
+- `tokens.css`(값의 정본) → `components.css`(부품 모양) → `components.js`(동작, `</body>` 바로 앞). 이 순서를 지킨다.
+- 공·브루 디자인을 쓸 때만 `variants.css`를 components.css 다음에 추가로 불러오고 `<html data-style="gong">` 또는 `<html data-style="bru">`를 단다. (공·브루는 아직 시안 단계)
+- 색·글꼴·간격·모서리 값을 코드에 직접 쓰지 않는다. 역할 토큰만 쓴다: `--bg` `--bg-subtle` `--surface` `--surface-muted` `--text-1` `--text-2` `--text-3` `--accent` `--accent-strong` `--accent-soft` `--text-accent` `--line` `--line-strong` `--success` `--warning` `--danger`(+ `-soft`).
+- 프레임워크별 연결법(Tailwind·React·Streamlit·React Native)은 `references/adapters.md`를 본다.
+
+## 디자인 고르기
+- **결(기본)**: 업무 도구·관리자·일반 웹·앱. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕은 `--accent-strong`(#0077a8).
+- **공**: 공공 서비스 포털. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리, 밝은 사이드바.
+- **브루**: 시민 안내·홍보·모집. 각진 네오브루탈리즘(모서리 0, 2.5px 먹선, 딱딱한 그림자), 노랑 주조색·핑크 강조색.
+- 어느 디자인이든 색을 늘리지 않는다. 카드마다 다른 바탕색을 칠하지 않는다. 상태색(통과·검토·위험)은 상태에만 쓴다.
+
+## 규칙
+1. 강조(주요) 버튼은 화면당 하나. 나머지 행동은 보조·외곽선·고스트 버튼.
+2. 히어로·마지막 행동 유도에만 `.btn-xl`(높이 64)을 쓰고, 주요 1개 + 보조 1개 한 묶음으로 둔다.
+3. 구조는 1px 괘선(inset 링)으로 보여 준다. 그림자는 떠 있는 요소(팝오버·대화상자·시트)에만 쓴다(결 기준).
+4. 읽는 글자는 대비 4.5:1 이상. `--text-disabled`는 비활성·자리표시자에만.
+5. 라이트·다크 둘 다 깨지지 않아야 한다(OS 설정 또는 `<html data-theme="light|dark">`). `body` 배경은 토큰으로.
+6. 크기 단계: `<html data-size="lg|xl">`이면 글자·버튼·입력칸이 함께 커진다. 버튼에 `data-ds-size="md|lg|xl"`을 달면 components.js가 바꾸고 기억한다(공공 누리집 '글자 크기').
+7. 서명 "© 2026 Lex6"이 화면 오른쪽 아래에 자동으로 붙는다(components.css). 지우거나 가리지 않는다.
+8. 한국어 문구: '-습니다'로 통일, 버튼은 동사로("저장", "요청 보내기"), 날짜는 "2026. 11. 27.(금)", 숫자는 천 단위 쉼표, `word-break: keep-all`.
+9. 1열로 접히는 격자는 `minmax(0, 1fr)`. 표는 `.table-wrap` 안에서 가로 스크롤(좁은 화면에서 칸을 짜부라뜨리지 않는다).
+10. 움직임은 상태가 바뀔 때만 짧게(150~300ms). 반복 움직임은 기다리는 동안에만. `prefers-reduced-motion`이면 끈다.
+11. 빈 화면은 이유(첫 사용·검색 결과 없음·필터 결과 없음·오프라인·권한·모두 완료·삭제 직후·오류·잠김)에 맞는 문구와 행동 하나를 둔다.
+
+## 금지
+결에서 보라→파랑 그라데이션 히어로, 네온, 이모지 섹션 표시, 의미 없는 01/02 번호, 100vh 히어로, 색 바탕 이니셜 아이콘, 리터럴 색(`#fff`, `black`), 바운스·패럴랙스·마퀴·제목 타이핑 효과, 떠 있는 버튼(FAB), 업무 목록의 무한 스크롤.
+
+## 부품 이름(새로 만들지 말고 그대로 쓴다)
+`.btn` (`.btn-primary` `.btn-secondary` `.btn-outline` `.btn-ghost` `.btn-danger`, 크기 `.btn-sm` `.btn-lg` `.btn-xl`) ·
+`.field` `.label` `.hint` `.input` `.select` `.textarea` `.input-group` · `.card` `.media-card` · `.badge`(`--accent` `--success` `--warning` `--danger`) ·
+`.chip` `.segmented` `.tabs`(role="tablist") · `.table-wrap > .table` · `.alert`(`--info` `--success` `--warning` `--danger`) · `ds.toast()` ·
+`dialog.dialog` `dialog.drawer` `dialog.palette` · `.progress` `.progress-steps` `.timeline` `.empty` ·
+동작: `data-ds="select|multiselect|datepicker|calendar|menu|dropzone|table|stagger|ring|sticky"`, `data-ds-open`, `data-ds-countup`.
+
+## 완료 전 확인
+- 390·768·1440px 폭, 라이트·다크, 크기 단계(보통·크게·아주 크게)에서 넘침·잘림이 없는지 본다.
+- 이 표준의 `tools/layout-audit.html?src=<내 페이지>&views=<해시 화면들>`로 자동 점검할 수 있다(결과 끝의 '점검 범위' 줄까지 확인).

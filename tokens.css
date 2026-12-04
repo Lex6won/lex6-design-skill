@@ -1,0 +1,256 @@
+/* ==========================================================================
+   design-standard 토큰 v1.8 (2026-12-04)
+   원본: AccessGrid(구조·괘선) + Refero(쿨 그레이·칩·사이드바·유리)
+   강조색: 경기도 도정슬로건 지정 색상 '경기 혁신 하늘'(팬톤 640 C, #0084bb).
+   초록이 필요하면 '경기 포용 초록'(팬톤 368 C, #6bb92d) 계열만 쓴다.
+   이 파일이 표준의 정본이다. 색·글꼴·간격은 여기서만 고치고, 컴포넌트는
+   반드시 아래 '역할 토큰'(--bg, --text-1, --accent …)만 참조한다.
+   테마: :root = 라이트 / OS 다크 설정 / data-theme="dark|light" 강제 전환
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. 원색 팔레트 (컴포넌트에서 직접 쓰지 말 것) ---------- */
+  --gray-0: #ffffff;
+  --gray-50: #f7f8fb;
+  --gray-100: #eef0f6;
+  --gray-200: #dddfea;
+  --gray-300: #c2c6d7;
+  --gray-400: #9fa5ba;
+  --gray-500: #6b7186;   /* 흰 바탕 4.85:1 — 읽어야 하는 글자의 하한 */
+  --gray-600: #525769;   /* 7.18:1 */
+  --gray-700: #2d313f;
+  --gray-800: #1f222c;
+  --gray-900: #13151b;   /* 잉크 18.3:1 */
+
+  /* 경기 혁신 하늘. 500이 원색이고, 나머지는 같은 색상에서 밝기만 바꾼 단계 */
+  --sky-50: #e8f4f9;
+  --sky-100: #cce6f1;
+  --sky-200: #a6d4e7;
+  --sky-400: #339dc9;
+  --sky-500: #0084bb;    /* 원색. 흰 바탕 4.18:1 → 큰 글자·채움·선에만 */
+  --sky-600: #0077a8;    /* 흰 글씨 5.0:1 → 주요 버튼 바탕·링크 */
+  --sky-700: #00658f;    /* 6.45:1 → 누를 때·옅은 바탕 위 글자 */
+
+  /* 경기 포용 초록. 원색은 흰 바탕 2.44:1이라 글자에 쓰지 않는다 */
+  --green-50: #eaf5e2;
+  --green-500: #6bb92d;  /* 원색. 다크 바탕 7.68:1 */
+  --green-600: #46781d;  /* 흰 바탕 5.3:1 → 라이트의 '통과' 글자 */
+  --green-700: #3b6619;
+
+  /* ---------- 2. 역할 토큰: 라이트 ---------- */
+  --bg: #ffffff;                 /* 페이지 바탕 */
+  --bg-subtle: #f7f8fb;          /* 히어로·교차 섹션 바탕 */
+  --surface: #ffffff;            /* 카드·패널 */
+  --surface-muted: #eef0f6;      /* 보조 버튼·선택된 칩·입력 비활성 */
+  --surface-raised: #ffffff;     /* 팝오버·모달·바텀시트 */
+  --surface-inverse: #15171d;    /* 페이지당 1회 어두운 띠 */
+  --glass: rgba(255, 255, 255, 0.72);
+
+  --text-1: #13151b;             /* 제목·본문 */
+  --text-2: #525769;             /* 설명·부제 */
+  --text-3: #6b7186;             /* 메타·캡션 (14px 이상) */
+  --text-disabled: #9fa5ba;      /* 비활성·자리표시자 전용 */
+  --text-on-accent: #ffffff;
+  --text-accent: #0077a8;        /* 링크·두 톤 제목의 강조 줄 (5.0:1) */
+  --text-inverse: #f2f4fa;       /* 어두운 띠 위 글자 */
+  --text-inverse-2: #979fb9;
+
+  --line: rgba(12, 41, 126, 0.10);        /* 기본 괘선(1px) */
+  --line-strong: rgba(12, 26, 105, 0.18); /* 입력·버튼 테두리 */
+  --line-dashed: rgba(12, 26, 105, 0.16); /* 점선 격자 장식 */
+  --line-inverse: rgba(186, 192, 239, 0.12);
+
+  --accent: #0084bb;             /* 혁신 하늘 원색: 체크·스위치·진행률·선택 테두리·초점 */
+  --accent-strong: #0077a8;      /* 흰 글자가 올라가는 바탕: 주요 버튼·선택한 날짜 */
+  --accent-hover: #00658f;
+  --accent-soft: #e8f4f9;        /* 배지·선택 배경 */
+  --accent-soft-fg: #00658f;     /* 옅은 바탕 위 글자 5.75:1 */
+
+  --success: #46781d;  --success-soft: rgba(107, 185, 45, 0.14);   /* 포용 초록 계열 */
+  --warning: #b45309;  --warning-soft: rgba(245, 158, 11, 0.12);
+  --danger:  #e11d48;  --danger-soft:  rgba(244, 63, 94, 0.08);
+
+  --focus-ring: 0 0 0 3px rgba(0, 132, 187, 0.35);
+  --shadow-sm: 0 1px 3px rgba(12, 41, 126, 0.09), 0 0 1px 0.4px rgba(12, 41, 126, 0.03);
+  --shadow-md: 0 8px 24px -6px rgba(12, 41, 126, 0.14), 0 1px 3px rgba(12, 41, 126, 0.08);
+  --shadow-lg: 0 24px 56px -12px rgba(12, 41, 126, 0.24), 0 2px 6px rgba(12, 41, 126, 0.08);
+  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(12, 41, 126, 0.24);
+  --control-off: #c2c6d7;                 /* 꺼진 스위치·슬라이더 빈 부분 */
+  --scrim: rgba(3, 6, 13, 0.45);          /* 모달·서랍 뒤 어두운 막 */
+
+  /* ---------- 3. 글꼴 ---------- */
+  /* Pretendard = Inter(라틴) + 본고딕(한글) 조합. 미설치 환경은 Inter + Noto Sans KR로 같은 인상 */
+  --font-sans: "Pretendard Variable", Pretendard, Inter, "Noto Sans KR", -apple-system,
+    BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif; /* 편집형 제목 선택지 */
+  --font-mono: "JetBrains Mono", "Source Code Pro", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  /* 크기/행간 (웹 기준) */
+  --fs-caption: 12px;  --lh-caption: 16px;
+  --fs-sm: 15px;       --lh-sm: 24px;
+  --fs-body: 17px;     --lh-body: 28px;
+  --fs-lg: 19px;       --lh-lg: 31px;
+  --fs-h4: 20px;       --lh-h4: 28px;
+  --fs-h3: 24px;       --lh-h3: 32px;
+  --fs-h2: 36px;       --lh-h2: 46px;
+  --fs-h1: 48px;       --lh-h1: 58px;
+  --fs-display: 64px;  --lh-display: 74px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;    /* 버튼·라벨·탭 */
+  --fw-semibold: 600;  /* h2–h4 */
+  --fw-display: 500;   /* display·h1: 크게 쓸수록 가볍게 */
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-body: -0.01em;
+  --tracking-label: 0.02em;      /* 영문 대문자 라벨 */
+
+  /* ---------- 4. 간격 (4px 단위) ---------- */
+  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;  --sp-5: 20px;
+  --sp-6: 24px;  --sp-8: 32px;  --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+  --sp-20: 80px; --sp-24: 96px; --sp-30: 120px; --sp-40: 160px;
+
+  /* ---------- 5. 레이아웃 ---------- */
+  --page-max: 1440px;            /* 세로 괘선(레일) 사이 폭 */
+  --content-max: 1216px;
+  --text-max: 680px;             /* 본문 한 줄 최대 */
+  --gutter: 112px;               /* ≥1280 */
+  --section-y: 160px;
+  --header-h: 64px;
+  --sidebar-w: 256px;            /* 업무앱 셸 */
+  --grid-cell: 80px;             /* 점선 격자 한 칸 */
+
+  /* 모바일 앱 */
+  --app-gutter: 20px;
+  --touch: 44px;                 /* 최소 터치 영역 */
+  --tabbar-h: 56px;
+  --row-h: 56px;
+
+  /* ---------- 6. 모서리 ---------- */
+  --r-xs: 4px;    /* 배지 안쪽·체크박스 */
+  --r-sm: 6px;    /* 작은 버튼 */
+  --r-md: 8px;    /* 버튼·입력 */
+  --r-lg: 12px;   /* 카드 */
+  --r-xl: 16px;   /* 패널·모달·큰 검색창 */
+  --r-2xl: 24px;  /* 미디어 타일·바텀시트 */
+  --r-full: 999px;/* 칩·검색 알약·아바타 */
+
+  /* ---------- 7. 움직임 ---------- */
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --dur-slow: 300ms;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* 스프링: 9% 넘쳤다가 멈춘다. 체크·스위치·완료 표시에만(튀는 바운스는 쓰지 않는다) */
+  --ease-spring: linear(0, 0.38 9%, 0.78 19%, 1.03 30%, 1.09 38%, 1.07 47%, 1.01 60%, 0.99 75%, 1);
+  --dur-count: 800ms;            /* 숫자 올라가기·진행 링 채우기 (이것만 300ms를 넘는다) */
+  --stagger: 40ms;               /* 순차 등장 간격 */
+
+  --z-header: 40; --z-overlay: 60; --z-modal: 70; --z-toast: 80;
+
+  /* ---------- 8. 서명 (모든 화면 오른쪽 아래, 반투명. 끄지 않는다) ---------- */
+  --sign-text: "© 2026 Lex6";
+  --sign-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); /* 아래 고정 탭바가 있으면 그 위로 올린다 */
+  --sign-right: calc(16px + env(safe-area-inset-right, 0px));
+}
+
+/* ---------- 크기 단계: 글자·버튼·입력칸을 한꺼번에 키운다 ----------
+   html[data-size="lg"|"xl"] (components.js의 data-ds-size 버튼이 바꾸고 기억한다).
+   공공 누리집의 '글자 크기' 버튼과 같은 역할. 부품은 아래 토큰만 쓰므로 함께 커진다 */
+:root {
+  --ctl-h-sm: 36px; --ctl-h: 44px; --ctl-h-lg: 52px; --ctl-h-xl: 64px;   /* 버튼·입력칸 높이 */
+  --ctl-fs-sm: 15px; --ctl-fs: 16px; --ctl-fs-lg: 17px; --ctl-fs-xl: 19px; /* 버튼·입력칸 글자 */
+  --fs-ui: 15px;     /* 칩·탭·표·목록·안내 글자 */
+  --fs-hint: 14px;   /* 도움말·표 머리·보조 글자 */
+  --fs-badge: 13px;  --badge-h: 24px; --chip-h: 38px;
+  --check-size: 20px; /* 체크박스·라디오 */
+}
+:root[data-size="lg"] {
+  --fs-sm: 16px; --lh-sm: 26px; --fs-body: 18px; --lh-body: 30px; --fs-lg: 20px; --lh-lg: 32px;
+  --ctl-h-sm: 40px; --ctl-h: 48px; --ctl-h-lg: 56px; --ctl-h-xl: 68px;
+  --ctl-fs-sm: 16px; --ctl-fs: 17px; --ctl-fs-lg: 18px; --ctl-fs-xl: 20px;
+  --fs-ui: 16px; --fs-hint: 15px; --fs-badge: 14px; --badge-h: 26px; --chip-h: 42px; --row-h: 60px; --check-size: 22px;
+}
+:root[data-size="xl"] {
+  --fs-sm: 18px; --lh-sm: 28px; --fs-body: 20px; --lh-body: 32px; --fs-lg: 22px; --lh-lg: 34px;
+  --ctl-h-sm: 44px; --ctl-h: 54px; --ctl-h-lg: 62px; --ctl-h-xl: 74px;
+  --ctl-fs-sm: 18px; --ctl-fs: 19px; --ctl-fs-lg: 20px; --ctl-fs-xl: 22px;
+  --fs-ui: 18px; --fs-hint: 17px; --fs-badge: 15px; --badge-h: 28px; --chip-h: 46px; --row-h: 64px; --check-size: 24px;
+}
+
+/* 반응형: 여백·섹션 간격·제목 크기 */
+@media (max-width: 1279px) { :root { --gutter: 64px; } }
+@media (max-width: 1023px) { :root { --gutter: 32px; --section-y: 96px; --fs-display: 52px; --lh-display: 62px; --fs-h1: 40px; --lh-h1: 50px; } }
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px; --section-y: 64px;
+    --fs-display: 36px; --lh-display: 46px;
+    --fs-h1: 32px; --lh-h1: 42px;
+    --fs-h2: 26px; --lh-h2: 36px;
+    --fs-h3: 20px; --lh-h3: 28px;
+  }
+}
+
+/* ---------- 다크: OS 설정 ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101216; --bg-subtle: #14161b; --surface: #1a1c23; --surface-muted: #23252d;
+    --surface-raised: #23252d; --surface-inverse: #0a0b0e; --glass: rgba(16, 18, 22, 0.72);
+    --text-1: #f2f4fa; --text-2: #979fb9; --text-3: #828aa3; --text-disabled: #4b546b;
+    --text-accent: #3eb0e0; --text-inverse: #f2f4fa; --text-inverse-2: #979fb9;
+    --line: rgba(186, 192, 239, 0.10); --line-strong: rgba(185, 201, 247, 0.20);
+    --line-dashed: rgba(185, 201, 247, 0.16); --line-inverse: rgba(186, 192, 239, 0.12);
+    --accent: #0084bb; --accent-strong: #0077a8; --accent-hover: #00658f; --accent-soft: rgba(0, 132, 187, 0.20); --accent-soft-fg: #8fd0ee;
+    --success: #6bb92d; --success-soft: rgba(107, 185, 45, 0.16);
+    --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.14);
+    --danger: #fb7185;  --danger-soft: rgba(251, 113, 133, 0.14);
+    --focus-ring: 0 0 0 3px rgba(62, 176, 224, 0.45);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(186, 192, 239, 0.06);
+    --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(186, 192, 239, 0.06);
+    --shadow-lg: 0 28px 64px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(186, 192, 239, 0.08);
+    --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.5); --control-off: #3a4152; --scrim: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+/* ---------- 다크: 강제 전환 (위와 같은 값) ---------- */
+:root[data-theme="dark"] {
+  --bg: #101216; --bg-subtle: #14161b; --surface: #1a1c23; --surface-muted: #23252d;
+  --surface-raised: #23252d; --surface-inverse: #0a0b0e; --glass: rgba(16, 18, 22, 0.72);
+  --text-1: #f2f4fa; --text-2: #979fb9; --text-3: #828aa3; --text-disabled: #4b546b;
+  --text-accent: #3eb0e0; --text-inverse: #f2f4fa; --text-inverse-2: #979fb9;
+  --line: rgba(186, 192, 239, 0.10); --line-strong: rgba(185, 201, 247, 0.20);
+  --line-dashed: rgba(185, 201, 247, 0.16); --line-inverse: rgba(186, 192, 239, 0.12);
+  --accent: #0084bb; --accent-strong: #0077a8; --accent-hover: #00658f; --accent-soft: rgba(0, 132, 187, 0.20); --accent-soft-fg: #8fd0ee;
+  --success: #6bb92d; --success-soft: rgba(107, 185, 45, 0.16);
+  --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #fb7185;  --danger-soft: rgba(251, 113, 133, 0.14);
+  --focus-ring: 0 0 0 3px rgba(62, 176, 224, 0.45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(186, 192, 239, 0.06);
+  --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(186, 192, 239, 0.06);
+  --shadow-lg: 0 28px 64px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(186, 192, 239, 0.08);
+  --btn-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.5); --control-off: #3a4152; --scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* ---------- 기본 바탕 규칙 ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  word-break: keep-all;          /* 한글 어절 단위 줄바꿈 */
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "tnum" 0;
+}
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.num, td.num, .stat { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

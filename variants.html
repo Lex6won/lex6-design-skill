@@ -1,0 +1,1649 @@
+<title>결 변주 시안</title>
+<meta name="author" content="Lex6">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+KR:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&family=Noto+Serif+KR:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="variants.css">
+<script>
+/* 첫 화면을 그리기 전에 디자인을 정한다. 늦게 바꾸면 결 모양이 잠깐 보였다가 바뀐다 */
+(function () {
+  var r = document.documentElement, S = ["gyeol", "gong", "bru"], s = null, t = null;
+  try { s = new URLSearchParams(location.search).get("style"); if (S.indexOf(s) < 0) s = localStorage.getItem("vx-style"); t = localStorage.getItem("ds-theme"); } catch (e) {}
+  if (S.indexOf(s) < 0) s = "gyeol";
+  var z = null; try { z = new URLSearchParams(location.search).get("size") || localStorage.getItem("ds-size"); } catch (e) {}
+  if (z === "lg" || z === "xl") r.setAttribute("data-size", z);
+  r.setAttribute("data-style", s);
+  if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+  /* 비교 시안 전용: 디자인 전환과 '바뀐 값' 설명 */
+  .vx-diffs { max-width: var(--page-max); margin-inline: auto; padding-top: 20px; }
+  .vx-diff { padding: 16px 20px; }
+  .vx-diff summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .vx-diff summary::-webkit-details-marker { display: none; }
+  .vx-diff summary small { font-weight: 500; font-size: 13px; color: var(--text-3); }
+  .vx-diff summary::after { content: "펼치기"; margin-left: auto; font-size: 12px; font-weight: 500; color: var(--text-3); }
+  .vx-diff[open] summary::after { content: "접기"; }
+  .vx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 24px; margin-top: 10px; font-size: 13px; line-height: 20px; }
+  .vx-grid div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding-block: 7px; border-top: 1px solid var(--line); }
+  [data-style="bru"] .vx-grid div { border-top-color: rgba(19, 21, 27, 0.18); }
+  .vx-grid b { color: var(--text-3); font-weight: 600; }
+  .vx-grid span { color: var(--text-2); }
+  .vx-grid em { font-style: normal; color: var(--text-1); font-weight: 600; }
+  .view { padding-top: 24px; }
+</style>
+
+<style>
+  /* 시안 페이지 전용 배치. 색·글꼴·간격 값은 모두 tokens.css에서 온다. */
+  html, body { margin: 0; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 50; background: var(--glass); }
+  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* 상단 도구막대 */
+  .toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-header); border-bottom: 1px solid var(--line); }
+  .toolbar-in { max-width: var(--page-max); margin-inline: auto; display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding-block: 10px; }
+  .brandmark { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; margin-right: auto; }
+  .brandmark small { font-weight: 500; color: var(--text-3); font-size: 13px; letter-spacing: 0; }
+  .toolbar .segmented button { height: 30px; padding-inline: 12px; font-size: 13px; }
+  .tool-group { display: flex; align-items: center; gap: 8px; }
+  .tool-group > span { font-size: 12px; color: var(--text-3); }
+  .views { overflow-x: auto; max-width: 100%; }
+
+  .view { max-width: var(--page-max); margin-inline: auto; padding-block: 32px 96px; }
+  .view-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
+  .view-head p { margin: 4px 0 0; }
+  .note { font-size: 13px; color: var(--text-3); }
+
+  /* ---------- 토큰 화면 ---------- */
+  .tok-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .tok-grid > .card { min-width: 0; }
+  .span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-6 { grid-column: span 6; } .span-4 { grid-column: span 4; }
+  @media (max-width: 1023px) { .span-8, .span-6, .span-4 { grid-column: span 12; } }
+  .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .card > .meta { margin: 0 0 16px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw { display: grid; gap: 6px; font-size: 12px; align-content: start; }
+  .sw i { display: block; height: 56px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line); }
+  .sw b { font-weight: 600; font-size: 13px; color: var(--text-1); }
+  .sw code { font-family: var(--font-mono); color: var(--text-3); font-size: 11.5px; }
+  .type-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--line); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); }
+  @media (max-width: 600px) { .type-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+  .scale { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+  .scale div { display: grid; gap: 6px; justify-items: center; font-size: 11px; color: var(--text-3); font-family: var(--font-mono); }
+  .scale i { display: block; background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--sky-200); }
+  .radii { display: flex; flex-wrap: wrap; gap: 14px; }
+  .radii div { display: grid; gap: 6px; justify-items: center; font-size: 11px; font-family: var(--font-mono); color: var(--text-3); }
+  .radii i { width: 64px; height: 64px; background: var(--surface-muted); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .shadows { display: flex; flex-wrap: wrap; gap: 20px; }
+  .shadows div { width: 120px; height: 80px; border-radius: var(--r-lg); background: var(--surface); display: grid; place-items: center; font-size: 12px; font-family: var(--font-mono); color: var(--text-3); }
+  .comp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-block: 12px; border-bottom: 1px solid var(--line); }
+  .comp-row:last-child { border-bottom: 0; }
+  .comp-row > .meta { width: 100%; margin: 0; }
+  .src-table td:first-child { white-space: nowrap; font-weight: 500; }
+  .rules { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--text-2); }
+  .rules b { color: var(--text-1); font-weight: 600; }
+
+  /* ---------- 웹 랜딩 ---------- */
+  .site { background: var(--bg); border-radius: var(--r-xl); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .site-header { display: flex; align-items: center; gap: 32px; height: var(--header-h); padding-inline: var(--gutter); border-bottom: 1px solid var(--line); }
+  .site-header nav { display: flex; gap: 28px; font-size: 15px; }
+  .site-header nav a, .footer a { color: var(--text-1); text-decoration: none; }
+  .site-header .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: 18px; letter-spacing: -0.03em; color: var(--text-1); text-decoration: none; }
+  .logo svg { width: 22px; height: 22px; }
+  @media (max-width: 860px) { .site-header nav, .site-header .hide-sm { display: none; } }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 96px var(--gutter) 88px; background: var(--bg-subtle); }
+  .hero .copy { display: grid; gap: 24px; }
+  .hero .lead + .lead { margin-top: -4px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .hero-visual { position: relative; min-height: 420px; display: grid; place-items: center; }
+  .hero-visual .grid-cells { position: absolute; inset: 0; overflow: hidden; -webkit-mask: radial-gradient(closest-side, #000 55%, transparent); mask: radial-gradient(closest-side, #000 55%, transparent); }
+  .result-card { position: relative; width: min(360px, 100%); background: var(--surface-raised); border-radius: var(--r-xl); box-shadow: var(--shadow-lg); padding: 20px; display: grid; gap: 16px; }
+  .result-top { display: flex; align-items: center; gap: 14px; }
+  .finding { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 12px; border-radius: var(--r-md); background: var(--bg-subtle); }
+  .finding .grow { flex: 1; min-width: 0; }
+  @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); padding-top: 64px; } .hero-visual { min-height: 340px; } }
+
+  .compat { display: grid; grid-template-columns: 280px minmax(0, 1fr); border-top: 1px solid var(--line); }
+  .compat-copy { padding: 28px var(--sp-6) 28px var(--gutter); display: grid; align-content: space-between; gap: 20px; box-shadow: inset -1px 0 0 var(--line); }
+  .compat-copy p { margin: 0; font-size: 15px; color: var(--text-2); }
+  .compat-copy b { color: var(--text-1); font-weight: 500; }
+  .cell-grid > * { font-size: 15px; letter-spacing: -0.01em; }
+  .compat .cell-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .compat .cell-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .compat { grid-template-columns: minmax(0, 1fr); } .compat-copy { box-shadow: inset 0 -1px 0 var(--line); padding-left: var(--gutter); } }
+
+  .statement { text-align: center; }
+  .statement p { margin: 0 auto; max-width: 820px; font-family: var(--font-display); font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--tracking-heading); color: var(--text-3); text-wrap: balance; }
+  .statement em { font-style: normal; color: var(--text-accent); }
+
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .feature { padding: 40px var(--sp-8) 48px; display: grid; gap: 10px; align-content: start; }
+  .feature + .feature { box-shadow: inset 1px 0 0 var(--line); }
+  .feature p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 24px; }
+  .feature .mini { margin-top: 14px; border-radius: var(--r-lg); background: var(--bg-subtle); box-shadow: inset 0 0 0 1px var(--line); padding: 12px; display: grid; gap: 6px; font-size: 13px; }
+  .feature .mini div { display: flex; justify-content: space-between; gap: 8px; color: var(--text-2); }
+  @media (max-width: 860px) { .features { grid-template-columns: minmax(0, 1fr); } .feature + .feature { box-shadow: inset 0 1px 0 var(--line); } }
+
+  .dark-wrap { padding: 16px; border-top: 1px solid var(--line); }
+  .band-inverse { padding: 88px var(--gutter) 64px; }
+  .band-inverse .h2 { text-align: center; }
+  .band-inverse .tone-muted { color: var(--text-inverse-2); }
+  .band-inverse .tabs { justify-content: center; margin: 40px 0 0; border-color: var(--line-inverse); }
+  .band-inverse .tabs button { color: var(--text-inverse-2); }
+  .band-inverse .tabs button[aria-selected="true"] { color: var(--text-inverse); }
+  .band-inverse .tabs button[aria-selected="true"]::after, .band-inverse .tabs > .seg-ind { background: var(--text-inverse); }
+  .band-points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+  .band-points p { margin: 10px 0 0; font-size: 14px; line-height: 22px; color: var(--text-inverse-2); }
+  .band-points b { color: var(--text-inverse); font-weight: 600; }
+  .band-points .icon { color: var(--text-inverse-2); }
+  @media (max-width: 900px) { .band-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .band-points { grid-template-columns: minmax(0, 1fr); } }
+
+  .steps { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+  .steps .timeline { margin-top: 32px; }
+  .steps .timeline b { display: block; font-weight: 600; }
+  .steps .timeline span { color: var(--text-2); font-size: 15px; }
+  .steps-visual { background: var(--bg-subtle); border-radius: var(--r-xl); padding: 40px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); }
+  .form-card { width: min(420px, 100%); background: var(--surface-raised); border-radius: var(--r-xl); box-shadow: var(--shadow-md); padding: 20px; display: grid; gap: 14px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: minmax(0, 1fr); } .steps-visual { padding: 20px; } }
+
+  .stats-wrap { border-top: 1px solid var(--line); }
+  .changelog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  .changelog .timeline b { font-weight: 600; display: block; }
+  .changelog .timeline p { margin: 4px 0; color: var(--text-2); font-size: 15px; }
+  @media (max-width: 860px) { .changelog { grid-template-columns: minmax(0, 1fr); } }
+  .final { text-align: center; position: relative; overflow: hidden; }
+  .final .actions { display: flex; justify-content: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .final .grid-cells { position: absolute; width: 240px; height: 240px; left: 4%; top: 50%; translate: 0 -50%; opacity: 0.8; }
+  .footer { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); gap: 32px 64px; padding: 56px var(--gutter); border-top: 1px solid var(--line); font-size: 15px; }
+  .footer h4 { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--text-3); }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .footer .copy { color: var(--text-3); font-size: 13px; }
+  @media (max-width: 760px) { .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer .copy { grid-column: 1 / -1; } .final .grid-cells { display: none; } }
+
+  /* ---------- 웹 업무앱 ---------- */
+  .shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 880px; background: var(--bg); border-radius: var(--r-xl); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .sidebar { padding: 16px 12px; display: flex; flex-direction: column; gap: 12px; border-right: 1px solid var(--line); background: var(--bg); }
+  .sidebar .logo { padding: 6px 8px 10px; }
+  .sidebar .user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--r-md); font-size: 14px; }
+  .main { padding: 16px 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; min-width: 0; }
+  .main-top { display: grid; gap: 12px; position: sticky; top: 0; }
+  .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .summary .card { padding: 16px 18px; display: grid; gap: 4px; }
+  .summary .v { font-size: 26px; line-height: 34px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .summary .d { font-size: 13px; }
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px 20px; }
+  .tile-in { height: 100%; padding: 18px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+  .tile-in .score { font-size: 40px; line-height: 44px; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .tile-in .bars { display: flex; align-items: end; gap: 5px; height: 48px; }
+  .tile-in .bars i { flex: 1; border-radius: 3px 3px 0 0; background: var(--line-strong); }
+  .tile-in .bars i:last-child { background: var(--accent); }
+  .tile-top { display: flex; justify-content: space-between; align-items: center; }
+  .media-card .row { display: flex; gap: 10px; align-items: center; }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .sec-head h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .mobile-top { display: none; }
+  @media (max-width: 960px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
+    .mobile-top { display: flex; align-items: center; justify-content: space-between; }
+    .main { padding: 16px; }
+    .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* ---------- 모바일 앱 ---------- */
+  .phones { display: flex; gap: 32px; overflow-x: auto; padding: 8px 4px 24px; scroll-snap-type: x mandatory; }
+  .phone-col { display: grid; gap: 12px; justify-items: center; scroll-snap-align: center; flex: none; }
+  .phone-col > .meta { text-align: center; }
+  .phone { position: relative; width: 360px; max-width: calc(100vw - 40px); height: 760px; border-radius: 48px; background: var(--bg); box-shadow: 0 0 0 10px var(--gray-900), 0 0 0 11px var(--gray-700), var(--shadow-lg); overflow: hidden; display: flex; flex-direction: column; margin: 12px; }
+  .statusbar { height: 48px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .statusbar .island { width: 110px; height: 32px; border-radius: 20px; background: #000; }
+  .statusbar .sys { display: flex; gap: 5px; align-items: center; }
+  .statusbar .sys i { display: block; width: 24px; height: 11px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--text-1); position: relative; }
+  .statusbar .sys i::after { content: ""; position: absolute; inset: 2px 6px 2px 2px; background: var(--text-1); border-radius: 1px; }
+  .app-body { flex: 1; overflow-y: auto; padding: 4px var(--app-gutter) 24px; display: grid; gap: 18px; align-content: start; scrollbar-width: none; }
+  .app-search { display: flex; align-items: center; gap: 8px; height: 44px; padding-inline: 14px; border-radius: var(--r-full); background: var(--surface-muted); color: var(--text-3); font-size: 15px; }
+  .chip-scroll { display: flex; gap: 8px; overflow-x: auto; margin-inline: calc(var(--app-gutter) * -1); padding-inline: var(--app-gutter); scrollbar-width: none; }
+  .chip-scroll .chip { flex: none; height: 34px; }
+  .hero-card { border-radius: var(--r-xl); padding: 18px; background: var(--accent-strong); color: var(--text-on-accent); display: grid; gap: 14px; box-shadow: var(--btn-highlight); }
+  .hero-card .big { font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .hero-card .meta { color: rgba(255, 255, 255, 0.78); }
+  .hero-card .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+  .hero-card .bar i { display: block; height: 100%; width: 72%; background: #fff; border-radius: 3px; }
+  .group-title { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: -6px; }
+  .group-title a { font-size: 14px; font-weight: 500; color: var(--text-accent); text-decoration: none; }
+  .list-card { background: var(--surface); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); padding-inline: 14px; }
+  .list-row b { display: block; font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list-row small { color: var(--text-3); font-size: 13px; }
+  .app-bottom { flex: none; padding-bottom: 20px; }
+  .navbar { height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
+  .navbar a { color: var(--text-accent); text-decoration: none; font-size: 16px; display: flex; align-items: center; gap: 2px; min-height: var(--touch); }
+  .navbar .ttl { font-weight: 600; font-size: 16px; }
+  .score-head { display: flex; align-items: center; gap: 16px; }
+  .score-head .ring { width: 76px; height: 76px; --ring-w: 8px; }
+  .score-head .ring span { font-size: 20px; }
+  .segmented.full { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dim { position: absolute; inset: 0; background: rgba(3, 6, 13, 0.45); display: flex; flex-direction: column; justify-content: flex-end; }
+  .sheet .h4 { margin-bottom: 4px; }
+  .sheet form { display: grid; gap: 14px; margin-top: 16px; }
+  .sheet .input, .sheet .select { height: 48px; font-size: 16px; }
+  .sheet .btn { --h: 50px; font-size: 16px; }
+  .ghost-content { padding: 0 var(--app-gutter); display: grid; gap: 14px; opacity: 0.9; }
+
+  /* ---------- 폼·도구 ---------- */
+  .ctl-layout { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .ctl-toc { position: sticky; top: calc(76px + env(safe-area-inset-top, 0px)); display: grid; gap: 2px; }
+  .ctl-toc button { height: 34px; padding: 0 12px; border: 0; border-radius: var(--r-md); background: none; font: inherit; font-size: 14px; color: var(--text-2); text-align: left; cursor: pointer; white-space: nowrap; }
+  .ctl-toc button:hover { background: var(--surface-muted); color: var(--text-1); }
+  .ctl-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; min-width: 0; }
+  .ctl-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; scroll-margin-top: 84px; }
+  .ctl-sec > header p { margin: 4px 0 0; }
+  .ctl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .ctl-grid > .wide { grid-column: 1 / -1; }
+  .demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+  .demo > h3 { margin: 0; }
+  .demo > .meta { margin: -12px 0 0; }
+  .stack { display: grid; gap: 16px; }
+  .row-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .switch-list { display: grid; gap: 4px; }
+  .switch-list .switch { width: 100%; min-height: 48px; border-bottom: 1px solid var(--line); }
+  .switch-list .switch:last-child { border-bottom: 0; }
+  .cal-card { justify-self: start; border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .month-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .month-head .h4 { font-variant-numeric: tabular-nums; }
+  .sk-row { display: flex; gap: 12px; align-items: center; }
+  @media (max-width: 1023px) {
+    .ctl-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .ctl-toc { position: static; display: flex; overflow-x: auto; }
+  }
+  @media (max-width: 760px) { .ctl-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- 움직임·빈 화면 시안 ---------- */
+  .ctl-sec code { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); background: var(--surface-muted); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+  .chat-demo { display: grid; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--bg-subtle); box-shadow: inset 0 0 0 1px var(--line); }
+  .msg { justify-self: end; max-width: 85%; padding: 8px 14px; border-radius: 16px 16px 4px 16px; background: var(--accent-strong); color: var(--text-on-accent); font-size: 14px; line-height: 22px; }
+  .count-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+  .count-list { flex: 1 1 200px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px 16px; }
+  .count-list dt { font-size: 13px; color: var(--text-3); }
+  .count-list dd { margin: 2px 0 0; font-size: 22px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mask-demo { padding: 20px 4px 8px; }
+  .zoom-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .zoom-card { display: grid; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-xl); }
+  .zoom-card b { font-weight: 600; font-size: 15px; }
+  .zoom-card .meta { font-size: 13px; }
+  .zoom-tile { display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: var(--r-xl); background: var(--bg-subtle); box-shadow: inset 0 0 0 1px var(--line); font-size: 32px; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; transition: box-shadow var(--dur) var(--ease); }
+  .zoom-tile small { font-size: 0.45em; color: var(--text-3); letter-spacing: 0; }
+  .zoom-tile.zt-ink { background: var(--surface-inverse); color: var(--text-inverse); box-shadow: none; }
+  .zoom-tile.zt-ink small { color: var(--text-inverse-2); }
+  .zoom-tile.zt-sky { background: var(--accent-soft); }
+  .zoom-card:hover .zoom-tile { box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-md); }
+  .zoom-detail { display: grid; gap: 16px; }
+  .zoom-detail .zoom-tile { aspect-ratio: auto; min-height: 180px; font-size: 56px; }
+  .empty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } /* 9개라 3×3: 마지막 줄에 한 칸만 남지 않게 */
+  @media (max-width: 640px) { .empty-grid { grid-template-columns: minmax(0, 1fr); } }
+  .empty-case { margin: 0; display: grid; grid-template-rows: 1fr auto; min-width: 0; border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .empty-case .empty { background: var(--bg-subtle); align-content: center; }
+  .empty-case figcaption { padding: 12px 16px 14px; border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; color: var(--text-3); }
+  .empty-case figcaption b { display: block; font-size: 14px; color: var(--text-1); font-weight: 600; }
+  .empty-case figcaption b span { color: var(--text-accent); margin-right: 4px; font-variant-numeric: tabular-nums; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5a1 1 0 0 0 .9 1.5h16.6a1 1 0 0 0 .9-1.5z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10.5 6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-3.9A8 8 0 1 1 20 12z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13 6.5 5h11L20 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h5l1 2h4l1-2h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4 9 15M20 4l-6.5 16-3-7-7-3z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5 12.8 9l5.2 2-5.2 2L11 18.5 9.2 13 4 11l5.2-2z"/><path d="M18.5 15.5 19.3 18l2.2.8-2.2.8-.8 2.4-.8-2.4-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 4-2.6M10 5.1A15 15 0 0 1 21.5 9M5.5 12.5a10 10 0 0 1 3.2-2M15.3 10.4a10 10 0 0 1 3.2 2.1M8.8 16a4.6 4.6 0 0 1 6.4 0M12 19.5h.01M3.5 3.5l17 17"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6 1.6v-8z"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v5M9.5 13h5"/></symbol>
+    <symbol id="logo" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.5" fill="currentColor" stroke="none"/><rect x="13" y="2" width="9" height="9" rx="2.5" fill="var(--accent)" stroke="none"/><rect x="2" y="13" width="9" height="9" rx="2.5" fill="currentColor" stroke="none" opacity=".35"/><rect x="13" y="13" width="9" height="9" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<header class="toolbar glass wrap" data-ds="sticky">
+  <div class="toolbar-in">
+    <div class="brandmark"><svg class="icon" style="width:22px;height:22px"><use href="#logo"/></svg>결 · 공 · 브루 <small>같은 화면을 세 디자인으로</small></div>
+    <div class="views">
+      <div class="segmented" role="tablist" id="viewTabs">
+        <button role="tab" data-view="tokens">토큰·컴포넌트</button>
+        <button role="tab" data-view="controls">폼·도구</button>
+        <button role="tab" data-view="web">웹 · 랜딩</button>
+        <button role="tab" data-view="webapp">웹 · 업무앱</button>
+        <button role="tab" data-view="app">모바일 앱</button>
+      </div>
+    </div>
+    <div class="tool-group"><span>디자인</span>
+      <div class="segmented" role="tablist" id="styleTabs" aria-label="디자인">
+        <button role="tab" data-style-set="gyeol">결</button>
+        <button role="tab" data-style-set="gong">공</button>
+        <button role="tab" data-style-set="bru">브루</button>
+      </div>
+    </div>
+    <div class="tool-group"><span>테마</span>
+      <div class="segmented" role="tablist" id="themeTabs">
+        <button role="tab" data-theme-set="system">시스템</button>
+        <button role="tab" data-theme-set="light">라이트</button>
+        <button role="tab" data-theme-set="dark">다크</button>
+      </div>
+    </div>
+    <div class="tool-group"><span>크기</span>
+      <div class="segmented" role="tablist" id="sizeTabs" aria-label="글자·버튼 크기">
+        <button role="tab" data-ds-size="md">보통</button>
+        <button role="tab" data-ds-size="lg">크게</button>
+        <button role="tab" data-ds-size="xl">아주 크게</button>
+      </div>
+    </div>
+    <div class="tool-group"><span>제목</span>
+      <div class="segmented" role="tablist" id="headTabs">
+        <button role="tab" data-head="sans">고딕</button>
+        <button role="tab" data-head="serif">명조</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="vx-diffs">
+  <details class="card vx-diff" data-for="gyeol" open>
+    <summary>결 <small>비교 기준. 결 표준 그대로 · 업무 도구·관리자·일반 웹·앱</small></summary>
+    <div class="vx-grid">
+      <div><b>바탕</b><span>흰 바탕 + 파랑 기운의 쿨 그레이</span></div>
+      <div><b>강조</b><span><em>혁신 하늘 하나</em>. 주요 버튼은 진한 단계 #0077a8</span></div>
+      <div><b>구조</b><span>1px 옅은 괘선, 그림자는 떠 있는 것만, 상태는 아이콘 모서리 점</span></div>
+      <div><b>글자</b><span>Pretendard(없으면 Inter + Noto Sans KR), 본문 17px</span></div>
+      <div><b>크기</b><span>위 '크기'로 <em>보통·크게·아주 크게</em> — 글자와 버튼·입력칸이 함께 커짐(세 디자인 공통)</span></div>
+      <div><b>테마</b><span>라이트·다크</span></div>
+    </div>
+  </details>
+  <details class="card vx-diff" data-for="gong" open hidden>
+    <summary>공 <small>친근한 공공 서비스 포털 · klocal 정책서랍 + 보안 게이트 포털 + 학습 앱 참고 이미지</small></summary>
+    <div class="vx-grid">
+      <div><b>글꼴</b><span><em>Noto Sans KR</em>(화면에서 오래 읽어도 편한 고딕), 제목 800</span></div>
+      <div><b>바탕</b><span>푸른 바탕 위 흰 판, 랜딩 히어로는 <em>하늘 그라데이션</em></span></div>
+      <div><b>주요 버튼</b><span><em>공정 파랑 → 혁신 하늘 그라데이션 알약</em>, 아주 큰 버튼엔 화살표</span></div>
+      <div><b>카드</b><span><em>흰 판 + 옅은 테두리 + 푸른 그림자</em> 한 가지. 색은 남색·하늘만, 상태색은 상태에만</span></div>
+      <div><b>아이콘</b><span>옅은 하늘 동그라미 한 가지. <em>모서리 점 대신 상태가 있을 때만 원 색으로</em></span></div>
+      <div><b>공공 느낌</b><span><em>남색 표 머리</em>, 남색 선택 알약, 왼쪽 색 띠 안내</span></div>
+      <div><b>테마</b><span>라이트·다크 모두</span></div>
+    </div>
+  </details>
+  <details class="card vx-diff" data-for="bru" open hidden>
+    <summary>브루 <small>네오브루탈리즘(각진형) · 시민 안내·홍보·모집</small></summary>
+    <div class="vx-grid">
+      <div><b>주조색</b><span><em>노랑</em> — 선택됨·현재 위치·수치 띠·표 머리·요약 카드, 바탕도 옅은 노랑</span></div>
+      <div><b>강조색</b><span><em>핑크</em> — 주요 버튼·형광펜·지금 단계</span></div>
+      <div><b>그 밖</b><span>안내 하늘 청록, 완료 초록(경기 색 계열), 주의 주황, 위험 다홍</span></div>
+      <div><b>글꼴</b><span>제목·본문 모두 <em>Space Grotesk + Noto Sans KR</em>(제목은 굵게), 숫자 Space Mono</span></div>
+      <div><b>모양</b><span>모서리 0, 2.5px 먹선, 딱딱한 그림자, 점무늬 바탕</span></div>
+      <div><b>UI</b><span>폴더 탭, 화살표 단계, 칸 쪽 번호, 색 그림자 보조 버튼</span></div>
+      <div><b>테마</b><span>라이트·다크 모두</span></div>
+    </div>
+  </details>
+</div>
+
+<!-- ======================= 1. 토큰·컴포넌트 ======================= -->
+<section class="view" id="view-tokens" hidden>
+  <div class="view-head">
+    <div>
+      <h1 class="h2 two-tone"><span>두 사이트를 합친</span><span class="tone-accent">하나의 표준</span></h1>
+      <p class="lead">AccessGrid의 구조와 파란 강조색, Refero의 쿨 그레이와 칩·사이드바를 합쳤습니다. 모든 값은 tokens.css 한 파일에서 옵니다.</p>
+    </div>
+  </div>
+
+  <div class="tok-grid">
+    <div class="card span-12">
+      <h3>핵심 규칙 10가지</h3>
+      <p class="meta">화면을 만들 때 이 열 줄을 먼저 지킵니다. 자세한 기준은 SKILL.md에 있습니다.</p>
+      <ol class="rules">
+        <li><b>강조색은 파랑 하나.</b> 파란 버튼은 한 화면에 하나만 둡니다. 나머지는 회색 보조 버튼입니다.</li>
+        <li><b>회색은 파랑 기운이 도는 쿨 그레이.</b> 순수 회색(#888 계열)은 쓰지 않습니다.</li>
+        <li><b>제목은 크게 쓸수록 가볍게, 자간은 좁게.</b> 큰 제목은 굵기 500에 자간 -0.03em입니다.</li>
+        <li><b>두 톤 제목.</b> 강약은 굵기 대신 색으로 줍니다. 첫 줄은 잉크색, 둘째 줄은 파랑이나 회색입니다.</li>
+        <li><b>선은 1px 괘선.</b> 카드 테두리는 inset 링으로 그리고, 그림자는 떠 있는 요소에만 씁니다.</li>
+        <li><b>모서리는 역할별.</b> 버튼 8, 카드 12, 패널 16, 미디어 24, 칩·검색은 알약 모양입니다.</li>
+        <li><b>장식은 화면당 하나.</b> 점선 격자나 어두운 띠는 한 번만 씁니다.</li>
+        <li><b>그림 대신 실제 제품 화면.</b> 일러스트 대신 단순화한 UI 조각을 씁니다.</li>
+        <li><b>읽는 글자는 4.5:1 이상.</b> 가장 옅은 회색(#9fa5ba)은 비활성·자리표시자 전용입니다.</li>
+        <li><b>한글 기준.</b> 어절 단위로 줄바꿈하고(keep-all), 본문 행간은 1.6, 터치 영역은 44px 이상입니다.</li>
+      </ol>
+    </div>
+
+    <div class="card span-12">
+      <h3>색 · 역할 토큰</h3>
+      <p class="meta">컴포넌트는 역할 토큰만 씁니다. 값은 현재 테마 기준으로 자동 표시됩니다.</p>
+      <div class="swatches" id="swatches"></div>
+    </div>
+
+    <div class="card span-6">
+      <h3>글꼴 · 크기</h3>
+      <p class="meta">Pretendard(없으면 Inter + Noto Sans KR). 코드·수치는 JetBrains Mono.</p>
+      <div class="type-row"><code>display 64/74</code><div class="display" style="font-size:clamp(32px,5vw,64px);line-height:1.15">결이 같은 화면</div></div>
+      <div class="type-row"><code>h1 48/58</code><div class="h1" style="font-size:clamp(28px,4vw,48px);line-height:1.2">배포 전에 점검하세요</div></div>
+      <div class="type-row"><code>h2 36/46</code><div class="h2" style="font-size:clamp(24px,3vw,36px);line-height:1.28">점검부터 조치까지</div></div>
+      <div class="type-row"><code>h3 24/32</code><div class="h3">이번 주 점검 결과</div></div>
+      <div class="type-row"><code>h4 20/28</code><div class="h4">조치 요청 보내기</div></div>
+      <div class="type-row"><code>body 16/26</code><div>저장소를 연결하면 개인정보 노출과 비밀키 하드코딩을 찾아 알려 드립니다.</div></div>
+      <div class="type-row"><code>sm 14/22</code><div class="meta" style="color:var(--text-2)">마지막 점검 11월 20일 오후 3시 12분</div></div>
+      <div class="type-row"><code>mono</code><div class="mono">OPENAI_API_KEY = "sk-…" · app/config.py:12</div></div>
+    </div>
+
+    <div class="card span-6">
+      <h3>간격 · 모서리 · 그림자</h3>
+      <p class="meta">간격은 4px 단위. 섹션 간격은 160 → 96 → 64px로 줄어듭니다.</p>
+      <div class="scale" id="spacing"></div>
+      <div style="height:20px"></div>
+      <div class="radii">
+        <div><i style="border-radius:var(--r-sm)"></i>6 작은버튼</div>
+        <div><i style="border-radius:var(--r-md)"></i>8 버튼</div>
+        <div><i style="border-radius:var(--r-lg)"></i>12 카드</div>
+        <div><i style="border-radius:var(--r-xl)"></i>16 패널</div>
+        <div><i style="border-radius:var(--r-2xl)"></i>24 미디어</div>
+        <div><i style="border-radius:var(--r-full)"></i>알약</div>
+      </div>
+      <div style="height:20px"></div>
+      <div class="shadows">
+        <div style="box-shadow:inset 0 0 0 1px var(--line)">링 1px</div>
+        <div style="box-shadow:var(--shadow-sm)">shadow-sm</div>
+        <div style="box-shadow:var(--shadow-md)">shadow-md</div>
+        <div style="box-shadow:var(--shadow-lg)">shadow-lg</div>
+      </div>
+    </div>
+
+    <div class="card span-12">
+      <h3>컴포넌트</h3>
+      <p class="meta">components.css 한 파일. 눌러 보면 상태가 바뀝니다.</p>
+      <div class="comp-row"><p class="meta">버튼: 주요(화면당 1개) · 보조 · 외곽선 · 고스트 · 위험</p>
+        <button class="btn btn-primary">점검 시작</button>
+        <button class="btn btn-secondary">작동 방식 보기</button>
+        <button class="btn btn-outline">내보내기</button>
+        <button class="btn btn-ghost">취소</button>
+        <button class="btn btn-danger btn-sm">연결 해제</button>
+        <button class="btn btn-primary btn-sm">작은 버튼</button>
+        <button class="btn btn-primary" disabled>비활성</button>
+        <a class="link-arrow" href="#tokens">전체 보기</a>
+      </div>
+      <div class="comp-row"><p class="meta">버튼 크기: 작게 36 · 기본 44 · 크게 52 · 아주 크게 64(히어로·마지막 행동 유도, 화면에 한 묶음만). 위 '크기'로 함께 커집니다</p>
+        <button class="btn btn-primary btn-sm">작게</button>
+        <button class="btn btn-primary">기본</button>
+        <button class="btn btn-primary btn-lg">크게</button>
+        <button class="btn btn-primary btn-xl">아주 크게</button>
+        <button class="btn btn-secondary btn-xl">보조 아주 크게</button>
+      </div>
+      <div class="comp-row"><p class="meta">입력 · 큰 검색창</p>
+        <div class="field" style="flex:1 1 220px"><label class="label" for="demo-name">저장소 주소</label><input class="input" id="demo-name" placeholder="github.com/기관/저장소"><span class="hint">공개·비공개 저장소 모두 됩니다.</span></div>
+        <div class="field" style="flex:1 1 220px"><label class="label" for="demo-err">담당자 이메일</label><input class="input" id="demo-err" value="hong@" aria-invalid="true"><span class="hint" style="color:var(--danger)">이메일 형식이 아닙니다. @ 뒤에 도메인을 넣어 주세요.</span></div>
+        <label class="search" style="flex:1 1 100%"><svg class="icon"><use href="#i-search"/></svg><input id="demo-search" placeholder="프로젝트 이름이나 취약점으로 검색"><kbd>/</kbd></label>
+      </div>
+      <div class="comp-row"><p class="meta">칩(필터) · 세그먼트 · 밑줄 탭</p>
+        <div class="chips" data-single>
+          <button class="chip" aria-pressed="true">전체 <span class="count">24</span></button>
+          <button class="chip" aria-pressed="false">진행 중 <span class="count">3</span></button>
+          <button class="chip" aria-pressed="false">조치 필요 <span class="count">5</span></button>
+        </div>
+        <div class="segmented" role="tablist"><button role="tab" aria-selected="true">결과</button><button role="tab" aria-selected="false">이력</button><button role="tab" aria-selected="false">설정</button></div>
+        <div class="tabs" role="tablist" style="flex:1 1 260px"><button role="tab" aria-selected="true">개요</button><button role="tab" aria-selected="false">발견 항목</button><button role="tab" aria-selected="false">조치 기록</button></div>
+      </div>
+      <div class="comp-row"><p class="meta">배지 · 상태 (의미색은 강조색과 별개)</p>
+        <span class="badge badge--accent">신규</span>
+        <span class="badge badge--success"><i class="dot"></i>통과</span>
+        <span class="badge badge--warning"><i class="dot"></i>검토 필요</span>
+        <span class="badge badge--danger"><i class="dot"></i>조치 필요</span>
+        <span class="badge">초안</span>
+        <span class="toast"><svg class="icon icon-sm"><use href="#i-shield"/></svg>조치 요청을 보냈습니다</span>
+      </div>
+    </div>
+
+    <div class="card span-12">
+      <h3>무엇을 어디서 가져왔나</h3>
+      <p class="meta">분석 원문은 references/sources.md에 있습니다.</p>
+      <div class="table-wrap">
+        <table class="table src-table">
+          <thead><tr><th>영역</th><th>AccessGrid에서</th><th>Refero에서</th><th>표준에서 바꾼 점</th></tr></thead>
+          <tbody>
+            <tr><td>색</td><td>파랑 #285df5 하나만 강조</td><td>파랑 기운 쿨 그레이, fill/text/stroke 역할 이름</td><td>강조색을 경기도 혁신 하늘(#0084bb)로 바꿈. 옅은 회색 글자 대비를 4.85:1 이상으로 올림</td></tr>
+            <tr><td>글꼴</td><td>그로테스크 제목, 자간 -0.035em</td><td>세리프 제목(편집형)</td><td>한글용 Pretendard, 명조는 선택지로만</td></tr>
+            <tr><td>구조</td><td>세로 레일, 괘선 표, 섹션 160px</td><td>왼쪽 사이드바 + 큰 검색 + 칩</td><td>마케팅은 레일, 업무앱은 사이드바 셸</td></tr>
+            <tr><td>표면</td><td>어두운 띠 1회, 제품 UI 그림</td><td>유리 효과, inset 1px 링, 옅은 파란 그림자</td><td>그림자는 떠 있는 요소에만</td></tr>
+            <tr><td>모양</td><td>버튼 6~8, 카드 12~16</td><td>8·12·16·20·24·알약</td><td>역할별 6단계로 정리</td></tr>
+            <tr><td>움직임</td><td>움직임 줄이기 대응</td><td>200ms ease 일괄</td><td>150/200/300ms 세 단계</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 1-2. 폼·도구 ======================= -->
+<section class="view" id="view-controls" hidden>
+  <div class="view-head">
+    <div>
+      <h1 class="h2 two-tone"><span>폼·도구</span><span class="tone-muted">업무 화면에 자주 쓰는 부품</span></h1>
+      <p class="lead">모두 눌러 볼 수 있습니다. 모양은 components.css, 동작은 components.js에 있습니다. 내용은 예시 데이터입니다.</p>
+    </div>
+  </div>
+  <div class="ctl-layout">
+    <nav class="ctl-toc" aria-label="부품 목록">
+      <button type="button" data-jump="c-input">입력</button>
+      <button type="button" data-jump="c-choice">선택</button>
+      <button type="button" data-jump="c-date">날짜·시간</button>
+      <button type="button" data-jump="c-file">파일</button>
+      <button type="button" data-jump="c-nav">탐색·메뉴</button>
+      <button type="button" data-jump="c-feedback">알림·상태</button>
+      <button type="button" data-jump="c-motion">움직임</button>
+      <button type="button" data-jump="c-empty">빈 화면</button>
+      <button type="button" data-jump="c-overlay">대화상자·서랍</button>
+      <button type="button" data-jump="c-data">표·데이터</button>
+    </nav>
+    <div class="ctl-main">
+
+      <!-- 입력 -->
+      <section class="ctl-sec" id="c-input">
+        <header><h2 class="h3">입력</h2><p class="meta">라벨은 위, 도움말과 오류는 아래에 둡니다. 오류 문구에는 고치는 방법을 씁니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo">
+            <h3>기본 입력과 상태</h3><p class="meta">필수 · 읽기 전용 · 비활성 · 오류</p>
+            <div class="field"><label class="label req" for="f-title">사업명</label><input class="input" id="f-title" value="민원 안내 챗봇 고도화"></div>
+            <div class="field"><label class="label" for="f-docno">문서번호</label><input class="input" id="f-docno" value="스마트행정팀-1184" readonly><span class="hint">저장하면 자동으로 매겨집니다.</span></div>
+            <div class="field"><label class="label" for="f-dis">기안일</label><input class="input" id="f-dis" value="2026. 11. 21.(토)" disabled></div>
+            <div class="field"><label class="label req" for="f-mail">담당자 이메일</label><input class="input" id="f-mail" value="hong@" aria-invalid="true" aria-describedby="f-mail-err"><span class="hint is-error" id="f-mail-err">이메일 형식이 아닙니다. @ 뒤에 도메인을 넣어 주세요.</span></div>
+          </div>
+          <div class="card demo">
+            <h3>앞뒤 붙임</h3><p class="meta">단위·아이콘·지우기·보기 버튼을 입력칸 안에 붙입니다</p>
+            <div class="field"><label class="label" for="f-amt">사업비</label><div class="input-group"><input id="f-amt" data-ds="amount" inputmode="numeric" value="125000000"><span class="addon">원</span></div><span class="hint" data-amount-hint="f-amt"></span></div>
+            <div class="field"><label class="label" for="f-q">검색어</label><div class="input-group"><span class="addon"><svg class="icon icon-sm"><use href="#i-search"/></svg></span><input id="f-q" value="개인정보 영향평가"><button type="button" class="addon" data-ds-clear aria-label="검색어 지우기">×</button></div></div>
+            <div class="field"><label class="label" for="f-url">누리집 주소</label><div class="input-group"><span class="addon">https://</span><input id="f-url" placeholder="www.example.go.kr"></div></div>
+            <div class="field"><label class="label" for="f-pw">비밀번호</label><div class="input-group"><input id="f-pw" type="password" value="gaon-2026!"><button type="button" class="addon" data-ds-reveal aria-pressed="false">보기</button></div></div>
+          </div>
+          <div class="card demo">
+            <h3>여러 줄 · 글자 수</h3><p class="meta">글자 수 제한이 있으면 오른쪽 아래에 남은 양을 보여 줍니다</p>
+            <div class="field"><label class="label" for="f-sum">사업 개요</label><textarea class="textarea" id="f-sum" maxlength="200" data-ds-counter>민원인이 자주 묻는 질문 120개에 24시간 답하는 챗봇을 만듭니다. 상담 연결 전 대기 시간을 줄이는 것이 목표입니다.</textarea><div class="field-row"><span class="hint">결재권자가 처음 읽는 문단입니다.</span><span class="counter"></span></div></div>
+          </div>
+          <div class="card demo">
+            <h3>숫자 증감</h3><p class="meta">작은 정수(인원·수량)는 ± 버튼, 큰 수는 일반 입력</p>
+            <div class="field"><label class="label" for="f-ppl">참석 인원</label><div><div class="stepper"><button type="button" data-step="-1" aria-label="한 명 줄이기">−</button><input id="f-ppl" type="number" min="1" max="40" value="8"><button type="button" data-step="1" aria-label="한 명 늘리기">+</button></div></div><span class="hint">회의실 정원 40명</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 선택 -->
+      <section class="ctl-sec" id="c-choice">
+        <header><h2 class="h3">선택</h2><p class="meta">고를 것이 2~5개면 라디오·선택 카드, 6개 이상이면 선택 상자, 여러 개를 고르면 체크박스나 다중 선택을 씁니다. 선택된 상태는 하늘색입니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo">
+            <h3>체크박스</h3><p class="meta">전체 선택은 일부만 고르면 ‘−’ 상태가 됩니다</p>
+            <div class="choice-list" data-ds="check-group">
+              <label class="check"><input type="checkbox" data-check-all><span>붙임 문서 전체</span></label>
+              <div class="choice-list indent">
+                <label class="check"><input type="checkbox" checked><span>사업계획서.hwpx</span></label>
+                <label class="check"><input type="checkbox"><span>예산 산출 내역.xlsx</span></label>
+                <label class="check"><input type="checkbox" checked><span>개인정보 영향평가서.pdf</span></label>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" checked><span>개인정보 수집·이용에 동의합니다<small>수집 항목: 이름, 소속, 연락처 · 보유 기간 1년</small></span></label>
+            <label class="check"><input type="checkbox" disabled><span>외부 공유 허용<small>보안 담당자 승인 후 켤 수 있습니다</small></span></label>
+          </div>
+          <div class="card demo">
+            <h3>라디오</h3><p class="meta">하나만 고르고, 기본값을 미리 골라 둡니다</p>
+            <fieldset class="fieldset"><legend class="label">정보공개 구분</legend>
+              <div class="choice-list">
+                <label class="radio"><input type="radio" name="open" checked><span>공개</span></label>
+                <label class="radio"><input type="radio" name="open"><span>부분공개<small>개인정보 등 일부를 가리고 공개합니다</small></span></label>
+                <label class="radio"><input type="radio" name="open"><span>비공개<small>정보공개법 제9조의 비공개 사유를 골라야 합니다</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="card demo">
+            <h3>선택 카드</h3><p class="meta">각 선택지에 설명이 필요할 때. 고른 카드는 하늘색 2px 테두리</p>
+            <fieldset class="fieldset"><legend class="label">처리 기한</legend>
+              <div class="option-cards">
+                <label class="option-card"><input type="radio" name="prio" checked><b>일반</b><span>7일 이내</span></label>
+                <label class="option-card"><input type="radio" name="prio"><b>긴급</b><span>3일 이내</span></label>
+                <label class="option-card"><input type="radio" name="prio"><b>즉시</b><span>오늘 안에</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="card demo">
+            <h3>스위치</h3><p class="meta">누르자마자 적용되는 설정에만 씁니다. 저장 버튼이 필요하면 체크박스를 씁니다</p>
+            <div class="switch-list">
+              <label class="switch"><span>메일 알림<small>결재 요청과 반려를 메일로 받습니다</small></span><input type="checkbox" checked></label>
+              <label class="switch"><span>주간 보고서 자동 발송<small>매주 월요일 오전 9시</small></span><input type="checkbox"></label>
+              <label class="switch"><span>문자 알림<small>기관 문자 서비스 연동 후 쓸 수 있습니다</small></span><input type="checkbox" disabled></label>
+            </div>
+          </div>
+          <div class="card demo">
+            <h3>선택 상자</h3><p class="meta">검색과 묶음 제목을 넣을 수 있습니다. 방향키·Enter·Esc로도 고릅니다</p>
+            <div class="field"><span class="label" id="l-dept">부서</span>
+              <div class="ds-pop" data-ds="select">
+                <button type="button" class="select-trigger" data-ds-trigger aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-dept"><span class="value placeholder">부서를 고르세요</span><svg class="icon icon-sm caret"><use href="#i-chev-d"/></svg></button>
+                <div class="popover" hidden>
+                  <div class="popover-search"><div class="input-group"><span class="addon"><svg class="icon icon-sm"><use href="#i-search"/></svg></span><input aria-label="부서 이름 검색" placeholder="부서 이름 검색"></div></div>
+                  <ul class="listbox" role="listbox" aria-labelledby="l-dept">
+                    <li class="list-group-label" role="presentation">디지털정책과</li>
+                    <li role="option" class="option" aria-selected="false">스마트행정팀<span class="sub">12명</span></li>
+                    <li role="option" class="option" aria-selected="false">정보보안팀<span class="sub">8명</span></li>
+                    <li role="option" class="option" aria-selected="false">데이터정책팀<span class="sub">9명</span></li>
+                    <li class="list-group-label" role="presentation">기획조정실</li>
+                    <li role="option" class="option" aria-selected="false">예산담당관<span class="sub">21명</span></li>
+                    <li role="option" class="option" aria-selected="false">법무담당관<span class="sub">7명</span></li>
+                    <li role="option" class="option" aria-disabled="true">감사담당관<span class="sub">권한 없음</span></li>
+                  </ul>
+                </div>
+                <input type="hidden" name="dept">
+              </div>
+            </div>
+            <div class="field"><label class="label" for="f-year">회계연도 <span class="meta">(기본 select)</span></label><select class="select" id="f-year"><option>2026년</option><option>2025년</option><option>2024년</option></select></div>
+          </div>
+          <div class="card demo">
+            <h3>다중 선택 · 슬라이더</h3><p class="meta">고른 항목은 태그로 남고, 지우기는 × 또는 Backspace</p>
+            <div class="field"><span class="label" id="l-cc">참조자</span>
+              <div class="ds-pop" data-ds="multiselect">
+                <div class="tag-input"><input aria-labelledby="l-cc" placeholder="이름이나 부서로 찾기"></div>
+                <div class="popover" hidden>
+                  <ul class="listbox" role="listbox" aria-multiselectable="true" aria-labelledby="l-cc">
+                    <li role="option" class="option" aria-selected="true" data-label="김민수">김민수<span class="sub">스마트행정팀</span></li>
+                    <li role="option" class="option" aria-selected="true" data-label="이서연">이서연<span class="sub">정보보안팀</span></li>
+                    <li role="option" class="option" aria-selected="false" data-label="박지훈">박지훈<span class="sub">예산담당관</span></li>
+                    <li role="option" class="option" aria-selected="false" data-label="최유진">최유진<span class="sub">데이터정책팀</span></li>
+                    <li role="option" class="option" aria-selected="false" data-label="정하늘">정하늘<span class="sub">법무담당관</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="field"><div class="field-row"><label class="label" for="f-days">기한 알림</label><output class="meta" data-ds-output-for="f-days"></output></div><input class="range" type="range" id="f-days" min="1" max="14" value="3" data-suffix="일 전"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 날짜·시간 -->
+      <section class="ctl-sec" id="c-date">
+        <header><h2 class="h3">날짜·시간</h2><p class="meta">한 주는 일요일부터 시작합니다. 일요일·공휴일은 빨강, 토요일은 하늘색, 오늘은 점. 날짜는 ‘2026. 11. 27.(금)’ 형식으로 씁니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo">
+            <h3>날짜 하나 · 시간</h3><p class="meta">시간은 30분 단위로 고르고, 못 쓰는 시간은 흐리게 막습니다</p>
+            <div class="field"><span class="label" id="l-meet">회의일</span>
+              <div class="ds-pop" data-ds="datepicker" data-mode="single" data-value="2026-11-27">
+                <button type="button" class="select-trigger" data-ds-trigger aria-haspopup="dialog" aria-expanded="false" aria-labelledby="l-meet"><span class="value placeholder">날짜를 고르세요</span><svg class="icon icon-sm trail"><use href="#i-calendar"/></svg></button>
+                <div class="popover" hidden role="dialog" aria-label="날짜 고르기"><div class="cal-mount"></div></div>
+                <input type="hidden" name="meet-date">
+              </div>
+            </div>
+            <div class="field"><span class="label" id="l-time">시작 시간</span>
+              <div class="ds-pop" data-ds="select">
+                <button type="button" class="select-trigger" data-ds-trigger aria-haspopup="listbox" aria-expanded="false" aria-labelledby="l-time"><span class="value placeholder">시간을 고르세요</span><svg class="icon icon-sm trail"><use href="#i-clock"/></svg></button>
+                <div class="popover" hidden><ul class="listbox" role="listbox" id="time-list" aria-labelledby="l-time"></ul></div>
+                <input type="hidden" name="meet-time">
+              </div>
+            </div>
+          </div>
+          <div class="card demo">
+            <h3>기간 · 바로가기</h3><p class="meta">시작일과 끝일을 차례로 누르거나, 왼쪽 바로가기를 씁니다. 적용을 눌러야 닫힙니다</p>
+            <div class="field"><span class="label" id="l-period">신청 기간</span>
+              <div class="ds-pop" data-ds="datepicker" data-mode="range" data-start="2026-11-01" data-end="2026-11-21">
+                <button type="button" class="select-trigger" data-ds-trigger aria-haspopup="dialog" aria-expanded="false" aria-labelledby="l-period"><span class="value placeholder">기간을 고르세요</span><svg class="icon icon-sm trail"><use href="#i-calendar"/></svg></button>
+                <div class="popover range-pop" hidden role="dialog" aria-label="기간 고르기">
+                  <div class="presets">
+                    <button type="button" data-preset="today">오늘</button><button type="button" data-preset="week">이번 주</button><button type="button" data-preset="month">이번 달</button>
+                    <button type="button" data-preset="lastmonth">지난달</button><button type="button" data-preset="last30">최근 30일</button><button type="button" data-preset="quarter">이번 분기</button>
+                  </div>
+                  <div><div class="cal-mount"></div><div class="cal-foot"><button type="button" class="btn btn-ghost btn-sm" data-cal-action="clear">지우기</button><button type="button" class="btn btn-primary btn-sm" data-cal-action="apply">적용</button></div></div>
+                </div>
+                <input type="hidden" name="from"><input type="hidden" name="to">
+              </div>
+            </div>
+          </div>
+          <div class="card demo">
+            <h3>펼친 달력</h3><p class="meta">공휴일에 마우스를 올리면 이름이 나옵니다. 방향키로 날짜를 옮깁니다</p>
+            <div class="cal-card" data-ds="calendar" data-value="2026-11-21"></div>
+          </div>
+          <div class="card demo wide">
+            <div class="month-head"><h3 class="h4">2026년 11월 일정</h3><div class="segmented" role="tablist"><button role="tab" aria-selected="true">월</button><button role="tab" aria-selected="false">주</button><button role="tab" aria-selected="false">목록</button></div></div>
+            <div id="monthDemo" class="month"></div>
+            <p class="meta" style="margin:0">좁은 화면에서는 일정 이름이 색 막대로 줄어듭니다. 일정 색은 회색 기본, 내 일정은 하늘색, 기한은 빨강 세 가지만 씁니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 파일 -->
+      <section class="ctl-sec" id="c-file">
+        <header><h2 class="h3">파일</h2><p class="meta">허용 형식과 용량을 미리 알리고, 올리는 중에는 진행률을, 실패하면 이유를 보여 줍니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo wide">
+            <h3>붙임 파일 올리기</h3><p class="meta">끌어다 놓거나 눌러서 고릅니다. 이 시안에서는 실제로 보내지 않고 진행률만 흉내 냅니다</p>
+            <div class="dropzone" data-ds="dropzone" role="button" tabindex="0" aria-label="파일 올리기">
+              <svg class="icon"><use href="#i-upload"/></svg>
+              <span><b>파일을 끌어다 놓거나 눌러서 고르세요</b></span>
+              <span class="meta">HWPX · PDF · XLSX · 파일당 20MB까지</span>
+              <input type="file" multiple>
+            </div>
+            <div class="file-list" id="fileList">
+              <div class="file-item"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-file"/></svg></span><div class="grow"><span class="name">사업계획서.hwpx · 2.4MB</span><div class="progress progress--success"><i style="width:100%"></i></div></div><button type="button" class="icon-btn" aria-label="빼기" data-tip="빼기"><svg class="icon icon-sm"><use href="#i-x-circle"/></svg></button></div>
+              <div class="file-item"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-file"/></svg></span><div class="grow"><span class="name">예산 산출 내역.xlsx · 0.8MB</span><div class="progress"><i style="width:64%"></i></div></div><button type="button" class="icon-btn" aria-label="올리기 취소" data-tip="취소"><svg class="icon icon-sm"><use href="#i-x-circle"/></svg></button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 탐색·메뉴 -->
+      <section class="ctl-sec" id="c-nav">
+        <header><h2 class="h3">탐색·메뉴</h2><p class="meta">지금 어디에 있는지(경로·단계)와 어디로 갈 수 있는지(쪽 번호·메뉴·명령 찾기)를 보여 줍니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo">
+            <h3>경로 · 단계</h3><p class="meta">경로의 마지막은 현재 화면이라 링크가 아닙니다</p>
+            <nav aria-label="경로"><ol class="breadcrumb"><li><a href="#controls">홈</a></li><li><a href="#controls">전자결재</a></li><li><span aria-current="page">결재 대기</span></li></ol></nav>
+            <ol class="wizard" aria-label="기안 단계">
+              <li class="is-done"><span>1단계</span><b>기본 정보</b></li>
+              <li class="is-done"><span>2단계</span><b>붙임</b></li>
+              <li class="is-current" aria-current="step"><span>3단계</span><b>결재선</b></li>
+              <li><span>4단계</span><b>확인</b></li>
+            </ol>
+          </div>
+          <div class="card demo">
+            <h3>쪽 번호</h3><p class="meta">전체 건수를 함께 쓰고, 한 쪽에 보일 개수를 고르게 합니다</p>
+            <div class="row-wrap" style="justify-content:space-between">
+              <span class="meta">전체 1,284건 중 1–20</span>
+              <nav class="pagination" aria-label="쪽 번호"><button type="button" disabled aria-label="이전 쪽">‹</button><button type="button" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><span class="gap">…</span><button type="button">65</button><button type="button" aria-label="다음 쪽">›</button></nav>
+            </div>
+            <div class="field" style="max-width:160px"><label class="label" for="f-size">한 쪽에</label><select class="select" id="f-size"><option>20건씩</option><option>50건씩</option><option>100건씩</option></select></div>
+          </div>
+          <div class="card demo">
+            <h3>더 보기 메뉴</h3><p class="meta">자주 안 쓰는 행동을 숨깁니다. 위험한 행동은 맨 아래에 빨강으로 둡니다</p>
+            <div class="row-wrap">
+              <div class="ds-pop" data-ds="menu">
+                <button type="button" class="btn btn-outline" data-ds-trigger aria-haspopup="menu" aria-expanded="false">더 보기 <svg class="icon icon-sm"><use href="#i-chev-d"/></svg></button>
+                <div class="popover menu" hidden role="menu">
+                  <button type="button" class="menu-item" role="menuitem"><svg class="icon"><use href="#i-copy"/></svg>복사본 만들기<span class="kbd">Ctrl D</span></button>
+                  <button type="button" class="menu-item" role="menuitem"><svg class="icon"><use href="#i-edit"/></svg>제목 바꾸기</button>
+                  <button type="button" class="menu-item" role="menuitem"><svg class="icon"><use href="#i-download"/></svg>HWPX로 내려받기</button>
+                  <div class="menu-sep" role="separator"></div>
+                  <button type="button" class="menu-item danger" role="menuitem" data-ds-open="dlg-delete"><svg class="icon"><use href="#i-trash"/></svg>삭제</button>
+                </div>
+              </div>
+              <div class="ds-pop" data-ds="menu">
+                <button type="button" class="icon-btn" data-ds-trigger aria-haspopup="menu" aria-expanded="false" aria-label="행 메뉴" data-tip="더 보기"><svg class="icon"><use href="#i-more"/></svg></button>
+                <div class="popover menu" hidden role="menu">
+                  <button type="button" class="menu-item" role="menuitem" data-ds-open="drawer-doc">자세히 보기</button>
+                  <button type="button" class="menu-item" role="menuitem">결재선 바꾸기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card demo">
+            <h3>명령 찾기</h3><p class="meta">메뉴가 많은 업무 도구에 둡니다. 어디서나 Ctrl+K로 열립니다</p>
+            <button type="button" class="search" data-ds-open="palette" style="width:100%;border:0;cursor:pointer;font:inherit;font-size:15px;height:48px"><svg class="icon"><use href="#i-search"/></svg><span style="flex:1;text-align:left">메뉴나 할 일 찾기</span><span class="kbd">Ctrl K</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 알림·상태 -->
+      <section class="ctl-sec" id="c-feedback">
+        <header><h2 class="h3">알림·상태</h2><p class="meta">화면에 머무는 알림은 배너, 지나가는 결과는 토스트, 기다림은 스피너·뼈대로 보여 줍니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo wide">
+            <h3>배너</h3><p class="meta">바탕은 무채색, 아이콘만 의미색입니다. 실패만 옅은 빨강 바탕을 씁니다</p>
+            <div class="alert alert--info"><svg class="icon"><use href="#i-info"/></svg><div class="grow"><b>12월 1일부터 새 기안 양식을 씁니다</b>이전 양식으로 만든 초안은 11월 30일까지 올려 주세요.</div><button type="button" class="icon-btn" data-ds-dismiss aria-label="알림 닫기"><svg class="icon icon-sm"><use href="#i-x-circle"/></svg></button></div>
+            <div class="alert alert--success"><svg class="icon"><use href="#i-check-circle"/></svg><div class="grow"><b>결재가 끝났습니다</b>시행 문서가 기록물 관리 시스템으로 넘어갔습니다.</div></div>
+            <div class="alert alert--warning"><svg class="icon"><use href="#i-alert"/></svg><div class="grow"><b>조치 기한이 사흘 남았습니다</b>비밀키 하드코딩 1건이 아직 조치되지 않았습니다.</div><button type="button" class="btn btn-secondary btn-sm">조치하기</button></div>
+            <div class="alert alert--danger"><svg class="icon"><use href="#i-x-circle"/></svg><div class="grow"><b>파일을 올리지 못했습니다</b>파일당 20MB까지 올릴 수 있습니다. 파일을 나눠서 다시 올려 주세요.</div><button type="button" class="btn btn-secondary btn-sm">다시 올리기</button></div>
+          </div>
+          <div class="card demo">
+            <h3>토스트 · 말풍선</h3><p class="meta">토스트는 끝난 일을 과거형으로 알리고 2.6초 뒤 사라집니다</p>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-secondary" data-ds-toast="저장했습니다" data-tone="success">저장 결과</button>
+              <button type="button" class="btn btn-secondary" data-ds-toast="연결이 끊겨 보내지 못했습니다. 다시 시도해 주세요" data-tone="danger">실패 결과</button>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="icon-btn" data-tip="내려받기" aria-label="내려받기"><svg class="icon"><use href="#i-download"/></svg></button>
+              <button type="button" class="icon-btn" data-tip="복사" aria-label="복사"><svg class="icon"><use href="#i-copy"/></svg></button>
+              <button type="button" class="icon-btn" data-tip="삭제" aria-label="삭제"><svg class="icon"><use href="#i-trash"/></svg></button>
+              <span class="meta">아이콘만 있는 버튼에는 말풍선을 붙입니다</span>
+            </div>
+          </div>
+          <div class="card demo">
+            <h3>진행 · 기다림</h3><p class="meta">2초 넘게 걸리면 뼈대, 버튼 안의 작업은 스피너</p>
+            <div class="field"><div class="field-row"><span class="label">결재 진행</span><span class="meta num">2 / 3</span></div><div class="progress"><i style="width:66%"></i></div></div>
+            <div class="row-wrap"><button type="button" class="btn btn-primary" id="loadBtn">저장</button><span class="spinner" aria-label="불러오는 중"></span><span class="meta">불러오는 중…</span></div>
+            <div class="stack" aria-hidden="true" style="gap:12px">
+              <div class="sk-row"><span class="skeleton" style="width:36px;height:36px;border-radius:8px"></span><div class="stack" style="gap:8px;flex:1"><span class="skeleton" style="height:12px;width:60%"></span><span class="skeleton" style="height:10px;width:40%"></span></div></div>
+              <div class="sk-row"><span class="skeleton" style="width:36px;height:36px;border-radius:8px"></span><div class="stack" style="gap:8px;flex:1"><span class="skeleton" style="height:12px;width:72%"></span><span class="skeleton" style="height:10px;width:30%"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 움직임 -->
+      <section class="ctl-sec" id="c-motion">
+        <header><h2 class="h3">움직임</h2><p class="meta">상태가 바뀌는 순간에만 짧게(0.15~0.3초) 움직입니다. 반복 움직임은 무언가를 기다리는 동안에만 씁니다. 운영체제의 ‘움직임 줄이기’를 켜면 모두 멈추고 완성된 화면이 바로 보입니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo">
+            <h3>AI 생각 중</h3><p class="meta">회전 표시 대신 무엇을 하는지 글자로 알리고, 그 위로 빛이 지나갑니다. <code>.text-shimmer</code> <code>.typing-dots</code></p>
+            <div class="chat-demo">
+              <div class="msg">이번 주 민원 처리 현황 정리해 줘</div>
+              <div class="ai-thinking" role="status"><svg class="icon"><use href="#i-sparkle"/></svg><span class="text-shimmer">민원 248건을 유형별로 나누는 중…</span></div>
+            </div>
+            <div class="row-wrap"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="meta">김민수 님이 검토 의견을 쓰는 중</span></div>
+          </div>
+          <div class="card demo" id="mo-count">
+            <h3>진행 링 · 숫자 올라가기</h3><p class="meta">처음 보일 때 한 번만 0부터 채웁니다(0.8초, 끝에서 느리게). <code>.ring</code> <code>data-ds-countup</code></p>
+            <div class="count-demo">
+              <div class="ring ring--lg" data-ds="ring" style="--p:86"><span data-ds-countup>86</span></div>
+              <dl class="count-list">
+                <div><dt>누적 점검</dt><dd data-ds-countup>128,440건</dd></div>
+                <div><dt>올해 가동률</dt><dd data-ds-countup>99.95%</dd></div>
+                <div><dt>평균 조치 기간</dt><dd data-ds-countup>3.2일</dd></div>
+              </dl>
+            </div>
+            <div><button type="button" class="btn btn-secondary btn-sm" data-ds-replay="mo-count">다시 보기</button></div>
+          </div>
+          <div class="card demo">
+            <h3>번호 단계</h3><p class="meta">선이 다음 원까지 차오르고, 끝난 단계는 숫자가 체크로 바뀝니다. <code>.progress-steps</code> <code>data-ds-step</code></p>
+            <ol class="progress-steps" id="stepsDemo" aria-label="기안 단계">
+              <li class="is-done"><span class="step-dot">1</span>기본 정보</li>
+              <li class="is-current" aria-current="step"><span class="step-dot">2</span>붙임</li>
+              <li><span class="step-dot">3</span>결재선</li>
+              <li><span class="step-dot">4</span>확인</li>
+            </ol>
+            <div class="row-wrap" style="justify-content:flex-end"><button type="button" class="btn btn-ghost btn-sm" id="stepsPrev" data-ds-step="prev" data-ds-target="stepsDemo">이전</button><button type="button" class="btn btn-primary btn-sm" id="stepsNext" data-ds-step="next" data-ds-target="stepsDemo">다음</button></div>
+          </div>
+          <div class="card demo">
+            <h3>처리 현황</h3><p class="meta">민원·요청이 어디까지 왔는지. 담당자 처리를 기다리는 단계만 은은하게 퍼집니다. <code>.progress-steps--track</code> <code>.is-waiting</code></p>
+            <ol class="progress-steps progress-steps--track" aria-label="민원 처리 현황">
+              <li class="is-done"><span class="step-dot"></span>접수<small>11. 18.</small></li>
+              <li class="is-done"><span class="step-dot"></span>담당 배정<small>11. 19.</small></li>
+              <li class="is-current is-waiting" aria-current="step"><span class="step-dot"></span>처리 중<small>기한 11. 25.</small></li>
+              <li><span class="step-dot"></span>답변 완료</li>
+            </ol>
+            <p class="meta" style="margin:0">세로로 쓸 때는 타임라인의 기다리는 단계에 <code>.is-waiting</code>을 붙입니다(결재 서랍·모바일 상세 화면 참고).</p>
+          </div>
+          <div class="card demo" id="mo-stagger">
+            <h3>순차 등장 · 스크롤 리빌</h3><p class="meta">목록·카드를 처음 불러올 때, 또는 스크롤해서 화면에 들어올 때 한 번 40ms 간격으로 떠오릅니다. 랜딩에서는 기능 소개·지원 환경·수치 줄·변경 이력 블록에 씁니다. 본문 글과 제목은 숨기지 않습니다. <code>data-ds="stagger"</code></p>
+            <div class="stack" data-ds="stagger" style="gap:8px">
+              <div class="finding"><span class="badge badge--danger">높음</span><span class="grow">비밀키가 코드에 그대로 있습니다</span></div>
+              <div class="finding"><span class="badge badge--danger">높음</span><span class="grow">내려받기 주소에 로그인 확인이 없습니다</span></div>
+              <div class="finding"><span class="badge badge--warning">중간</span><span class="grow">로그에 전화번호가 남습니다</span></div>
+              <div class="finding"><span class="badge badge--success">통과</span><span class="grow">관리자 화면 접근 제한</span></div>
+            </div>
+            <div><button type="button" class="btn btn-secondary btn-sm" data-ds-replay="mo-stagger">다시 보기</button></div>
+          </div>
+          <div class="card demo" id="mo-mask">
+            <h3>마스크 리빌</h3><p class="meta">랜딩 첫 화면 제목 한 곳에만. 줄마다 아래에서 잘려 올라오듯 한 번 드러납니다(0.6초). 업무 도구 화면에는 쓰지 않습니다. <code>.mask-reveal</code></p>
+            <div class="mask-demo"><p class="h2 two-tone mask-reveal" style="margin:0"><span class="line"><span>점검은 짧게.</span></span><span class="line tone-accent"><span>배포는 안심하고.</span></span></p></div>
+            <div><button type="button" class="btn btn-secondary btn-sm" data-ds-replay="mo-mask">다시 보기</button></div>
+          </div>
+          <div class="card demo">
+            <h3>미끄러짐 · 탄력</h3><p class="meta">고른 탭 표시가 옮겨 갑니다(role="tablist"인 탭·전환 버튼에 자동). 스위치·체크는 살짝 넘쳤다 멈춥니다. <code>.seg-ind</code> <code>--ease-spring</code></p>
+            <div class="tabs" role="tablist"><button role="tab" aria-selected="true">결재 대기 3</button><button role="tab" aria-selected="false">진행 중</button><button role="tab" aria-selected="false">완료</button><button role="tab" aria-selected="false">반려</button></div>
+            <div><div class="segmented" role="tablist"><button role="tab" aria-selected="false">일</button><button role="tab" aria-selected="true">주</button><button role="tab" aria-selected="false">월</button><button role="tab" aria-selected="false">목록</button></div></div>
+            <div class="row-wrap" style="gap:20px"><label class="switch"><span>알림 받기</span><input type="checkbox" checked></label><label class="check"><input type="checkbox" checked><span>메일로도 받기</span></label></div>
+          </div>
+          <div class="card demo">
+            <h3>지우기 · 되돌리기</h3><p class="meta">지운 행은 접히며 빠지고, 5초 안에 토스트의 ‘되돌리기’로 되살립니다. 서버 삭제는 그 뒤에 합니다. <code>data-ds-remove</code></p>
+            <div class="list-card">
+              <ul class="list" id="rmList">
+                <li class="list-row"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-file"/></svg></span><div class="grow"><b>2027년 AI 교육 계획(초안)</b><small>11월 20일 저장</small></div><button type="button" class="icon-btn" data-ds-remove="‘2027년 AI 교육 계획’ 초안을 지웠습니다" aria-label="지우기" data-tip="지우기"><svg class="icon icon-sm"><use href="#i-trash"/></svg></button></li>
+                <li class="list-row"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-file"/></svg></span><div class="grow"><b>회의록 요약기 확대 검토(초안)</b><small>11월 18일 저장</small></div><button type="button" class="icon-btn" data-ds-remove="‘회의록 요약기 확대 검토’ 초안을 지웠습니다" aria-label="지우기" data-tip="지우기"><svg class="icon icon-sm"><use href="#i-trash"/></svg></button></li>
+                <li class="list-row"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-file"/></svg></span><div class="grow"><b>민원 챗봇 답변 기준(초안)</b><small>11월 14일 저장</small></div><button type="button" class="icon-btn" data-ds-remove="‘민원 챗봇 답변 기준’ 초안을 지웠습니다" aria-label="지우기" data-tip="지우기"><svg class="icon icon-sm"><use href="#i-trash"/></svg></button></li>
+              </ul>
+              <div class="empty empty--compact" id="rmEmpty" hidden><span class="icon-box"><svg class="icon"><use href="#i-trash"/></svg></span><b>초안을 모두 지웠습니다</b><p>지운 초안은 30일 동안 휴지통에 있습니다.</p><div class="actions"><button type="button" class="btn btn-secondary btn-sm" id="rmRefill">예시 다시 채우기</button></div></div>
+            </div>
+          </div>
+          <div class="card demo wide" id="mo-zoom">
+            <h3>확대 전환</h3><p class="meta">누른 카드가 상세 화면으로 커지며 이어집니다. View Transitions를 지원하는 브라우저(크롬·엣지·사파리 18 이상)에서만 움직이고, 나머지는 바로 바뀝니다. <code>ds.transition()</code></p>
+            <div id="zoomDemo">
+              <div class="zoom-grid">
+                <button type="button" class="zoom-card" data-desc="FastAPI · 비밀키 1건, 로그 개인정보 1건"><span class="zoom-tile zt-ink">86<small>/100</small></span><b>민원 안내 챗봇</b><span class="meta">조치 필요 2</span></button>
+                <button type="button" class="zoom-card" data-desc="Streamlit · 문제 없음"><span class="zoom-tile zt-sky">94<small>/100</small></span><b>예산 대시보드</b><span class="meta">통과</span></button>
+                <button type="button" class="zoom-card" data-desc="Next.js · 47개 중 18개 확인함"><span class="zoom-tile">—</span><b>회의록 요약기</b><span class="meta">점검 중</span></button>
+              </div>
+              <div class="zoom-detail" hidden>
+                <div><button type="button" class="btn btn-ghost btn-sm" data-zoom-back><svg class="icon icon-sm"><use href="#i-chev-l"/></svg>프로젝트 목록</button></div>
+                <span class="zoom-tile"></span>
+                <div><h4 class="h4" data-zoom-title></h4><p class="meta" style="margin:4px 0 0" data-zoom-desc></p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 빈 화면 -->
+      <section class="ctl-sec" id="c-empty">
+        <header><h2 class="h3">빈 화면 9가지</h2><p class="meta">비어 있는 이유가 다르면 문구와 행동도 달라야 합니다. 무엇이 비었는지, 무엇을 하면 채워지는지를 쓰고 행동은 하나만 둡니다. <code>.empty</code> <code>.empty--compact</code> <code>.empty--done</code></p></header>
+        <div class="empty-grid">
+          <figure class="empty-case"><div class="empty empty--compact"><span class="icon-box"><svg class="icon"><use href="#i-folder-plus"/></svg></span><b>아직 만든 점검이 없습니다</b><p>저장소를 연결하면 첫 결과가 10분 안에 나옵니다.</p><div class="actions"><button type="button" class="btn btn-secondary btn-sm">저장소 연결</button></div></div><figcaption><b><span>01</span>첫 사용</b>처음 들어와 아무것도 없을 때 → 만들기. 실제 화면에서는 이 버튼이 주요 버튼입니다</figcaption></figure>
+          <figure class="empty-case"><div class="empty empty--compact"><span class="icon-box"><svg class="icon"><use href="#i-search"/></svg></span><b>‘개인정보 영향평과’ 결과가 없습니다</b><p>맞춤법을 확인하거나 낱말을 줄여 보세요.</p><div class="actions"><button type="button" class="btn btn-ghost btn-sm">검색어 지우기</button></div></div><figcaption><b><span>02</span>검색 결과 없음</b>찾은 말을 그대로 보여 주고 고칠 방법을 안내</figcaption></figure>
+          <figure class="empty-case"><div class="empty empty--compact"><span class="icon-box"><svg class="icon"><use href="#i-filter"/></svg></span><b>조건에 맞는 문서가 없습니다</b><p>상태: 반려 · 기간: 이번 주</p><div class="actions"><button type="button" class="btn btn-secondary btn-sm">필터 초기화</button></div></div><figcaption><b><span>03</span>필터 결과 없음</b>걸린 조건을 보여 주고 한 번에 풀기</figcaption></figure>
+          <figure class="empty-case"><div class="empty empty--compact"><span class="icon-box"><svg class="icon"><use href="#i-wifi-off"/></svg></span><b>인터넷 연결이 끊겼습니다</b><p>연결되면 쓰던 내용을 이어서 저장합니다.</p><div class="actions"><button type="button" class="btn btn-secondary btn-sm">다시 시도</button></div></div><figcaption><b><span>04</span>오프라인</b>쓰던 내용이 안전하다는 것부터 알리기</figcaption></figure>
+          <figure class="empty-case"><div class="empty empty--compact"><span class="icon-box"><svg class="icon"><use href="#i-bell"/></svg></span><b>결재 알림을 받으려면 허용이 필요합니다</b><p>알림을 켜면 새 요청을 바로 알려 드립니다.</p><div class="actions"><label class="switch"><span>알림 허용</span><input type="checkbox"></label></div></div><figcaption><b><span>05</span>권한 필요</b>왜 필요한지 쓰고 그 자리에서 켜기</figcaption></figure>
+          <figure class="empty-case"><div class="empty empty--compact empty--done"><span class="icon-box" data-status="success"><svg class="icon"><use href="#i-check-circle"/></svg></span><b>결재할 문서를 모두 처리했습니다</b><p>새 요청이 오면 메일로 알려 드립니다.</p></div><figcaption><b><span>06</span>모두 완료</b>할 일이 끝난 좋은 빈 화면. 체크가 톡 나타나고 버튼은 없음</figcaption></figure>
+          <figure class="empty-case"><div class="empty empty--compact"><span class="icon-box"><svg class="icon"><use href="#i-trash"/></svg></span><b>목록을 모두 지웠습니다</b><p>지운 문서는 30일 동안 휴지통에 있습니다.</p><div class="actions"><button type="button" class="btn btn-secondary btn-sm">되돌리기</button></div></div><figcaption><b><span>07</span>삭제 직후</b>방금 지워서 빈 것. 되돌릴 길을 남기기</figcaption></figure>
+          <figure class="empty-case"><div class="empty empty--compact"><span class="icon-box" data-status="danger"><svg class="icon"><use href="#i-alert"/></svg></span><b>목록을 불러오지 못했습니다</b><p>서버 응답이 늦습니다(오류 504). 잠시 뒤 다시 시도해 주세요.</p><div class="actions"><button type="button" class="btn btn-secondary btn-sm">다시 시도</button></div></div><figcaption><b><span>08</span>오류</b>비어 있는 게 아니라 못 가져온 것. 원인과 다시 시도</figcaption></figure>
+          <figure class="empty-case"><div class="empty empty--compact"><span class="icon-box"><svg class="icon"><use href="#i-lock"/></svg></span><b>부서장 이상만 볼 수 있습니다</b><p>열람 권한을 요청하면 담당 부서에 알림이 갑니다.</p><div class="actions"><button type="button" class="btn btn-secondary btn-sm">권한 요청</button></div></div><figcaption><b><span>09</span>잠김</b>있지만 볼 수 없는 것. 누가 볼 수 있는지와 요청 방법</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 대화상자·서랍 -->
+      <section class="ctl-sec" id="c-overlay">
+        <header><h2 class="h3">대화상자·서랍</h2><p class="meta">되돌릴 수 없는 행동은 대화상자로 한 번 더 묻고, 목록을 떠나지 않고 자세히 볼 때는 오른쪽 서랍을 씁니다. Esc나 바깥을 누르면 닫힙니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo">
+            <h3>확인 대화상자</h3><p class="meta">제목은 질문으로, 버튼은 행동 이름으로(‘확인’ 대신 ‘삭제’)</p>
+            <div class="row-wrap"><button type="button" class="btn btn-danger" data-ds-open="dlg-delete">초안 삭제</button><button type="button" class="btn btn-secondary" data-ds-open="dlg-reject">반려 사유 입력</button></div>
+          </div>
+          <div class="card demo">
+            <h3>오른쪽 서랍</h3><p class="meta">폭 460px, 머리·본문·바닥 세 칸. 바닥에 행동 버튼을 둡니다</p>
+            <div class="row-wrap"><button type="button" class="btn btn-secondary" data-ds-open="drawer-doc">문서 자세히 보기</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 표·데이터 -->
+      <section class="ctl-sec" id="c-data">
+        <header><h2 class="h3">표·데이터</h2><p class="meta">필터 바 → (선택하면) 일괄 작업 바 → 표 → 쪽 번호 순서. 정렬은 머리글을 누릅니다.</p></header>
+        <div class="ctl-grid">
+          <div class="card demo wide">
+            <h3>결재 문서 목록</h3><p class="meta">행을 고르면 일괄 작업 바가 나타납니다</p>
+            <div class="filter-bar">
+              <div class="input-group" style="flex:1 1 220px;max-width:280px"><span class="addon"><svg class="icon icon-sm"><use href="#i-search"/></svg></span><input aria-label="문서 제목 검색" placeholder="문서 제목 검색"></div>
+              <div class="ds-pop" data-ds="select" data-prefix="상태: ">
+                <button type="button" class="select-trigger compact" data-ds-trigger aria-haspopup="listbox" aria-expanded="false" aria-label="상태"><span class="value">상태: 전체</span><svg class="icon icon-sm caret"><use href="#i-chev-d"/></svg></button>
+                <div class="popover" hidden><ul class="listbox" role="listbox" aria-label="상태">
+                  <li role="option" class="option" aria-selected="true">전체</li><li role="option" class="option" aria-selected="false">결재 대기</li><li role="option" class="option" aria-selected="false">진행 중</li><li role="option" class="option" aria-selected="false">반려</li><li role="option" class="option" aria-selected="false">완료</li>
+                </ul></div>
+              </div>
+              <div class="ds-pop" data-ds="datepicker" data-mode="range" data-start="2026-11-01" data-end="2026-11-30">
+                <button type="button" class="select-trigger compact" data-ds-trigger aria-haspopup="dialog" aria-expanded="false" aria-label="기안일 기간"><svg class="icon icon-sm trail"><use href="#i-calendar"/></svg><span class="value placeholder">기안일</span></button>
+                <div class="popover range-pop" hidden role="dialog" aria-label="기안일 기간">
+                  <div class="presets"><button type="button" data-preset="week">이번 주</button><button type="button" data-preset="month">이번 달</button><button type="button" data-preset="last30">최근 30일</button></div>
+                  <div><div class="cal-mount"></div><div class="cal-foot"><button type="button" class="btn btn-ghost btn-sm" data-cal-action="clear">지우기</button><button type="button" class="btn btn-primary btn-sm" data-cal-action="apply">적용</button></div></div>
+                </div>
+              </div>
+              <button type="button" class="chip chip--add">+ 기안자</button>
+              <button type="button" class="btn btn-ghost btn-sm" style="margin-left:auto">필터 초기화</button>
+            </div>
+            <div>
+              <div class="bulk-bar" data-ds-bulk-for="docTable" hidden>
+                <span class="grow"><b data-ds-count>0</b>건 골랐습니다</span>
+                <button type="button" class="btn btn-sm btn-on-inverse" data-ds-toast="고른 문서를 결재했습니다" data-tone="success">일괄 결재</button>
+                <button type="button" class="btn btn-sm btn-on-inverse" data-ds-toast="내려받기를 시작했습니다">내려받기</button>
+                <button type="button" class="btn btn-sm btn-ghost" style="color:var(--text-inverse-2)" data-ds-clear-selection>선택 해제</button>
+              </div>
+              <div class="table-wrap">
+                <table class="table" id="docTable" data-ds="table">
+                  <thead><tr>
+                    <th class="check-cell"><label class="check"><input type="checkbox" aria-label="모두 고르기"></label></th>
+                    <th aria-sort="none"><button type="button">문서번호</button></th>
+                    <th>제목</th><th>기안자</th>
+                    <th aria-sort="descending"><button type="button">기안일</button></th>
+                    <th class="num" aria-sort="none"><button type="button">사업비</button></th>
+                    <th>상태</th><th><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">메뉴</span></th>
+                  </tr></thead>
+                  <tbody>
+                    <tr><td class="check-cell"><label class="check"><input type="checkbox" aria-label="1184 고르기"></label></td><td class="mono">1184</td><td>민원 안내 챗봇 고도화 계획</td><td>홍길동</td><td data-sort="2026-11-18">11월 18일</td><td class="num">125,000,000</td><td><span class="badge badge--accent"><i class="dot"></i>결재 대기</span></td><td><button type="button" class="icon-btn" data-ds-open="drawer-doc" aria-label="자세히" data-tip="자세히"><svg class="icon icon-sm"><use href="#i-chev-r"/></svg></button></td></tr>
+                    <tr><td class="check-cell"><label class="check"><input type="checkbox" aria-label="1179 고르기"></label></td><td class="mono">1179</td><td>개인정보 영향평가 용역 착수</td><td>최유진</td><td data-sort="2026-11-14">11월 14일</td><td class="num">48,000,000</td><td><span class="badge"><i class="dot"></i>진행 중</span></td><td><button type="button" class="icon-btn" data-ds-open="drawer-doc" aria-label="자세히" data-tip="자세히"><svg class="icon icon-sm"><use href="#i-chev-r"/></svg></button></td></tr>
+                    <tr><td class="check-cell"><label class="check"><input type="checkbox" aria-label="1172 고르기"></label></td><td class="mono">1172</td><td>업무용 PC 보안 프로그램 갱신</td><td>이서연</td><td data-sort="2026-11-10">11월 10일</td><td class="num">9,600,000</td><td><span class="badge badge--danger"><i class="dot"></i>반려</span></td><td><button type="button" class="icon-btn" data-ds-open="drawer-doc" aria-label="자세히" data-tip="자세히"><svg class="icon icon-sm"><use href="#i-chev-r"/></svg></button></td></tr>
+                    <tr><td class="check-cell"><label class="check"><input type="checkbox" aria-label="1165 고르기"></label></td><td class="mono">1165</td><td>2027년 AI 교육 운영 계획</td><td>박지훈</td><td data-sort="2026-11-05">11월 5일</td><td class="num">32,500,000</td><td><span class="badge badge--success"><i class="dot"></i>완료</span></td><td><button type="button" class="icon-btn" data-ds-open="drawer-doc" aria-label="자세히" data-tip="자세히"><svg class="icon icon-sm"><use href="#i-chev-r"/></svg></button></td></tr>
+                    <tr><td class="check-cell"><label class="check"><input type="checkbox" aria-label="1158 고르기"></label></td><td class="mono">1158</td><td>회의록 요약기 시범 운영 결과</td><td>김민수</td><td data-sort="2026-11-02">11월 2일</td><td class="num">0</td><td><span class="badge badge--success"><i class="dot"></i>완료</span></td><td><button type="button" class="icon-btn" data-ds-open="drawer-doc" aria-label="자세히" data-tip="자세히"><svg class="icon icon-sm"><use href="#i-chev-r"/></svg></button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="row-wrap" style="justify-content:space-between"><span class="meta">전체 128건 중 1–5</span><nav class="pagination" aria-label="쪽 번호"><button type="button" disabled aria-label="이전 쪽">‹</button><button type="button" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><span class="gap">…</span><button type="button">26</button><button type="button" aria-label="다음 쪽">›</button></nav></div>
+          </div>
+          <div class="card demo">
+            <h3>설명 목록 · 참여자</h3><p class="meta">상세 화면의 이름–값 쌍. 이름 열은 회색, 값은 잉크색</p>
+            <dl class="desc-list">
+              <dt>담당 부서</dt><dd>스마트행정팀</dd>
+              <dt>사업 기간</dt><dd>2027. 1. 2. ~ 12. 31.</dd>
+              <dt>보존 기간</dt><dd>5년</dd>
+              <dt>참여자</dt><dd><div class="avatar-group"><span class="avatar">홍</span><span class="avatar">김</span><span class="avatar">이</span><span class="avatar" style="font-size:11px">+4</span></div></dd>
+            </dl>
+          </div>
+          <div class="card demo">
+            <h3>접기 (자주 묻는 질문)</h3><p class="meta">긴 안내를 접어 둡니다. 처음 하나만 펼쳐 둡니다</p>
+            <div>
+              <details class="accordion" open><summary>반려된 문서는 어떻게 다시 올리나요?</summary><div class="body">반려 사유를 고친 뒤 ‘다시 기안’을 누르면 같은 문서번호로 결재선이 다시 시작됩니다.</div></details>
+              <details class="accordion"><summary>결재선은 몇 명까지 넣을 수 있나요?</summary><div class="body">검토와 협조를 합쳐 최대 10명입니다.</div></details>
+              <details class="accordion"><summary>붙임 파일 용량 제한이 있나요?</summary><div class="body">파일당 20MB, 문서당 100MB까지입니다.</div></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 2. 웹 · 랜딩 ======================= -->
+<section class="view" id="view-web" hidden>
+  <div class="view-head">
+    <div><h1 class="h3">웹 · 랜딩 페이지</h1><p class="meta">레일 + 괘선 구조, 어두운 띠 1회. 수치와 기관 수는 예시 데이터입니다.</p></div>
+    <span class="badge">예시 서비스 · 가온 점검</span>
+  </div>
+  <div class="site">
+    <header class="site-header">
+      <a class="logo" href="#web"><svg><use href="#logo"/></svg>가온</a>
+      <nav><a href="#web">기능</a><a href="#web">요금</a><a href="#web">문서</a><a href="#web">소개</a></nav>
+      <div class="right"><a class="btn btn-ghost hide-sm" href="#web">로그인</a><a class="btn btn-primary" href="#web">시작하기</a></div>
+    </header>
+
+    <div class="hero">
+      <div class="copy">
+        <h2 class="display mask-reveal"><span class="line"><span>AI로 만든 서비스,</span></span><span class="line"><span>배포 전에 점검하세요.</span></span></h2>
+        <p class="lead">저장소를 연결하면 개인정보 노출, 비밀키 하드코딩, 권한 누락을 찾아 알려 드립니다. <b>첫 결과까지 10분이면 됩니다.</b></p>
+        <p class="lead">시·군청과 공공기관 32곳이 쓰고 있습니다.</p>
+        <div class="actions"><a class="btn btn-primary btn-xl" href="#web">시작하기</a><a class="btn btn-secondary btn-xl" href="#web">작동 방식 보기</a></div>
+      </div>
+      <div class="hero-visual">
+        <div class="grid-cells" id="heroCells"></div>
+        <div class="result-card" data-ds="stagger">
+          <div class="result-top">
+            <div class="ring" data-ds="ring" style="--p:86"><span data-ds-countup>86</span></div>
+            <div style="min-width:0"><div style="font-weight:600">민원 안내 챗봇</div><div class="meta">점검 47개 항목 중 43개 통과</div></div>
+          </div>
+          <div class="finding"><span class="badge badge--danger">높음</span><span class="grow">비밀키가 코드에 그대로 있습니다</span></div>
+          <div class="finding"><span class="badge badge--warning">중간</span><span class="grow">로그에 전화번호가 남습니다</span></div>
+          <div class="finding"><span class="badge badge--success">통과</span><span class="grow">관리자 화면 접근 제한</span></div>
+          <button class="btn btn-primary btn-block">조치 요청 보내기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="compat">
+      <div class="compat-copy"><p><b>자주 쓰는 개발 환경</b>을 바로 점검합니다.</p><a class="btn btn-secondary btn-sm" href="#web">지원 환경 전체 보기 <span class="chev">›</span></a></div>
+      <div class="cell-grid" data-ds="stagger"><span>Python</span><span>FastAPI</span><span>Streamlit</span><span>Next.js</span><span>React</span><span>Node.js</span><span>Supabase</span><span>GitHub</span><span>GitLab</span><span>Docker</span></div>
+    </div>
+
+    <div class="section statement">
+      <p><em>점검 기준은 저희가 정리했습니다.</em> 개인정보보호법과 행정기관 보안 지침에서 개발자가 놓치기 쉬운 항목만 골라 47개로 묶었습니다. <em>체크리스트를 따로 외우실 필요가 없습니다.</em></p>
+    </div>
+
+    <div class="features" data-ds="stagger">
+      <div class="feature"><span class="icon-box"><svg class="icon"><use href="#i-key"/></svg></span><h3 class="h4">비밀키·개인정보 탐지</h3><p>API 키, 주민등록번호, 전화번호가 코드나 로그에 남았는지 찾습니다.</p>
+        <div class="mini"><div><span class="mono">config.py:12</span><span class="badge badge--danger">키</span></div><div><span class="mono">logs/app.log</span><span class="badge badge--warning">전화번호</span></div></div></div>
+      <div class="feature"><span class="icon-box"><svg class="icon"><use href="#i-users"/></svg></span><h3 class="h4">권한·접근 통제 확인</h3><p>관리자 화면과 내려받기 주소에 로그인 확인이 빠졌는지 봅니다.</p>
+        <div class="mini"><div><span class="mono">/admin</span><span class="badge badge--success">통과</span></div><div><span class="mono">/export.csv</span><span class="badge badge--danger">공개</span></div></div></div>
+      <div class="feature"><span class="icon-box"><svg class="icon"><use href="#i-file"/></svg></span><h3 class="h4">결재용 보고서</h3><p>점검 결과를 기관 보고 양식에 맞춘 문서로 내려받습니다.</p>
+        <div class="mini"><div><span>보안성 검토 결과서</span><span class="meta">HWPX</span></div><div><span>조치 이행 확인서</span><span class="meta">PDF</span></div></div></div>
+    </div>
+
+    <div class="dark-wrap">
+      <div class="band-inverse">
+        <h2 class="h2 two-tone"><span>점검부터 조치까지</span><span class="tone-muted">한 화면에서.</span></h2>
+        <div class="tabs" role="tablist"><button role="tab" aria-selected="true">개발자</button><button role="tab" aria-selected="false">보안 담당자</button><button role="tab" aria-selected="false">부서장</button></div>
+        <div class="band-points">
+          <div><svg class="icon"><use href="#i-git"/></svg><p><b>올릴 때마다 점검.</b> 저장소에 코드를 올리면 바뀐 부분만 다시 봅니다.</p></div>
+          <div><svg class="icon"><use href="#i-chat"/></svg><p><b>고칠 방법까지.</b> 문제마다 수정 예시 코드를 같이 보여 줍니다.</p></div>
+          <div><svg class="icon"><use href="#i-clock"/></svg><p><b>기한 알림.</b> 조치 기한 사흘 전에 담당자에게 알립니다.</p></div>
+          <div><svg class="icon"><use href="#i-shield"/></svg><p><b>기록이 남습니다.</b> 누가 언제 무엇을 고쳤는지 감사 기록으로 남깁니다.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="steps">
+        <div>
+          <h2 class="h2 two-tone"><span>세 단계면</span><span class="tone-accent">점검이 시작됩니다.</span></h2>
+          <ol class="timeline">
+            <li class="is-current"><b>저장소 연결</b><span>GitHub·GitLab 주소를 붙여 넣습니다.</span></li>
+            <li><b>점검 기준 고르기</b><span>기본 47개 항목에서 빼거나 더합니다.</span></li>
+            <li><b>결과 받기</b><span>10분 안에 결과와 보고서가 나옵니다.</span></li>
+          </ol>
+          <div style="margin-top:32px"><a class="btn btn-primary" href="#web">저장소 연결하기</a></div>
+        </div>
+        <div class="steps-visual">
+          <form class="form-card" onsubmit="event.preventDefault()">
+            <div class="segmented full" role="tablist"><button type="button" role="tab" aria-selected="true">GitHub</button><button type="button" role="tab" aria-selected="false">GitLab</button></div>
+            <div class="field"><label class="label" for="repo">저장소 주소</label><input class="input" id="repo" value="github.com/gaon-demo/minwon-bot"></div>
+            <div class="field"><label class="label" for="branch">점검할 브랜치</label><select class="select" id="branch"><option>main</option><option>develop</option></select></div>
+            <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn btn-ghost">취소</button><button class="btn btn-primary">연결</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-wrap"><div class="stats" data-ds="stagger">
+      <div class="stat-cell"><div class="stat-value" data-ds-countup>128,440</div><div class="stat-label">누적 점검 건수</div></div>
+      <div class="stat-cell"><div class="stat-value" data-ds-countup>99.95%</div><div class="stat-label">올해 가동률</div></div>
+      <div class="stat-cell"><div class="stat-value" data-ds-countup>47</div><div class="stat-label">점검 항목</div></div>
+      <div class="stat-cell"><div class="stat-value" data-ds-countup>32</div><div class="stat-label">이용 기관</div></div>
+    </div></div>
+
+    <div class="section">
+      <div class="changelog">
+        <div><h2 class="h2">변경 이력</h2><p class="lead" style="margin-top:12px">새 점검 항목과 고친 점을 이곳에 먼저 알립니다.</p><div style="margin-top:20px"><a class="link-arrow" href="#web">전체 보기</a></div></div>
+        <ol class="timeline" data-ds="stagger">
+          <li class="is-current"><b>HWPX 보고서 내려받기</b><p>보안성 검토 결과서를 한글 문서로 받을 수 있습니다.</p><span class="meta">2026년 11월 18일</span></li>
+          <li><b>Streamlit 앱 점검 추가</b><p>secrets.toml 노출과 공개 배포 설정을 확인합니다.</p><span class="meta">2026년 11월 4일</span></li>
+          <li><b>조치 기한 알림</b><p>기한 사흘 전에 담당자에게 메일을 보냅니다.</p><span class="meta">2026년 10월 21일</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section final">
+      <div class="grid-cells" id="finalCells"></div>
+      <h2 class="display" style="font-size:clamp(32px,5vw,56px);line-height:1.2">점검은 짧게.<br>배포는 안심하고.</h2>
+      <div class="actions"><a class="btn btn-primary btn-xl" href="#web">시작하기</a><a class="btn btn-secondary btn-xl" href="#web">도입 문의 <span class="chev">›</span></a></div>
+    </div>
+
+    <footer class="footer">
+      <div class="copy" style="display:grid;align-content:space-between;gap:16px"><a class="logo" href="#web"><svg><use href="#logo"/></svg>가온</a><span>© 가온 2026 · 예시 서비스</span></div>
+      <div><h4>제품</h4><ul><li><a href="#web">기능</a></li><li><a href="#web">요금</a></li><li><a href="#web">변경 이력</a></li></ul></div>
+      <div><h4>개발자</h4><ul><li><a href="#web">문서</a></li><li><a href="#web">점검 항목</a></li><li><a href="#web">API</a></li></ul></div>
+      <div><h4>기관</h4><ul><li><a href="#web">도입 사례</a></li><li><a href="#web">보안 인증</a></li><li><a href="#web">문의</a></li></ul></div>
+    </footer>
+  </div>
+</section>
+
+<!-- ======================= 3. 웹 · 업무앱 ======================= -->
+<section class="view" id="view-webapp" hidden>
+  <div class="view-head">
+    <div><h1 class="h3">웹 · 업무앱 화면</h1><p class="meta">왼쪽 사이드바 + 큰 검색 + 칩 필터 + 카드 격자 + 표. 목록은 예시 데이터입니다.</p></div>
+  </div>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="logo" href="#webapp"><svg><use href="#logo"/></svg>가온</a>
+      <button class="btn btn-primary btn-block"><svg class="icon icon-sm"><use href="#i-plus"/></svg>새 점검</button>
+      <nav class="side-nav">
+        <a href="#webapp" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>홈</a>
+        <a href="#webapp"><svg class="icon"><use href="#i-list"/></svg>점검 내역<span class="count">24</span></a>
+        <a href="#webapp"><svg class="icon"><use href="#i-alert"/></svg>조치 필요<span class="count">5</span></a>
+        <a href="#webapp"><svg class="icon"><use href="#i-file"/></svg>보고서</a>
+        <a href="#webapp"><svg class="icon"><use href="#i-sliders"/></svg>점검 기준</a>
+      </nav>
+      <div class="side-label">프로젝트</div>
+      <nav class="side-nav">
+        <a href="#webapp"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-chat"/></svg></span>민원 안내 챗봇</a>
+        <a href="#webapp"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-chart"/></svg></span>예산 대시보드</a>
+        <a href="#webapp"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-notes"/></svg></span>회의록 요약기</a>
+      </nav>
+      <div class="user"><span class="avatar">홍</span><div style="min-width:0"><div style="font-weight:500">홍길동</div><div class="meta" style="font-size:12px">정보보안팀</div></div></div>
+    </aside>
+
+    <div class="main">
+      <div class="main-top">
+        <div class="mobile-top"><a class="logo" href="#webapp"><svg><use href="#logo"/></svg>가온</a><button class="btn btn-primary btn-sm"><svg class="icon icon-sm"><use href="#i-plus"/></svg>새 점검</button></div>
+        <label class="search glass"><svg class="icon"><use href="#i-search"/></svg><input id="app-search" placeholder="프로젝트 이름이나 취약점으로 검색"><kbd>/</kbd></label>
+        <div class="chips" data-single>
+          <button class="chip" aria-pressed="true">전체 <span class="count">24</span></button>
+          <button class="chip" aria-pressed="false"><i class="dot" style="color:var(--accent)"></i>진행 중 <span class="count">3</span></button>
+          <button class="chip" aria-pressed="false"><i class="dot" style="color:var(--danger)"></i>조치 필요 <span class="count">5</span></button>
+          <button class="chip" aria-pressed="false"><i class="dot" style="color:var(--success)"></i>통과 <span class="count">16</span></button>
+        </div>
+      </div>
+
+      <div class="summary" data-ds="stagger">
+        <div class="card"><span class="meta">이번 달 점검</span><span class="v" data-ds-countup>24건</span><span class="d" style="color:var(--success)">지난달보다 6건 늘었습니다</span></div>
+        <div class="card"><span class="meta">평균 점수</span><span class="v" data-ds-countup>82점</span><span class="d meta">기관 평균 78점</span></div>
+        <div class="card"><span class="meta">조치 필요</span><span class="v" style="color:var(--danger)" data-ds-countup>5건</span><span class="d meta">기한 지난 것 1건</span></div>
+        <div class="card"><span class="meta">평균 조치 기간</span><span class="v" data-ds-countup>3.2일</span><span class="d meta">목표 5일 이내</span></div>
+      </div>
+
+      <div>
+        <div class="sec-head"><h2>프로젝트</h2><a class="link-arrow" href="#webapp">전체 보기</a></div>
+        <div class="proj-grid" data-ds="stagger">
+          <a class="media-card" href="#webapp">
+            <div class="tile" style="background:var(--surface-inverse)"><div class="tile-in" style="color:var(--text-inverse)">
+              <div class="tile-top"><span class="badge badge--danger">조치 필요 2</span><span class="meta" style="color:var(--text-inverse-2)">11월 20일</span></div>
+              <div class="score"><span data-ds-countup>86</span><span style="font-size:18px;color:var(--text-inverse-2)">/100</span></div>
+              <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:86%"></i></div>
+            </div></div>
+            <div class="row"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-chat"/></svg></span><div style="min-width:0"><div class="title">민원 안내 챗봇</div><div class="desc">FastAPI · 비밀키 1건, 로그 개인정보 1건</div></div></div>
+          </a>
+          <a class="media-card" href="#webapp">
+            <div class="tile" style="background:var(--accent-soft)"><div class="tile-in">
+              <div class="tile-top"><span class="badge badge--success">통과</span><span class="meta">11월 19일</span></div>
+              <div class="score"><span data-ds-countup>94</span><span style="font-size:18px;color:var(--text-3)">/100</span></div>
+              <div class="bars"><i style="height:60%"></i><i style="height:72%"></i><i style="height:80%"></i><i style="height:88%"></i><i style="height:94%"></i></div>
+            </div></div>
+            <div class="row"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-chart"/></svg></span><div style="min-width:0"><div class="title">예산 대시보드</div><div class="desc">Streamlit · 문제 없음</div></div></div>
+          </a>
+          <a class="media-card" href="#webapp">
+            <div class="tile"><div class="tile-in">
+              <div class="tile-top"><span class="badge badge--accent"><i class="dot"></i>점검 중</span><span class="meta">방금 시작</span></div>
+              <div class="score" style="color:var(--text-3)">—</div>
+              <div class="bars"><i style="height:30%"></i><i style="height:44%"></i><i style="height:62%"></i><i style="height:58%"></i><i style="height:20%;background:var(--accent-soft)"></i></div>
+            </div></div>
+            <div class="row"><span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-notes"/></svg></span><div style="min-width:0"><div class="title">회의록 요약기</div><div class="desc">Next.js · 47개 중 18개 확인함</div></div></div>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-head"><h2>최근 발견 항목</h2><div class="segmented" role="tablist"><button role="tab" aria-selected="true">미조치</button><button role="tab" aria-selected="false">전체</button></div></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>항목</th><th>프로젝트</th><th>위치</th><th>위험도</th><th>담당</th><th class="num">기한</th></tr></thead>
+            <tbody>
+              <tr><td>비밀키 하드코딩</td><td>민원 안내 챗봇</td><td><span class="mono">app/config.py:12</span></td><td><span class="badge badge--danger"><i class="dot"></i>높음</span></td><td>김민수</td><td class="num">11월 22일</td></tr>
+              <tr><td>로그에 전화번호 기록</td><td>민원 안내 챗봇</td><td><span class="mono">logs/app.log</span></td><td><span class="badge badge--warning"><i class="dot"></i>중간</span></td><td>김민수</td><td class="num">11월 25일</td></tr>
+              <tr><td>내려받기 주소 로그인 누락</td><td>회의록 요약기</td><td><span class="mono">/api/export</span></td><td><span class="badge badge--danger"><i class="dot"></i>높음</span></td><td>이서연</td><td class="num" style="color:var(--danger)">11월 19일 지남</td></tr>
+              <tr><td>오래된 패키지 2개</td><td>예산 대시보드</td><td><span class="mono">requirements.txt</span></td><td><span class="badge"><i class="dot"></i>낮음</span></td><td>박지훈</td><td class="num">12월 1일</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4. 모바일 앱 ======================= -->
+<section class="view" id="view-app" hidden>
+  <div class="view-head">
+    <div><h1 class="h3">모바일 앱 화면</h1><p class="meta">큰 제목 · 알약 검색 · 가로 칩 · 유리 탭바 · 바텀시트. 터치 영역 44px 이상. 예시 데이터입니다.</p></div>
+  </div>
+  <div class="phones">
+    <!-- 홈 -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="island"></span><span class="sys"><i></i></span></div>
+        <div class="app-body">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="app-title">점검</h2><span class="avatar">홍</span></div>
+          <div class="app-search"><svg class="icon icon-sm"><use href="#i-search"/></svg>프로젝트 검색</div>
+          <div class="chip-scroll chips" data-single>
+            <button class="chip" aria-pressed="true">전체 24</button>
+            <button class="chip" aria-pressed="false">조치 필요 5</button>
+            <button class="chip" aria-pressed="false">진행 중 3</button>
+            <button class="chip" aria-pressed="false">통과 16</button>
+          </div>
+          <div class="hero-card">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="meta">11월 조치 완료율</span><svg class="icon icon-sm"><use href="#i-chev-r"/></svg></div>
+            <div class="big" data-ds-countup>72%</div>
+            <div class="bar"><i></i></div>
+            <span class="meta">18건 중 13건 완료 · 남은 기한 9일</span>
+          </div>
+          <div class="group-title">조치가 필요해요<a href="#app">전체</a></div>
+          <div class="list-card"><ul class="list">
+            <li class="list-row"><span class="icon-box" data-status="danger"><svg class="icon"><use href="#i-key"/></svg></span><div class="grow"><b>비밀키 하드코딩</b><small>민원 안내 챗봇 · 2일 남음</small></div><svg class="icon icon-sm" style="color:var(--text-3)"><use href="#i-chev-r"/></svg></li>
+            <li class="list-row"><span class="icon-box" data-status="warning"><svg class="icon"><use href="#i-phone"/></svg></span><div class="grow"><b>로그에 전화번호 기록</b><small>민원 안내 챗봇 · 5일 남음</small></div><svg class="icon icon-sm" style="color:var(--text-3)"><use href="#i-chev-r"/></svg></li>
+            <li class="list-row"><span class="icon-box" data-status="danger"><svg class="icon"><use href="#i-lock"/></svg></span><div class="grow"><b>내려받기 주소 로그인 누락</b><small>회의록 요약기 · 기한 지남</small></div><svg class="icon icon-sm" style="color:var(--text-3)"><use href="#i-chev-r"/></svg></li>
+          </ul></div>
+        </div>
+        <div class="app-bottom glass">
+          <nav class="tabbar">
+            <a href="#app" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>홈</a>
+            <a href="#app"><svg class="icon"><use href="#i-shield"/></svg>점검</a>
+            <a href="#app"><svg class="icon"><use href="#i-bell"/></svg>알림</a>
+            <a href="#app"><svg class="icon"><use href="#i-user"/></svg>내 정보</a>
+          </nav>
+        </div>
+      </div>
+      <p class="meta">홈 · 요약 카드 1개만 하늘색</p>
+    </div>
+
+    <!-- 상세 -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="island"></span><span class="sys"><i></i></span></div>
+        <div class="navbar"><a href="#app"><svg class="icon"><use href="#i-chev-l"/></svg>점검</a><span class="ttl">민원 안내 챗봇</span><button class="btn btn-ghost btn-sm" aria-label="더 보기">···</button></div>
+        <div class="app-body">
+          <div class="score-head"><div class="ring" data-ds="ring" style="--p:86"><span data-ds-countup>86</span></div><div><div class="h4">47개 중 43개 통과</div><div class="meta">11월 20일 오후 3:12 · main</div></div></div>
+          <div class="segmented full" role="tablist"><button role="tab" aria-selected="true">발견 항목 4</button><button role="tab" aria-selected="false">처리 단계</button></div>
+          <div class="list-card"><ul class="list">
+            <li class="list-row"><div class="grow"><b>비밀키 하드코딩</b><small class="mono">app/config.py:12</small></div><span class="badge badge--danger">높음</span></li>
+            <li class="list-row"><div class="grow"><b>로그에 전화번호 기록</b><small class="mono">logs/app.log</small></div><span class="badge badge--warning">중간</span></li>
+            <li class="list-row"><div class="grow"><b>CORS 전체 허용</b><small class="mono">main.py:8</small></div><span class="badge badge--warning">중간</span></li>
+            <li class="list-row"><div class="grow"><b>오래된 패키지 1개</b><small class="mono">requirements.txt</small></div><span class="badge">낮음</span></li>
+          </ul></div>
+          <div class="group-title">처리 단계</div>
+          <ol class="timeline">
+            <li><b style="font-weight:500">점검 완료</b><div class="meta">11월 20일 15:12</div></li>
+            <li class="is-current is-waiting"><b style="font-weight:500">조치 요청 대기</b><div class="meta">담당자를 지정해 주세요</div></li>
+            <li><b style="font-weight:500;color:var(--text-3)">재점검</b></li>
+          </ol>
+        </div>
+        <div class="app-bottom" style="padding:12px var(--app-gutter) 28px;border-top:1px solid var(--line)"><button class="btn btn-primary btn-block btn-lg">조치 요청 보내기</button></div>
+      </div>
+      <p class="meta">상세 · 주요 버튼은 하단 고정 1개</p>
+    </div>
+
+    <!-- 바텀시트 -->
+    <div class="phone-col">
+      <div class="phone">
+        <div class="statusbar"><span>9:41</span><span class="island"></span><span class="sys"><i></i></span></div>
+        <div class="navbar"><a href="#app"><svg class="icon"><use href="#i-chev-l"/></svg>점검</a><span class="ttl">민원 안내 챗봇</span><span style="width:44px"></span></div>
+        <div class="ghost-content">
+          <div class="score-head"><div class="ring" style="--p:86"><span>86</span></div><div><div class="h4">47개 중 43개 통과</div><div class="meta">11월 20일 오후 3:12</div></div></div>
+          <div class="list-card"><ul class="list"><li class="list-row"><div class="grow"><b>비밀키 하드코딩</b><small>app/config.py:12</small></div><span class="badge badge--danger">높음</span></li></ul></div>
+        </div>
+        <div class="dim">
+          <div class="sheet">
+            <h3 class="h4">조치 요청</h3>
+            <p class="meta" style="margin:0">발견 항목 4건을 담당자에게 보냅니다.</p>
+            <form onsubmit="event.preventDefault()">
+              <div class="field"><label class="label" for="who">담당자</label><select class="select" id="who"><option>김민수 · 스마트행정팀</option><option>이서연 · 정보보안팀</option></select></div>
+              <div class="field"><label class="label" for="due">조치 기한</label><input class="input" id="due" type="date" value="2026-11-27"></div>
+              <div class="field"><label class="label" for="memo">메모</label><textarea class="textarea" id="memo">비밀키는 환경변수로 옮겨 주세요.</textarea></div>
+              <button class="btn btn-primary btn-block">요청 보내기</button>
+              <button type="button" class="btn btn-ghost btn-block">취소</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <p class="meta">바텀시트 · 입력 48px, 글자 16px</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= 대화상자·서랍·명령 찾기 (body 바로 아래에 둔다) ======================= -->
+<dialog class="dialog" id="dlg-delete" aria-labelledby="dlg-delete-t">
+  <h2 id="dlg-delete-t">초안을 삭제할까요?</h2>
+  <p>‘민원 안내 챗봇 고도화 계획’ 초안을 지웁니다. 지운 초안은 30일 동안 휴지통에서 되살릴 수 있습니다.</p>
+  <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-ds-close>취소</button><button type="button" class="btn btn-danger" data-ds-close="delete" data-ds-toast="초안을 휴지통으로 옮겼습니다">삭제</button></div>
+</dialog>
+
+<dialog class="dialog" id="dlg-reject" aria-labelledby="dlg-reject-t">
+  <form method="dialog">
+    <h2 id="dlg-reject-t">반려 사유</h2>
+    <p>기안자에게 사유와 함께 알림이 갑니다.</p>
+    <div class="dialog-body">
+      <div class="field"><label class="label req" for="reject-reason">사유</label><textarea class="textarea" id="reject-reason" maxlength="200" data-ds-counter placeholder="고칠 부분을 구체적으로 적어 주세요"></textarea><div class="field-row"><span class="hint is-error" id="reject-err" hidden>사유를 적어야 반려할 수 있습니다.</span><span class="counter"></span></div></div>
+      <label class="check"><input type="checkbox" checked><span>기안자에게 메일로도 알립니다</span></label>
+    </div>
+    <div class="dialog-actions"><button type="button" class="btn btn-ghost" data-ds-close>취소</button><button class="btn btn-danger" value="reject">반려</button></div>
+  </form>
+</dialog>
+
+<dialog class="drawer" id="drawer-doc" aria-labelledby="drawer-doc-t">
+  <div class="drawer-head">
+    <div><p class="meta" style="margin:0">스마트행정팀-1184</p><h2 class="h4" id="drawer-doc-t">민원 안내 챗봇 고도화 계획</h2><div class="row-wrap" style="margin-top:8px"><span class="badge badge--accent"><i class="dot"></i>결재 대기</span><span class="badge">부분공개</span></div></div>
+    <button type="button" class="icon-btn" data-ds-close aria-label="닫기"><svg class="icon"><use href="#i-x-circle"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <dl class="desc-list">
+      <dt>기안자</dt><dd>홍길동 · 스마트행정팀</dd>
+      <dt>기안일</dt><dd>2026. 11. 18.(수)</dd>
+      <dt>사업비</dt><dd class="num">125,000,000원 <span class="meta">(1억 2,500만 원)</span></dd>
+      <dt>보존 기간</dt><dd>5년</dd>
+      <dt>붙임</dt><dd>사업계획서.hwpx · 예산 산출 내역.xlsx</dd>
+    </dl>
+    <div><h3 class="h4" style="margin-bottom:14px">결재선</h3>
+      <ol class="timeline">
+        <li><b style="font-weight:500">기안 · 홍길동</b><div class="meta">11월 18일 10:12</div></li>
+        <li><b style="font-weight:500">검토 · 김민수 팀장</b><div class="meta">11월 19일 09:40 · 의견 없음</div></li>
+        <li class="is-current is-waiting"><b style="font-weight:500">결재 · 이서연 과장</b><div class="meta">대기 중</div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="drawer-foot"><button type="button" class="btn btn-secondary" data-ds-open="dlg-reject">반려</button><button type="button" class="btn btn-primary" data-ds-close data-ds-toast="결재했습니다" data-tone="success">결재</button></div>
+</dialog>
+
+<dialog class="palette" id="palette" aria-label="명령 찾기">
+  <div class="palette-input"><svg class="icon"><use href="#i-search"/></svg><input placeholder="메뉴나 할 일을 찾아 바로 이동합니다" aria-label="명령 검색"><span class="kbd">Esc</span></div>
+  <ul class="listbox" role="listbox" aria-label="명령 목록">
+    <li class="list-group-label" role="presentation">이동</li>
+    <li role="option" class="option" data-label="결재 대기 문서"><svg class="icon icon-sm"><use href="#i-inbox"/></svg>결재 대기 문서<span class="sub">3건</span></li>
+    <li role="option" class="option" data-label="점검 내역"><svg class="icon icon-sm"><use href="#i-list"/></svg>점검 내역</li>
+    <li role="option" class="option" data-label="보고서"><svg class="icon icon-sm"><use href="#i-file"/></svg>보고서</li>
+    <li class="list-group-label" role="presentation">할 일</li>
+    <li role="option" class="option" data-label="새 문서 기안"><svg class="icon icon-sm"><use href="#i-edit"/></svg>새 문서 기안<span class="sub">Ctrl N</span></li>
+    <li role="option" class="option" data-label="휴가 신청"><svg class="icon icon-sm"><use href="#i-calendar"/></svg>휴가 신청</li>
+    <li role="option" class="option" data-label="조치 요청 보내기"><svg class="icon icon-sm"><use href="#i-send"/></svg>조치 요청 보내기</li>
+  </ul>
+  <div class="palette-foot"><span><span class="kbd">↑</span><span class="kbd">↓</span> 고르기</span><span><span class="kbd">Enter</span> 열기</span><span><span class="kbd">Ctrl</span><span class="kbd">K</span> 어디서나 열기</span></div>
+</dialog>
+
+<script src="components.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  // 화면 전환 (#tokens #web #webapp #app)
+  var views = ["tokens", "controls", "web", "webapp", "app"];
+  function show() {
+    var v = (location.hash || "").slice(1);
+    if (views.indexOf(v) < 0) v = "tokens";
+    views.forEach(function (n) { document.getElementById("view-" + n).hidden = n !== v; });
+    document.querySelectorAll("#viewTabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.view === v); });
+  }
+  document.querySelectorAll("#viewTabs button").forEach(function (b) {
+    b.addEventListener("click", function () { if (location.hash !== "#" + b.dataset.view) location.hash = b.dataset.view; else show(); window.scrollTo(0, 0); });
+  });
+  window.addEventListener("hashchange", show);
+  show();
+
+  // 테마
+  function setTheme(t) {
+    if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    document.querySelectorAll("#themeTabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.themeSet === (t || "system")); });
+    store("ds-theme", t || "system");
+    paintSwatches();
+  }
+  document.querySelectorAll("#themeTabs button").forEach(function (b) { b.addEventListener("click", function () { setTheme(b.dataset.themeSet); }); });
+
+  // 제목 글꼴
+  function setHead(h) {
+    if (h === "serif") root.setAttribute("data-heading", "serif"); else root.removeAttribute("data-heading");
+    document.querySelectorAll("#headTabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.head === (h || "sans")); });
+    store("ds-head", h || "sans");
+  }
+  document.querySelectorAll("#headTabs button").forEach(function (b) { b.addEventListener("click", function () { setHead(b.dataset.head); }); });
+
+  // 색 견본
+  var roles = [
+    ["--bg", "페이지 바탕"], ["--bg-subtle", "히어로·교차 섹션"], ["--surface", "카드"], ["--surface-muted", "보조 버튼·선택 칩"],
+    ["--surface-inverse", "어두운 띠"], ["--text-1", "제목·본문"], ["--text-2", "설명"], ["--text-3", "메타(14px+)"],
+    ["--text-disabled", "비활성 전용"], ["--accent", "혁신 하늘(채움·선)"], ["--accent-strong", "주요 버튼 바탕"], ["--accent-soft", "배지·선택 배경"], ["--text-accent", "링크·두 톤 제목"],
+    ["--success", "통과(포용 초록)"], ["--warning", "검토"], ["--danger", "조치 필요"], ["--line-strong", "입력 테두리"]
+  ];
+  function paintSwatches() {
+    var box = document.getElementById("swatches"); if (!box) return;
+    var cs = getComputedStyle(root);
+    box.innerHTML = roles.map(function (r) {
+      var val = cs.getPropertyValue(r[0]).trim();
+      return '<div class="sw"><i style="background:var(' + r[0] + ')"></i><b>' + r[1] + '</b><code>' + r[0] + ' ' + val + '</code></div>';
+    }).join("");
+  }
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  if (mq.addEventListener) mq.addEventListener("change", paintSwatches);
+
+  // 간격 막대
+  var sp = document.getElementById("spacing");
+  [4, 8, 12, 16, 24, 32, 48, 64].forEach(function (n) { sp.insertAdjacentHTML("beforeend", '<div><i style="width:' + Math.min(n, 64) + 'px;height:' + Math.min(n, 64) + 'px"></i>' + n + '</div>'); });
+
+  // 점선 격자 (일부 칸만 켬)
+  function cells(id, n, pattern) {
+    var el = document.getElementById(id); if (!el) return;
+    var html = ""; for (var i = 0; i < n; i++) html += '<i class="' + (pattern.indexOf(i % 17) >= 0 ? "off" : "") + '"></i>';
+    el.innerHTML = html;
+  }
+  cells("heroCells", 80, [2, 3, 7, 11, 12, 15]);
+  cells("finalCells", 9, [1, 5]);
+
+  // 칩·탭·세그먼트 동작은 components.js가 맡는다. 아래는 시안 전용 예시 동작.
+
+  // 폼·도구 목차
+  document.querySelectorAll("[data-jump]").forEach(function (b) {
+    b.addEventListener("click", function () { var t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  });
+
+  // 시간 선택지 (09:00–18:00, 30분 간격)
+  var tl = document.getElementById("time-list");
+  if (tl) {
+    var h = "";
+    for (var m = 9 * 60; m <= 18 * 60; m += 30) {
+      var hh = Math.floor(m / 60), mm = m % 60, label = (hh < 10 ? "0" : "") + hh + ":" + (mm ? "30" : "00");
+      var busy = label === "12:00" || label === "12:30";
+      h += '<li role="option" class="option" aria-selected="' + (label === "14:00") + '"' + (busy ? ' aria-disabled="true"' : "") + ">" + label + (busy ? '<span class="sub">점심시간</span>' : "") + "</li>";
+    }
+    tl.innerHTML = h;
+  }
+
+  // 월간 일정 달력 (2026년 11월, 예시 일정)
+  var md = document.getElementById("monthDemo");
+  if (md) {
+    var ev = {
+      "2026-11-02": [["주간업무회의", ""]], "2026-11-09": [["주간업무회의", ""]], "2026-11-16": [["주간업무회의", ""]], "2026-11-23": [["주간업무회의", ""]], "2026-11-30": [["주간업무회의", ""]],
+      "2026-11-05": [["보안 점검", "accent"]], "2026-11-12": [["예산 심의", "accent"], ["외부 회의", ""]],
+      "2026-11-19": [["조치 기한", "danger"]], "2026-11-25": [["AI 교육", "accent"]], "2026-11-27": [["챗봇 시연", "accent"], ["회의실 예약", ""]]
+    };
+    var dows = ["일", "월", "화", "수", "목", "금", "토"], html = "";
+    dows.forEach(function (d) { html += '<div class="month-dow">' + d + "</div>"; });
+    var start = new Date(2026, 10, 1 - new Date(2026, 10, 1).getDay()), tdy = ds.iso(ds.today());
+    for (var i = 0; i < 35; i++) {
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = ds.iso(d), hol = ds.HOLIDAYS[k];
+      var cls = "month-cell" + (d.getMonth() !== 10 ? " is-out" : "") + (d.getDay() === 0 ? " is-sun" : "") + (d.getDay() === 6 ? " is-sat" : "") + (hol ? " is-holiday" : "") + (k === tdy ? " is-today" : "");
+      html += '<div class="' + cls + '"><span class="d">' + d.getDate() + "</span>" + (hol ? '<span class="hol">' + hol + "</span>" : "");
+      (ev[k] || []).forEach(function (e) { html += '<span class="event' + (e[1] ? " event--" + e[1] : "") + '" title="' + e[0] + '">' + e[0] + "</span>"; });
+      html += "</div>";
+    }
+    md.innerHTML = html;
+  }
+
+  // 파일 올리기 예시: 실제 전송 대신 진행률만 흉내 낸다
+  document.addEventListener("ds:files", function (e) {
+    var list = document.getElementById("fileList");
+    e.detail.files.forEach(function (f) {
+      var big = f.size > 20 * 1024 * 1024;
+      var el = document.createElement("div");
+      el.className = "file-item";
+      el.innerHTML = '<span class="icon-box icon-box-sm"><svg class="icon"><use href="#i-file"/></svg></span><div class="grow"><span class="name"></span><div class="progress"><i style="width:0%"></i></div></div><button type="button" class="icon-btn" aria-label="빼기" data-tip="빼기"><svg class="icon icon-sm"><use href="#i-x-circle"/></svg></button>';
+      el.querySelector(".name").textContent = f.name + " · " + (f.size / 1024 / 1024).toFixed(1) + "MB";
+      el.querySelector(".icon-btn").addEventListener("click", function () { el.remove(); });
+      list.prepend(el);
+      if (big) { el.querySelector(".progress").outerHTML = '<span class="hint is-error">20MB를 넘어 올리지 못했습니다. 파일을 나눠 주세요.</span>'; return; }
+      var p = 0, bar = el.querySelector(".progress > i");
+      var t = setInterval(function () { p = Math.min(100, p + 18); bar.style.width = p + "%"; if (p === 100) { clearInterval(t); bar.parentNode.classList.add("progress--success"); } }, 220);
+    });
+  });
+
+  // 메뉴·명령 찾기 선택 결과
+  document.addEventListener("ds:select", function (e) {
+    var it = e.detail.item;
+    if (it && it.hasAttribute("data-ds-open")) return;
+    ds.toast(e.target.matches("dialog") ? "‘" + e.detail.label + "’(으)로 이동합니다" : "‘" + e.detail.label + "’을(를) 골랐습니다");
+  });
+
+  // 저장 중 버튼 예시
+  var lb = document.getElementById("loadBtn");
+  if (lb) lb.addEventListener("click", function () {
+    if (lb.classList.contains("is-loading")) return;
+    lb.classList.add("is-loading"); lb.innerHTML = '<span class="spinner"></span>저장 중';
+    setTimeout(function () { lb.classList.remove("is-loading"); lb.textContent = "저장"; ds.toast("저장했습니다", "success"); }, 1600);
+  });
+
+  // 번호 단계 예시: 단계에 맞춰 버튼 문구를 바꾼다
+  var stepsEl = document.getElementById("stepsDemo"), stepsPrev = document.getElementById("stepsPrev"), stepsNext = document.getElementById("stepsNext");
+  function stepButtons(i, n) {
+    stepsPrev.disabled = i === 0 || i === n;
+    if (i === n) { stepsNext.textContent = "처음부터"; stepsNext.setAttribute("data-ds-step", "0"); }
+    else { stepsNext.textContent = i === n - 1 ? "상신" : "다음"; stepsNext.setAttribute("data-ds-step", "next"); }
+  }
+  if (stepsEl) {
+    stepsEl.addEventListener("ds:step", function (e) { stepButtons(e.detail.index, e.detail.total); if (e.detail.index === e.detail.total) ds.toast("결재를 올렸습니다", "success"); });
+    stepButtons(1, 4);
+  }
+
+  // 지우기·되돌리기 예시: 다 지우면 빈 화면(삭제 직후)을 보여 준다
+  var rmList = document.getElementById("rmList"), rmEmpty = document.getElementById("rmEmpty");
+  if (rmList) {
+    var rmOrig = rmList.innerHTML;
+    var rmSync = function () { rmEmpty.hidden = !!rmList.querySelector("li:not([hidden])"); };
+    rmList.addEventListener("ds:remove", rmSync);
+    rmList.addEventListener("ds:restore", rmSync);
+    document.getElementById("rmRefill").addEventListener("click", function () { rmList.innerHTML = rmOrig; rmSync(); });
+  }
+
+  // 확대 전환 예시: 누른 카드의 타일이 상세 화면 타일로 이어진다
+  var zoom = document.getElementById("zoomDemo");
+  if (zoom) {
+    var zGrid = zoom.querySelector(".zoom-grid"), zDetail = zoom.querySelector(".zoom-detail"), zBig = zDetail.querySelector(".zoom-tile"), zCur = null;
+    zGrid.addEventListener("click", function (e) {
+      var c = e.target.closest(".zoom-card"); if (!c) return;
+      var t = c.querySelector(".zoom-tile"); zCur = c;
+      t.style.viewTransitionName = "zoom-tile";
+      ds.transition(function () {
+        t.style.viewTransitionName = "";
+        zBig.className = t.className; zBig.innerHTML = t.innerHTML;
+        zDetail.querySelector("[data-zoom-title]").textContent = c.querySelector("b").textContent;
+        zDetail.querySelector("[data-zoom-desc]").textContent = c.getAttribute("data-desc");
+        zBig.style.viewTransitionName = "zoom-tile";
+        zGrid.hidden = true; zDetail.hidden = false;
+      }).then(function () { zBig.style.viewTransitionName = ""; zDetail.querySelector("[data-zoom-back]").focus(); });
+    });
+    zDetail.querySelector("[data-zoom-back]").addEventListener("click", function () {
+      var t = zCur.querySelector(".zoom-tile");
+      zBig.style.viewTransitionName = "zoom-tile";
+      ds.transition(function () {
+        zBig.style.viewTransitionName = ""; t.style.viewTransitionName = "zoom-tile";
+        zDetail.hidden = true; zGrid.hidden = false;
+      }).then(function () { t.style.viewTransitionName = ""; zCur.focus(); });
+    });
+  }
+
+  // 반려 대화상자: 사유가 비면 막는다
+  var rj = document.getElementById("dlg-reject");
+  if (rj) rj.querySelector("form").addEventListener("submit", function (e) {
+    var ta = document.getElementById("reject-reason"), err = document.getElementById("reject-err");
+    if (!ta.value.trim()) { e.preventDefault(); ta.setAttribute("aria-invalid", "true"); err.hidden = false; ta.focus(); return; }
+    ta.removeAttribute("aria-invalid"); err.hidden = true; ds.toast("반려했습니다. 기안자에게 알렸습니다", "danger");
+  });
+
+  setTheme(store("ds-theme") || "system");
+  setHead(store("ds-head") || "sans");
+})();
+</script>
+
+<script>
+/* 비교 시안 전용: 디자인 전환. 테마(시스템·라이트·다크)는 세 디자인 모두 같은 '테마' 버튼을 따른다 */
+(function () {
+  var root = document.documentElement, KEY = "vx-style", STYLES = ["gyeol", "gong", "bru"];
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function repaint() {
+    var cs = getComputedStyle(root);
+    document.querySelectorAll("#swatches .sw code").forEach(function (c) { var n = c.textContent.split(" ")[0]; c.textContent = n + " " + cs.getPropertyValue(n).trim(); });
+  }
+  function apply(s) {
+    if (STYLES.indexOf(s) < 0) s = "gyeol";
+    store(KEY, s);
+    root.setAttribute("data-style", s);
+    document.querySelectorAll("#styleTabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-style-set") === s)); });
+    document.querySelectorAll(".vx-diff").forEach(function (d) { d.hidden = d.getAttribute("data-for") !== s; });
+    requestAnimationFrame(repaint);
+  }
+  document.querySelectorAll("#styleTabs button").forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-style-set")); }); });
+  document.querySelectorAll("#themeTabs button").forEach(function (b) { b.addEventListener("click", function () { requestAnimationFrame(repaint); }); });
+  if (window.matchMedia && window.matchMedia("(max-width: 760px)").matches) document.querySelectorAll(".vx-diff").forEach(function (d) { d.open = false; });
+  apply(root.getAttribute("data-style"));
+})();
+</script>

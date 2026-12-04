@@ -1,0 +1,148 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>layout-audit</title>
+<!-- 결 디자인 표준 화면 점검: 넘침 · 화면 밖 팝오버/대화상자 · 버튼 글자 줄바꿈 · 너무 좁은 칸 · 페이지 가로 스크롤 -->
+<div id="frames"></div>
+<pre id="out">running</pre>
+<script>
+// 사용법: layout-audit.html?src=<검사할 페이지 file:// 또는 http:// 주소>&views=a,b&widths=1440,768,390
+// views는 페이지가 #해시로 화면을 바꿀 때만 쓴다. 없으면 페이지 하나만 잰다.
+const Q = new URLSearchParams(location.search);
+const SRC = Q.get("src") || new URL("../preview.html", location.href).href; // 기본: 이 도구 옆 폴더의 시안
+const WIDTHS = (Q.get("widths") || "1440,768,390").split(",").map(Number);
+const VIEWS = Q.has("views") ? Q.get("views").split(",") : (/\/preview\.html(?:[?#]|$)/.test(SRC) ? ["tokens", "controls", "web", "webapp", "app"] : [""]);
+const BOX = ".card, dialog[open], .popover:not([hidden]), .phone, .site, .shell, .sheet, .result-card, .form-card, .list-card, .alert, .file-item, .band-inverse, .field, .input-group, .tag-input, .stepper, .hero-card, .month, .calendar, .bulk-bar, .filter-bar, .drawer-body, .dialog-body";
+const SCROLLERS = ".table-wrap, .tabs, .chip-scroll, .phones, .views, .ctl-toc, .listbox, .app-body, .drawer-body, .presets, .palette .listbox";
+const out = document.getElementById("out");
+const lines = [];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const key = new Set();
+// 무엇을 몇 번 쟀는지 남긴다. 범위가 조용히 줄어든 '헛통과'를 결과에서 바로 알아보기 위해서다
+const cover = { views: new Set(), audits: 0, boxes: 0, pops: 0, dialogs: 0 };
+
+function audit(w, d, label) {
+  const found = [];
+  const vw = d.documentElement.clientWidth;
+  if (d.documentElement.scrollWidth > vw + 1) found.push("페이지 가로 스크롤 scrollWidth=" + d.documentElement.scrollWidth + " > " + vw);
+  const boxes = Array.from(d.querySelectorAll(BOX)).filter((b) => b.getClientRects().length && !b.closest("[hidden]"));
+  cover.audits++; cover.boxes += boxes.length;
+  for (const b of boxes) {
+    const cs = w.getComputedStyle(b), r = b.getBoundingClientRect();
+    const L = r.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft), R = r.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+    for (const el of b.querySelectorAll("*")) {
+      if (!el.getClientRects().length) continue;
+      if (el.closest("svg") && el.tagName !== "svg") continue;
+      // 이 상자보다 안쪽의 다른 상자나 스크롤 영역 안에 있으면 그쪽에서 따로 잰다
+      const inner = el.parentElement.closest(BOX + "," + SCROLLERS);
+      if (inner && inner !== b && b.contains(inner)) continue;
+      const ecs = w.getComputedStyle(el);
+      if (ecs.position === "fixed" || ecs.position === "absolute" && el.matches(".popover, .ring, [data-tip]")) continue;
+      if (el.matches(".grid-cells, .grid-cells *, .statusbar *, .dim, .menu-sep, .chip-scroll")) continue;
+      const er = el.getBoundingClientRect();
+      if (er.width === 0 || er.height === 0) continue;
+      const over = Math.max(er.right - R, L - er.left);
+      if (over > 1.5) {
+        const name = el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "");
+        const bn = b.tagName.toLowerCase() + (b.id ? "#" + b.id : "") + (typeof b.className === "string" && b.className ? "." + b.className.trim().split(/\s+/)[0] : "");
+        found.push(name + " ⟶ " + bn + " 밖으로 " + Math.round(over) + "px");
+      }
+    }
+  }
+  // 버튼·칩·탭·배지 안 글자가 줄바꿈되어 잘리는지
+  d.querySelectorAll("button, .btn, .chip, .badge, [role=tab], .tag, .kbd, .menu-item, .option").forEach((el) => {
+    if (!el.getClientRects().length || el.closest("[hidden]")) return;
+    const cs = w.getComputedStyle(el);
+    if (el.matches(".option, .menu-item") && cs.whiteSpace !== "nowrap") return;
+    // 카드형 버튼(타일·제목·설명을 세로로 쌓은 grid/block/세로 flex, 자식 2개 이상)은 원래 여러 줄이다
+    const stacked = cs.display === "grid" || cs.display === "block" || (cs.display.indexOf("flex") > -1 && cs.flexDirection.indexOf("column") === 0);
+    if (stacked && el.children.length >= 2 && !el.matches(".btn, .chip, .badge, .tag, .kbd")) return;
+    const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.3;
+    const txt = (el.textContent || "").trim();
+    if (!txt) return;
+    // 글자 노드의 줄 상자만 모아, 세로로 겹치지 않는 상자가 있으면 줄이 나뉜 것
+    const rects = [];
+    const tw = d.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const n = tw.currentNode;
+      if (!n.textContent.trim()) continue;
+      const rg = d.createRange(); rg.selectNodeContents(n);
+      for (const rc of rg.getClientRects()) if (rc.width > 1) rects.push(rc);
+    }
+    rects.sort((a, b) => a.top - b.top);
+    let lines = rects.length ? 1 : 0, bottom = rects.length ? rects[0].bottom : 0;
+    for (const rc of rects.slice(1)) { if (rc.top >= bottom - 2) { lines++; bottom = rc.bottom; } else bottom = Math.max(bottom, rc.bottom); }
+    if (lines > 1 && el.matches("button, .btn, .chip, .badge, [role=tab], .tag, .kbd") ) found.push("글자 줄바꿈: " + el.tagName.toLowerCase() + "." + (el.className || "").toString().split(/\s+/)[0] + " ‘" + txt.slice(0, 12) + "’ " + lines + "줄");
+  });
+  // 칸이 너무 좁아 글자가 세로로 꺾이는지(3줄 이상인데 폭이 글자 3.5개보다 좁음)
+  d.querySelectorAll("td, th, p, span, b, div, a, li, dd, dt, h1, h2, h3, h4, label").forEach((el) => {
+    if (!el.getClientRects().length || el.closest("[hidden], .grid-cells, svg")) return;
+    const own = Array.from(el.childNodes).filter((n) => n.nodeType === 3 && n.textContent.trim().length > 3);
+    if (!own.length) return;
+    const ecs2 = w.getComputedStyle(el), fs = parseFloat(ecs2.fontSize), rr = el.getBoundingClientRect(), r = { width: rr.width - parseFloat(ecs2.paddingLeft) - parseFloat(ecs2.paddingRight) };
+    const rg = d.createRange(); rg.selectNodeContents(own[0]);
+    const tops = new Set(Array.from(rg.getClientRects()).map((x) => Math.round(x.top)));
+    if (tops.size >= 3 && r.width < fs * 3.5) found.push("좁은 칸: " + el.tagName.toLowerCase() + " ‘" + own[0].textContent.trim().slice(0, 10) + "’ 폭 " + Math.round(r.width) + "px " + tops.size + "줄");
+  });
+  // 열린 팝오버·대화상자가 화면 밖으로 나가는지
+  d.querySelectorAll(".popover:not([hidden]), dialog[open]").forEach((p) => {
+    const r = p.getBoundingClientRect();
+    if (r.right > vw + 1 || r.left < -1) found.push("화면 밖: " + (p.id || p.className) + " left=" + Math.round(r.left) + " right=" + Math.round(r.right) + " vw=" + vw);
+  });
+  for (const f of found) {
+    const k = label.split(" ")[0] + "|" + f.replace(/\d+px/, "");
+    lines.push("[" + label + "] " + f);
+  }
+}
+
+async function run(width) {
+  const fr = document.createElement("iframe");
+  fr.style.width = width + "px"; fr.style.height = "900px";
+  fr.src = SRC + (VIEWS[0] ? "#" + VIEWS[0] : "");
+  document.getElementById("frames").appendChild(fr);
+  await new Promise((r) => fr.addEventListener("load", r, { once: true }));
+  await sleep(600);
+  const w = fr.contentWindow, d = w.document;
+  for (const theme of ["light"]) {
+    let dialogsDone = false;
+    for (const v of VIEWS) {
+      if (v) { w.location.hash = v; await sleep(150); }
+      const tag = width + "px " + (v || "page");
+      cover.views.add(v || "(첫 화면)");
+      audit(w, d, tag);
+      // 보이는 팝오버(.ds-pop)를 하나씩 열어 잰다
+      const pops = Array.from(d.querySelectorAll(".ds-pop")).filter((p) => p.getClientRects().length && !p.closest("[hidden]"));
+      for (const p of pops) {
+        const t = p.querySelector("[data-ds-trigger]") || p.querySelector(".tag-input input");
+        if (!t) continue;
+        p.scrollIntoView({ block: "center" });
+        if (t.tagName === "INPUT") t.focus(); else t.click();
+        await sleep(60);
+        cover.pops++;
+        audit(w, d, tag + "/팝오버:" + (p.getAttribute("data-ds") || "") + (p.getAttribute("data-mode") ? "-" + p.getAttribute("data-mode") : ""));
+        d.body.dispatchEvent(new w.PointerEvent("pointerdown", { bubbles: true, composed: true }));
+        await sleep(30);
+      }
+      // 대화상자·서랍은 페이지마다 한 번
+      if (!dialogsDone) {
+        dialogsDone = true;
+        for (const dl of Array.from(d.querySelectorAll("dialog"))) {
+          dl.style.animation = "none";
+          try { dl.showModal(); } catch (e) { continue; }
+          await sleep(60);
+          cover.dialogs++;
+          audit(w, d, width + "px dialog:" + (dl.id || dl.className));
+          dl.close();
+        }
+      }
+    }
+  }
+}
+(async () => {
+  try { for (const wd of WIDTHS) await run(wd); }
+  catch (e) { lines.push("ERROR " + e.message + "\n" + e.stack); }
+  const summary = "점검 범위: 폭 " + WIDTHS.join("·") + " × 화면 " + cover.views.size + "개(" + Array.from(cover.views).join(", ") + ") · 잰 상자 " + cover.boxes + "개 · 팝오버 " + cover.pops + "회 · 대화상자 " + cover.dialogs + "회" +
+    (cover.views.size === 1 && !Q.has("views") ? " ※ 화면 하나만 쟀습니다. 해시로 화면을 바꾸는 페이지면 &views=a,b를 붙이세요" : "");
+  out.textContent = (lines.length ? lines.join("\n") : "넘침 없음") + "\n" + summary;
+  document.title = "done";
+})();
+</script>
