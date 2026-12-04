@@ -368,7 +368,7 @@ html[data-style="portal"] .band-inverse .tabs button[aria-selected="true"] { col
 html[data-style="portal"] .hero { background: var(--pt-hero); }
 html[data-style="portal"] .two-tone > .tone-accent { color: var(--text-accent); }
 html[data-style="portal"] .band-inverse { background: var(--pt-blue); }
-html[data-style="portal"] .hero-card { border-radius: var(--r-xl); background: var(--surface); box-shadow: var(--pt-panel), inset 0 0 0 1px var(--line); }
+html[data-style="portal"] .hero-card { border-radius: var(--r-xl); background: linear-gradient(135deg, #1673e0 0%, #1268cf 100%); color: #ffffff; box-shadow: var(--pt-glow); } /* 밝은 파랑 카드 + 흰 글자(흰 판으로 두면 흰 글자가 사라진다) */
 html[data-style="portal"] .result-card { border-radius: var(--r-xl); }
 html[data-style="portal"] .media-card .tile { border-radius: var(--r-lg); }
 html[data-style="portal"] .tile-in .bars i { background: var(--pt-ice); }

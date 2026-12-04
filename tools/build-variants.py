@@ -215,6 +215,8 @@ COMPARE = r"""<!doctype html>
   var st = { v: "web", d: "desktop", t: "light", z: "md" };
   try { var saved = JSON.parse(localStorage.getItem("cmp-state") || "{}"); Object.keys(st).forEach(function (k) { if (saved[k]) st[k] = saved[k]; }); } catch (e) {}
   try { var h = location.hash.slice(1); if (["tokens", "controls", "web", "webapp", "app"].indexOf(h) >= 0) st.v = h; } catch (e) {}
+  /* 주소로도 고를 수 있다: ?d=phone&t=dark&z=lg */
+  try { var q = new URLSearchParams(location.search); if (q.get("d") === "phone" || q.get("d") === "desktop") st.d = q.get("d"); if (q.get("t") === "light" || q.get("t") === "dark") st.t = q.get("t"); if (["md", "lg", "xl"].indexOf(q.get("z")) >= 0) st.z = q.get("z"); } catch (e) {}
   var grid = document.getElementById("cmpGrid"), cells = Array.prototype.slice.call(grid.querySelectorAll(".cmp-cell"));
   var W = { desktop: 1280, phone: 390 };
   function src(s) { return "variants.html?style=" + s + "&embed=1&theme=" + st.t + "&size=" + st.z + "#" + st.v; }

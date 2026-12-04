@@ -179,8 +179,8 @@
   .statusbar .sys i::after { content: ""; position: absolute; inset: 2px 6px 2px 2px; background: var(--text-1); border-radius: 1px; }
   .app-body { flex: 1; overflow-y: auto; padding: 4px var(--app-gutter) 24px; display: grid; gap: 18px; align-content: start; scrollbar-width: none; }
   .app-search { display: flex; align-items: center; gap: 8px; height: 44px; padding-inline: 14px; border-radius: var(--r-full); background: var(--surface-muted); color: var(--text-3); font-size: 15px; }
-  .chip-scroll { display: flex; gap: 8px; overflow-x: auto; margin-inline: calc(var(--app-gutter) * -1); padding-inline: var(--app-gutter); scrollbar-width: none; }
-  .chip-scroll .chip { flex: none; height: 34px; }
+  .chip-scroll { display: flex; flex: none; gap: 8px; overflow-x: auto; margin-inline: calc(var(--app-gutter) * -1); padding-inline: var(--app-gutter); flex-wrap: nowrap; padding-block: 2px 6px; min-height: calc(var(--chip-h) + 8px); scrollbar-width: none; } /* 높이가 정해진 격자(.app-body) 안에서 스크롤 상자는 최소 높이가 0으로 취급돼 칩이 잘린다 → 칩 높이 + 위아래 여백으로 고정. 아래 6px은 딱딱한 그림자 자리 */
+  .chip-scroll .chip { flex: none; }
   .hero-card { border-radius: var(--r-xl); padding: 18px; background: var(--accent-strong); color: var(--text-on-accent); display: grid; gap: 14px; box-shadow: var(--btn-highlight); }
   .hero-card .big { font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
   .hero-card .meta { color: rgba(255, 255, 255, 0.78); }
