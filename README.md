@@ -4,6 +4,22 @@
 **결·공·포털·브루 네 디자인**을 같은 부품으로 담았고, 한 번 설치하면 네 디자인을 모두 씁니다.
 색·글꼴·간격 토큰, 부품 CSS, 동작 JS, 시안, 자동 점검 도구, AI 도구 연동 파일을 한곳에 담았습니다.
 
+![결·공·포털·브루 네 디자인의 같은 랜딩 화면](docs/images/designs-landing.png)
+
+## 어디에 쓰나요
+
+| 형태 | 예 |
+|---|---|
+| **웹 사이트** | 서비스 소개·랜딩, 안내 페이지 |
+| **업무 도구·대시보드** | 관리자 화면, 목록·상세, 신청서, 점검 현황 |
+| **모바일 앱·모바일 웹** | 목록·상세·바텀시트, 탭바 화면 |
+| **책자형 문서** | 쪽을 넘겨 읽는 안내 책자·용어집(HTML) |
+| **카드뉴스** | 한 장씩 넘기는 SNS·교육용 카드(HTML) |
+
+책자형과 카드뉴스는 실제로 만들어 확인했습니다. 같은 부품(`.card`, `.badge`, `.two-tone` 제목 등)을 쓰고 디자인만 바꾸면 됩니다. 예시는 [`examples/card-news.html`](examples/card-news.html)(주소에 `?style=bru`처럼 디자인을 붙여 엽니다).
+
+![같은 카드뉴스를 네 디자인으로](docs/images/designs-cardnews.png)
+
 ## 설치 (한 번에 네 디자인 모두)
 
 **Claude Code — 플러그인으로(권장)**
@@ -41,11 +57,25 @@ git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6
 | **포털** | 서비스 포털(klocal 계열) | 흰 큰 판, 밝은 파랑 버튼·사이드바, 하늘 계열 면, 라임 선택 | 시안 |
 | **브루** | 시민 안내·홍보·모집 | 만화 패널: 크림 바탕, 분홍·하늘·노랑 띠 카드, 각진 네모, 창 제목 띠 | 시안 |
 
+**업무앱 화면**
+
+![네 디자인의 업무앱 화면](docs/images/designs-webapp.png)
+
+**모바일 앱**
+
+![네 디자인의 모바일 앱 화면](docs/images/designs-mobile.png)
+
+**다크 모드** — 네 디자인 모두 라이트·다크를 지원하고, 글자·버튼 크기를 보통·크게·아주 크게로 바꿀 수 있습니다.
+
+![네 디자인의 다크 모드](docs/images/designs-dark.png)
+
 공·포털·브루는 `variants.css`를 더 불러오고 `<html data-style="gong">`·`"portal"`·`"bru"`를 달면 됩니다.
 
 ## 한 파일 안내서
 
 `lex6-design-guide.html` 하나에 표준 전체가 들어 있습니다. 완성 화면 시안(토큰·컴포넌트, 폼·도구, 웹 랜딩, 웹 업무앱, 모바일 앱 × 결·공·포털·브루 × 라이트·다크 × 크기 3단계)과 안내(AI 요청문·부품 마크업·규칙·서명·적용법·원본 파일), 네 디자인 나란히 보기까지 한 파일입니다. 브라우저로 열어 보고, ChatGPT·Claude·Gemini·코딩 도구 등 어떤 AI에든 이 파일을 올린 뒤 안내서의 'AI 요청문'을 붙이면 됩니다.
+
+![한 파일 안내서의 첫 화면](docs/images/guide.png)
 
 ## 미리 보기
 
@@ -85,6 +115,8 @@ git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6
 | `assets/brand/` | 서명 워드마크·낙관 SVG(벡터)·PNG·PDF |
 | `tools/` | 넘침 점검(`layout-audit.html`), 동작 테스트, 비교 시안 생성, 배포 묶음 만들기 |
 | `docs/apply-guide.md` | **도구별 적용 방법** |
+| `examples/` | 표준 부품만으로 만든 예시(카드뉴스) |
+| `docs/images/` | 이 README의 디자인 이미지 |
 
 ## 적용 방법
 

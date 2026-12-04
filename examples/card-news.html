@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Lex6">
+<title>카드뉴스 예시 · Lex6 디자인 스킬</title>
+<script>
+  /* ?style=gyeol|gong|portal|bru  &theme=light|dark — 같은 카드를 디자인만 바꿔 본다 */
+  (function () { try { var q = new URLSearchParams(location.search), s = q.get("style"), t = q.get("theme"), d = document.documentElement;
+    if (["gong", "portal", "bru"].indexOf(s) >= 0) d.setAttribute("data-style", s); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../variants.css">
+<style>
+  /* 카드뉴스 한 장(4:5). 색·간격·부품은 모두 표준 토큰과 부품 이름만 쓴다 */
+  body { background: var(--bg); margin: 0; }
+  .news { max-width: 540px; margin: 0 auto; padding: 24px 16px 48px; }
+  .news-card { aspect-ratio: 4 / 5; display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--sp-5); padding: var(--sp-8); }
+  .news-card .two-tone { margin: 0; font-size: 34px; line-height: 1.25; text-wrap: balance; }
+  .news-card .lead { margin: 0; color: var(--text-2); }
+  .news-steps { display: grid; gap: var(--sp-3); align-content: start; margin: 0; padding: 0; list-style: none; }
+  .news-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-muted); }
+  .news-steps b { display: block; }
+  .news-steps span { color: var(--text-2); font-size: var(--fs-hint); }
+  .news-foot { display: flex; align-items: center; justify-content: space-between; color: var(--text-3); font-size: var(--fs-hint); }
+</style>
+</head>
+<body>
+<main class="news">
+  <article class="card news-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span class="badge badge--accent">하루 한 개념 · 03</span>
+      <span class="badge">AI 보안</span>
+    </div>
+    <div style="display:grid;gap:12px">
+      <h1 class="display two-tone">AI로 만든 코드, <span class="tone-accent">배포 전에</span> 세 가지만 보세요</h1>
+      <p class="lead">바이브코딩은 빠르지만, 비밀번호·개인정보가 코드에 그대로 남기 쉽습니다.</p>
+    </div>
+    <ol class="news-steps">
+      <li><span class="icon-box icon-box-sm" data-status="danger"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg></span><div><b>비밀키가 코드에 있나요</b><span>API 키·비밀번호는 환경변수로 옮깁니다</span></div></li>
+      <li><span class="icon-box icon-box-sm" data-status="warning"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>로그에 개인정보가 찍히나요</b><span>전화번호·주민번호는 가리고 남깁니다</span></div></li>
+      <li><span class="icon-box icon-box-sm" data-status="success"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>관리자 화면에 로그인이 있나요</b><span>주소만 알면 열리는 화면이 없게 합니다</span></div></li>
+    </ol>
+    <div class="news-foot"><span>공공 바이브코딩 보안 수칙</span><span>03 / 10</span></div>
+  </article>
+</main>
+<script src="../components.js"></script>
+</body>
+</html>
