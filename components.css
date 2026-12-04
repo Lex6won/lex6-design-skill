@@ -165,7 +165,7 @@ html::after {
 .table tr:hover td { background: var(--bg-subtle); }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } /* 숫자·날짜는 한 줄 */
 .table-wrap > .table { min-width: max(640px, calc(var(--fs-ui) * 44)); } /* 글자 크기 단계가 커지면 표도 넓어진다 */ /* 좁은 화면에서는 칸을 짜부라뜨리지 않고 가로로 스크롤한다 */
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
+.table-wrap { position: relative; /* 안의 절대 위치 요소(화면 읽기 전용 글자 등)가 스크롤 상자 밖으로 새어 페이지를 넓히지 않게 */ overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
 
 .list { list-style: none; margin: 0; padding: 0; }
 .list-row { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--row-h); padding-block: 8px; border-bottom: 1px solid var(--line); }

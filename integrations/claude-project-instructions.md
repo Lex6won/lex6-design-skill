@@ -9,14 +9,15 @@
 
 ## 파일과 불러오는 순서
 - `tokens.css`(값의 정본) → `components.css`(부품 모양) → `components.js`(동작, `</body>` 바로 앞). 이 순서를 지킨다.
-- 공·브루 디자인을 쓸 때만 `variants.css`를 components.css 다음에 추가로 불러오고 `<html data-style="gong">` 또는 `<html data-style="bru">`를 단다. (공·브루는 아직 시안 단계)
+- 공·포털·브루 디자인을 쓸 때만 `variants.css`를 components.css 다음에 추가로 불러오고 `<html data-style="gong">`·`<html data-style="portal">`·`<html data-style="bru">` 중 하나를 단다. (공·포털·브루는 아직 시안 단계)
 - 색·글꼴·간격·모서리 값을 코드에 직접 쓰지 않는다. 역할 토큰만 쓴다: `--bg` `--bg-subtle` `--surface` `--surface-muted` `--text-1` `--text-2` `--text-3` `--accent` `--accent-strong` `--accent-soft` `--text-accent` `--line` `--line-strong` `--success` `--warning` `--danger`(+ `-soft`).
 - 프레임워크별 연결법(Tailwind·React·Streamlit·React Native)은 `references/adapters.md`를 본다.
 
 ## 디자인 고르기
 - **결(기본)**: 업무 도구·관리자·일반 웹·앱. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕은 `--accent-strong`(#0077a8).
 - **공**: 공공 서비스 포털. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리, 밝은 사이드바.
-- **브루**: 시민 안내·홍보·모집. 각진 네오브루탈리즘(모서리 0, 2.5px 먹선, 딱딱한 그림자), 노랑 주조색·핑크 강조색.
+- **포털**: 캐주얼하고 귀엽지만 믿음직한 서비스 포털. 하늘빛 바탕 위 둥근 흰 판, 동글동글한 나눔스퀘어라운드, 파랑 하나만 행동색(젤리 알약 버튼), 둥근 네모 아이콘, 말풍선 안내.
+- **브루**: 시민 안내·홍보·모집. 레트로 창 포스터형 네오브루탈리즘. 겨자 노랑 모눈 바탕, 큰 판은 먹 제목 띠 + 빨강·노랑·초록 점, 모든 상자 각진 네모(모서리 0, 2.5px 먹선, 딱딱한 그림자). 강조 주황빨강 · 선택 초록 · 보조 연보라 · 표 머리 먹.
 - 어느 디자인이든 색을 늘리지 않는다. 카드마다 다른 바탕색을 칠하지 않는다. 상태색(통과·검토·위험)은 상태에만 쓴다.
 
 ## 규칙
@@ -26,7 +27,7 @@
 4. 읽는 글자는 대비 4.5:1 이상. `--text-disabled`는 비활성·자리표시자에만.
 5. 라이트·다크 둘 다 깨지지 않아야 한다(OS 설정 또는 `<html data-theme="light|dark">`). `body` 배경은 토큰으로.
 6. 크기 단계: `<html data-size="lg|xl">`이면 글자·버튼·입력칸이 함께 커진다. 버튼에 `data-ds-size="md|lg|xl"`을 달면 components.js가 바꾸고 기억한다(공공 누리집 '글자 크기').
-7. 서명은 의무다. 결·공·브루 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, `--sign-mark`)이 반투명하게 자동으로 붙는다(components.css `html::after`). 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 아래 고정 탭바와 겹칠 때만 `--sign-bottom`으로 올린다. 낙관(`assets/brand/lex6-seal*.svg`)은 서명 자리에 쓰지 않는다.
+7. 서명은 의무다. 결·공·포털·브루 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, `--sign-mark`)이 반투명하게 자동으로 붙는다(components.css `html::after`). 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 아래 고정 탭바와 겹칠 때만 `--sign-bottom`으로 올린다. 낙관(`assets/brand/lex6-seal*.svg`)은 서명 자리에 쓰지 않는다.
 8. 한국어 문구: '-습니다'로 통일, 버튼은 동사로("저장", "요청 보내기"), 날짜는 "2026. 11. 27.(금)", 숫자는 천 단위 쉼표, `word-break: keep-all`.
 9. 1열로 접히는 격자는 `minmax(0, 1fr)`. 표는 `.table-wrap` 안에서 가로 스크롤(좁은 화면에서 칸을 짜부라뜨리지 않는다).
 10. 움직임은 상태가 바뀔 때만 짧게(150~300ms). 반복 움직임은 기다리는 동안에만. `prefers-reduced-motion`이면 끈다.

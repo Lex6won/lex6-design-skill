@@ -9,15 +9,16 @@
 - 모든 화면 오른쪽 아래에 서명 워드마크 "© 2026 LEX6" 자동 표시(의무, 끄는 방법 없음)
 - Lex6 낙관(도장) 벡터 파일 `assets/brand/` — 아이콘·문서·발표 등 어디에든
 
-## 디자인 세 가지
+## 디자인 네 가지
 
 | 이름 | 쓰는 곳 | 특징 | 상태 |
 |---|---|---|---|
 | **결** | 업무 도구·관리자·일반 웹·앱 | 흰 바탕, 쿨 그레이, 혁신 하늘 하나만 강조, 1px 괘선 | 표준 |
 | **공** | 공공 서비스 포털 | 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리 | 시안 |
-| **브루** | 시민 안내·홍보·모집 | 각진 네오브루탈리즘, 먹선·딱딱한 그림자, 노랑 주조·핑크 강조 | 시안 |
+| **포털** | 캐주얼한 서비스 포털 | 하늘빛 바탕, 둥근 흰 판, 나눔스퀘어라운드, 파랑 젤리 알약 버튼 | 시안 |
+| **브루** | 시민 안내·홍보·모집 | 레트로 창 포스터: 겨자 모눈, 창 제목 띠, 각진 네모, 주황빨강·초록·연보라 | 시안 |
 
-공·브루는 `variants.css`를 더 불러오고 `<html data-style="gong">` 또는 `<html data-style="bru">`를 달면 됩니다.
+공·포털·브루는 `variants.css`를 더 불러오고 `<html data-style="gong">`·`"portal"`·`"bru"`를 달면 됩니다.
 
 ## 한 파일 안내서
 
@@ -27,7 +28,8 @@
 
 브라우저로 바로 엽니다(설치 없음).
 - `preview.html` — 결 시안 다섯 화면(토큰·컴포넌트 / 폼·도구 / 웹 랜딩 / 업무앱 / 모바일 앱)
-- `variants.html` — 같은 화면을 결·공·브루로 바꿔 보는 비교 시안
+- `variants.html` — 같은 화면을 결·공·포털·브루로 바꿔 보는 비교 시안
+- `compare.html` — 네 디자인을 같은 화면·테마·크기로 한 번에 나란히 보기
 
 ## 가장 빠른 시작 (HTML)
 
@@ -38,7 +40,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="design/tokens.css">
   <link rel="stylesheet" href="design/components.css">
-  <!-- 공·브루를 쓸 때만: <link rel="stylesheet" href="design/variants.css"> -->
+  <!-- 공·포털·브루를 쓸 때만: <link rel="stylesheet" href="design/variants.css"> -->
 </head>
 <body>
   <button class="btn btn-primary">요청 보내기</button>
@@ -53,7 +55,7 @@
 |---|---|
 | `tokens.css` | **정본.** 색·글꼴·간격·모서리·움직임·크기 단계·서명 |
 | `components.css` / `components.js` | 부품 모양 / 동작(`data-ds` 속성, 의존성 없음) |
-| `variants.css` | 공·브루 값(시안) |
+| `variants.css` | 공·포털·브루 값(시안) |
 | `tokens.ts` / `tailwind-preset.js` | React Native·Tailwind용 |
 | `SKILL.md`, `references/` | 규칙 전체(Claude 스킬 형식), 부품·웹·앱·연결법 |
 | `integrations/` | ChatGPT·Claude 프로젝트·AGENTS.md·Cursor·Copilot용 규칙 파일 |
