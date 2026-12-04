@@ -6,6 +6,8 @@ AI에게 화면을 만들게 할 때 결 디자인 표준을 따르게 하는 �
 1. **규칙**을 도구가 늘 읽는 곳(스킬·지침·규칙 파일)에 넣고
 2. **표준 파일**(`tokens.css`, `components.css`, `components.js`)을 프로젝트나 대화에 함께 둡니다.
 
+**가장 쉬운 방법**: `gyeol-design-guide.html` 한 파일을 AI에 올리고, 그 안의 'AI 요청문'을 붙여 넣습니다. 도구마다 늘 적용되게 하려면 아래 방법을 씁니다.
+
 도구별 규칙 파일은 `integrations/` 폴더에 준비되어 있습니다. 모두 `integrations/core-rules.md` 한 곳에서 만들어지므로, 규칙을 고칠 때는 그 파일만 고치고 `python -I tools/package.py <폴더>`를 다시 돌립니다.
 
 | 도구 | 넣는 곳 | 쓰는 파일 |

@@ -219,6 +219,7 @@ T=~/.claude/skills/design-standard/tools
 | `README.md` · `docs/apply-guide.md` | 소개, Claude·ChatGPT·Gemini·Codex·Cursor·Copilot 적용 방법 |
 | `integrations/core-rules.md` | AI 도구용 규칙 정본. 도구별 파일은 `tools/package.py`가 만든다 |
 | `tools/package.py` | 도구별 규칙 파일 + 배포 압축 파일(전체, claude.ai 스킬용) 만들기 |
+| `gyeol-design-guide.html` + `tools/build-guide.py`·`guide-template.html` | **한 파일 안내서.** 토큰·부품·동작·규칙·서명·적용법·원본을 HTML 하나에 담아 어떤 AI에든 건넨다. 표준을 고치면 `python -I tools/build-guide.py`로 다시 만든다 |
 | `assets/brand/` + `tools/make-brand.py` | 서명 워드마크·Lex6 낙관 벡터(SVG·PDF)와 PNG. 워드마크를 고치면 make-brand.py 출력으로 tokens.css `--sign-mark`·`--sign-ratio`와 adapters.md 5절을 맞춘다 |
 | `tailwind-preset.js` | Tailwind v3 프리셋(토큰을 CSS 변수로 연결) |
 | `tokens.ts` | React Native·Expo·JS용 토큰 객체 |
@@ -231,6 +232,7 @@ T=~/.claude/skills/design-standard/tools
 
 ## 10. 변경 이력
 
+- v1.9 (2026-12-05) 한 파일 안내서 `gyeol-design-guide.html` 추가(사용자 요청: HTML 하나로 어떤 AI든 이해·적용). 맨 위 AI용 주석에 규칙 전문, 표준 CSS·JS를 그대로 품어 페이지 자체가 견본, 디자인·테마·크기 전환, 부품 견본 8묶음과 마크업, 원본 파일 12개, 시작 템플릿 저장.
 - v1.9 (2026-12-05) 서명을 글자에서 워드마크 그림으로 바꿨다. 사용자가 시안 다섯 개(필기 서명·워드마크·모노그램·낙관·결 엠블럼) 중 워드마크를 서명으로, 낙관을 별도 활용 파일로 골랐다. 서명은 결·공·브루 모든 디자인에 의무다. `html::after`가 `--sign-mark`(선으로 그린 SVG) 마스크에 `--sign-color`(=`--text-3`)를 칠하므로 글꼴 없이 같은 모양이고 라이트·다크를 따른다. 높이 11px, 불투명도 0.6, 인쇄·고대비 모드에서도 나온다. 낙관은 `assets/brand/`에 SVG 3종(투명·단색 바탕·먹색)·PDF·PNG(1024/256/64)로 두었다.
 - v1.8 (2026-12-04) 글자·버튼 크기를 키우고 크기 단계를 넣었다(사용자 요청: 전체적으로 글씨와 버튼이 작다, 조절할 수 있게). 기본 본문 16→17, 버튼·입력 40→44(작게 36·크게 52·아주 크게 64), 칩 36→38, 배지 22→24, 체크박스 18→20. `html[data-size="lg"|"xl"]`과 `data-ds-size` 버튼(크기 기억)을 추가했다. 표 최소 폭은 글자 크기를 따라 넓어지고, 숫자·날짜 칸은 줄바꿈하지 않는다. 점검 도구는 탭 줄을 스크롤 상자로 본다.
 - v1.7 (2026-12-04) 버튼 크기 '아주 크게'(`.btn-xl`, 높이 60·글자 18px·최소 폭 168, 휴대폰 54) 추가. 사용자 요청: 히어로·강조 버튼이 작아서 눈에 띄지 않는다. 시안의 랜딩 히어로와 마지막 행동 유도 구역 버튼을 xl로 바꿨고, 공·브루 변주에도 같은 크기로 적용했다.

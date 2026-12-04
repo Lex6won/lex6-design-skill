@@ -19,6 +19,10 @@
 
 공·브루는 `variants.css`를 더 불러오고 `<html data-style="gong">` 또는 `<html data-style="bru">`를 달면 됩니다.
 
+## 한 파일 안내서
+
+`gyeol-design-guide.html` 하나에 표준 전체(토큰·부품·동작·규칙·서명·적용법·원본 파일)가 들어 있습니다. 브라우저로 열어 보고, ChatGPT·Claude·Gemini·코딩 도구 등 어떤 AI에든 이 파일을 올린 뒤 안내서의 'AI 요청문'을 붙이면 됩니다.
+
 ## 미리 보기
 
 브라우저로 바로 엽니다(설치 없음).
