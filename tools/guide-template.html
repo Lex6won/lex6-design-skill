@@ -1,7 +1,7 @@
 <!--PART:COMMENT-->
 <!--
 ==================== AI에게 (FOR AI ASSISTANTS) — 이 주석부터 읽으세요 ====================
-이 파일 하나가 "결 디자인 표준 v{{VER}}"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 네 디자인)와 안내가 나옵니다.
+이 파일 하나가 "Lex6 디자인 스킬 v{{VER}}"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 네 디자인)와 안내가 나옵니다.
 사용자가 화면(웹페이지·랜딩·대시보드·업무 도구·모바일 앱·HTML 시안)을 만들어 달라고 하면 아래 순서를 따릅니다.
 
 1. 값과 부품은 이 파일에서 그대로 가져옵니다. 값을 지어내지 않습니다.
@@ -125,7 +125,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
     </nav>
 
     <section class="g-sec g-hero" id="g-start">
-      <h1 class="h1">결 디자인 표준</h1>
+      <h1 class="h1">Lex6 디자인 스킬</h1>
       <p class="g-lead">웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만드는 개인 디자인 표준입니다. 이 파일 하나에 값(토큰)·부품·동작·규칙·서명과 완성 화면 시안(다섯 화면 × 네 디자인)이 모두 들어 있습니다. 사람은 열어서 보고, AI에게는 이 파일을 그대로 건네면 됩니다.</p>
       <div class="g-facts">
         <span class="badge badge--accent">강조색 경기 혁신 하늘 #0084bb</span>
@@ -146,7 +146,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
         <li><div><b>아래 요청문을 붙이고, 만들 화면만 바꿔 적습니다</b><p>파일 맨 위에 AI용 안내 주석과 규칙 전문이 있어서, AI가 그 내용을 먼저 읽고 CSS·JS를 그대로 가져다 씁니다.</p></div></li>
         <li><div><b>결과를 확인합니다</b><p>오른쪽 아래 서명 워드마크가 있는지, 주요 버튼이 하나인지, 다크에서도 읽히는지, 휴대폰 폭에서 넘치지 않는지 봅니다. 점검 목록은 <a href="#g-rules">규칙</a> 끝의 '완료 전 확인'에 있습니다.</p></div></li>
       </ol>
-      <pre class="g-pre wrap" id="g-prompt">첨부한 gyeol-design-guide.html은 제 디자인 표준(결 디자인 표준 v{{VER}})의 전부입니다.
+      <pre class="g-pre wrap" id="g-prompt">첨부한 lex6-design-guide.html은 제 디자인 표준(Lex6 디자인 스킬 v{{VER}})의 전부입니다.
 파일 맨 위의 'AI에게' 주석과 규칙 전문을 먼저 읽고, &lt;style id="ds-tokens"&gt;, &lt;style id="ds-components"&gt;, &lt;script id="ds-js"&gt;의 내용을 그대로 써서 아래 화면을 만들어 주세요.
 값을 지어내지 말고, 부품은 파일에 있는 클래스 이름만 쓰고, 오른쪽 아래 서명 워드마크는 지우지 마세요. 화면 구성은 파일 속 완성 화면(#web·#webapp·#app)을 참고하세요.
 
@@ -218,7 +218,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
       {{SOURCE_LIST}}
     </section>
 
-    <footer class="g-foot">© 2026 Lex6 · 결 디자인 표준 v{{VER}} · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>가 비교 시안(variants.html)에 안내를 더해 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
+    <footer class="g-foot">© 2026 Lex6 · Lex6 디자인 스킬 v{{VER}} · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>가 비교 시안(variants.html)에 안내를 더해 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
   </div>
 </section>
 
@@ -274,11 +274,11 @@ English summary: This single file is the complete "Gyeol" design system plus a l
       "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>새 화면</title>\n" +
       "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css\">\n" +
       (alt ? "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap\">\n" : "") +
-      "<!-- 결 디자인 표준: tokens.css -->\n<style>\n" + textOf("ds-tokens") + "\n</style>\n" +
+      "<!-- Lex6 디자인 스킬: tokens.css -->\n<style>\n" + textOf("ds-tokens") + "\n</style>\n" +
       "<!-- components.css -->\n<style>\n" + textOf("ds-components") + "\n</style>\n" +
       (alt ? "<!-- variants.css (공·포털·브루) -->\n<style>\n" + textOf("ds-variants") + "\n</style>\n" : "") +
       "</head>\n<body>\n  <main style=\"max-width:var(--content-max);margin:0 auto;padding:48px 16px\">\n" +
-      "    <h1 class=\"h2\">화면 제목</h1>\n    <p class=\"lead\">여기에 화면을 만듭니다. 부품은 결 디자인 표준 안내서의 부품 마크업을 씁니다.</p>\n" +
+      "    <h1 class=\"h2\">화면 제목</h1>\n    <p class=\"lead\">여기에 화면을 만듭니다. 부품은 Lex6 디자인 스킬 안내서의 부품 마크업을 씁니다.</p>\n" +
       "    <button class=\"btn btn-primary\">요청 보내기</button>\n  </main>\n" +
       "<!-- components.js -->\n<" + S + ">\n" + textOf("ds-js") + "\n</" + S + ">\n</body>\n</html>\n";
   }

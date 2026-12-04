@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""결 디자인 표준 '한 파일 안내서' 만들기 — 비교 시안(variants.html) 전체 + 안내.
+"""Lex6 디자인 스킬 '한 파일 안내서' 만들기 — 비교 시안(variants.html) 전체 + 안내.
 
-gyeol-design-guide.html 하나에 표준 전체를 담는다.
+lex6-design-guide.html 하나에 표준 전체를 담는다.
 - 사람: 열면 디자인(결·공·브루)·테마·크기를 바꿔 보며 토큰·부품·규칙·서명·적용법을 본다.
 - AI: 파일 맨 위 주석(규칙 전문)과 <style id="ds-tokens|ds-components|ds-variants">, <script id="ds-js">,
   <script type="text/plain" id="src-...">(문서 원문)만 읽으면 그대로 적용할 수 있다.
 페이지 자체가 표준 CSS·JS로 그려지므로 살아 있는 견본이다.
 
   python -I tools/build-guide.py [복사해 둘 폴더]
-결과: 표준 폴더의 gyeol-design-guide.html (+ 폴더를 주면 그곳에도 복사)
+결과: 표준 폴더의 lex6-design-guide.html (+ 폴더를 주면 그곳에도 복사)
 """
 import html
 import pathlib
@@ -17,7 +17,7 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "gyeol-design-guide.html"
+OUT = ROOT / "lex6-design-guide.html"
 
 
 def rd(rel):
@@ -254,7 +254,7 @@ def part(tpl, name):
 
 
 def main():
-    ver = re.search(r"^# 결 디자인 표준 v([\d.]+)", rd("SKILL.md"), re.M).group(1)
+    ver = re.search(r"^# Lex6 디자인 스킬 v([\d.]+)", rd("SKILL.md"), re.M).group(1)
     core = rd("integrations/core-rules.md")
     seal = rd("assets/brand/lex6-seal.svg").strip()
     seal_solid = rd("assets/brand/lex6-seal-solid.svg").strip()
@@ -291,7 +291,7 @@ def main():
     # 바탕: 게시본과 같은 비교 시안(다섯 화면 × 네 디자인)
     s = rd("variants.html")
     s = must(s, "<!doctype html>\n", "<!doctype html>\n" + fill(part(tpl, "COMMENT")))
-    s = must(s, "<title>결 변주 시안</title>", "<title>결 디자인 표준 안내서</title>")
+    s = must(s, "<title>결 변주 시안</title>", "<title>Lex6 디자인 스킬 안내서</title>")
     # 외부 파일을 안에 넣는다(한 파일로 어디서든 열리게)
     s = must(s, '<link rel="stylesheet" href="tokens.css">', '<style id="ds-tokens">\n' + rd("tokens.css") + "</style>")
     s = must(s, '<link rel="stylesheet" href="components.css">', '<style id="ds-components">\n' + rd("components.css") + "</style>")

@@ -1,24 +1,24 @@
-# 결 디자인 표준 적용 가이드
+# Lex6 디자인 스킬 적용 가이드
 
-AI에게 화면을 만들게 할 때 결 디자인 표준을 따르게 하는 방법을 도구별로 정리했습니다.
+AI에게 화면을 만들게 할 때 Lex6 디자인 스킬을 따르게 하는 방법을 도구별로 정리했습니다.
 어느 도구든 원리는 같습니다.
 
 1. **규칙**을 도구가 늘 읽는 곳(스킬·지침·규칙 파일)에 넣고
 2. **표준 파일**(`tokens.css`, `components.css`, `components.js`)을 프로젝트나 대화에 함께 둡니다.
 
-**가장 쉬운 방법**: `gyeol-design-guide.html` 한 파일을 AI에 올리고, 그 안의 'AI 요청문'을 붙여 넣습니다. 도구마다 늘 적용되게 하려면 아래 방법을 씁니다.
+**가장 쉬운 방법**: `lex6-design-guide.html` 한 파일을 AI에 올리고, 그 안의 'AI 요청문'을 붙여 넣습니다. 도구마다 늘 적용되게 하려면 아래 방법을 씁니다.
 
 도구별 규칙 파일은 `integrations/` 폴더에 준비되어 있습니다. 모두 `integrations/core-rules.md` 한 곳에서 만들어지므로, 규칙을 고칠 때는 그 파일만 고치고 `python -I tools/package.py <폴더>`를 다시 돌립니다.
 
 | 도구 | 넣는 곳 | 쓰는 파일 |
 |---|---|---|
-| Claude (claude.ai) | 스킬 올리기 | `gyeol-design-standard-skill-v*.zip` |
+| Claude (claude.ai) | 스킬 올리기 | `lex6-design-skill-v*.zip` |
 | Claude 프로젝트 | 프로젝트 지침 + 파일 | `integrations/claude-project-instructions.md` |
 | Claude Code | `~/.claude/skills/` | 이 폴더 전체 |
 | ChatGPT | 프로젝트 또는 GPT 지침 + 파일 | `integrations/chatgpt-instructions.md` |
 | Gemini | Gem 지침 + 파일 | `integrations/chatgpt-instructions.md` |
 | Codex 등 AGENTS.md 도구 | 저장소 루트 `AGENTS.md` | `integrations/AGENTS.md` |
-| Cursor | `.cursor/rules/` | `integrations/cursor/gyeol-design.mdc` |
+| Cursor | `.cursor/rules/` | `integrations/cursor/lex6-design.mdc` |
 | GitHub Copilot | `.github/copilot-instructions.md` | `integrations/copilot-instructions.md` |
 
 ---
@@ -28,8 +28,8 @@ AI에게 화면을 만들게 할 때 결 디자인 표준을 따르게 하는 �
 스킬은 화면 작업을 할 때 Claude가 스스로 꺼내 읽는 규칙 묶음입니다.
 
 1. claude.ai에서 **설정 → 기능(Capabilities)** 으로 가서 **스킬(Skills)** 이 켜져 있는지 확인합니다.
-2. **스킬 올리기(Upload skill)** 를 누르고 `gyeol-design-standard-skill-v1.9.2.zip`을 고릅니다.
-3. 예전 버전(`gyeol-design-standard`)이 이미 있으면 먼저 끄거나 지운 뒤 올립니다.
+2. **스킬 올리기(Upload skill)** 를 누르고 `lex6-design-skill-v1.9.2.zip`을 고릅니다.
+3. 예전 이름(`gyeol-design-standard`)이나 예전 버전으로 올린 스킬이 있으면 먼저 지운 뒤 올립니다.
 4. 대화에서 "업무 신청 화면 만들어줘"처럼 요청하면 표준을 따릅니다. 확실히 하려면 "결 디자인으로", "공 디자인으로", "포털 디자인으로", "브루 디자인으로"를 붙입니다.
 
 > 메뉴 이름은 claude.ai 화면 개편에 따라 조금 다를 수 있습니다. "스킬"을 찾으면 됩니다.
@@ -44,31 +44,38 @@ AI에게 화면을 만들게 할 때 결 디자인 표준을 따르게 하는 �
 
 ## 2. Claude Code
 
-### 내 모든 프로젝트에 적용 (권장)
+### 플러그인으로 설치 (권장, 네 디자인 한 번에)
 
-이 폴더를 그대로 스킬 폴더에 둡니다.
-
-```bash
-# 저장소에서 받을 때
-git clone https://github.com/<계정>/gyeol-design-system.git ~/.claude/skills/design-standard
-# 압축 파일로 받을 때: gyeol-design-system-v1.9.2.zip을 풀고 폴더 이름을 design-standard로 바꿔
-# ~/.claude/skills/ 아래에 둡니다 (Windows: C:\Users\<사용자>\.claude\skills\design-standard)
+```text
+/plugin marketplace add Lex6won/lex6-design-skill
+/plugin install lex6-design-skill@lex6
 ```
 
-그리고 `~/.claude/CLAUDE.md`에 한 줄 넣어 두면 화면 작업마다 스킬을 먼저 읽습니다.
+셸에서는 `claude plugin marketplace add Lex6won/lex6-design-skill`, `claude plugin install lex6-design-skill@lex6`. 새 버전은 `/plugin marketplace update lex6` 다음 다시 설치합니다. 저장소가 비공개이면 GitHub에 로그인된 git이 있어야 합니다.
+
+### 스킬 폴더에 직접 두기
+
+```bash
+git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6-design-skill
+# 압축 파일로 받을 때: lex6-design-skill-v1.9.2.zip을 풀면 나오는 lex6-design-skill 폴더를
+# ~/.claude/skills/ 아래에 둡니다 (Windows: C:\Users\<사용자>\.claude\skills\lex6-design-skill)
+```
+
+플러그인과 직접 두기를 함께 하면 같은 스킬이 두 번 보이니 한 가지만 씁니다.
+`~/.claude/CLAUDE.md`에 한 줄 넣어 두면 화면 작업마다 스킬을 먼저 읽습니다.
 
 ```markdown
-화면이 있는 개발은 design-standard 스킬(결 디자인 표준)을 먼저 읽고 적용한다.
+화면이 있는 개발은 lex6-design-skill 스킬(Lex6 디자인 스킬)을 먼저 읽고 적용한다.
 ```
 
 ### 한 프로젝트에만 적용
 
-프로젝트의 `.claude/skills/design-standard/`에 같은 폴더를 둡니다. 팀원 모두 같은 표준을 쓰게 됩니다.
+프로젝트의 `.claude/skills/lex6-design-skill/`에 같은 폴더를 둡니다. 팀원 모두 같은 표준을 쓰게 됩니다.
 
 ### 만든 화면 점검
 
 ```text
-"이 화면 결 디자인 표준대로 만들고, layout-audit로 넘침 점검까지 해줘"
+"이 화면 Lex6 디자인 스킬대로 만들고, layout-audit로 넘침 점검까지 해줘"
 ```
 
 ## 3. ChatGPT
@@ -101,7 +108,7 @@ git clone https://github.com/<계정>/gyeol-design-system.git ~/.claude/skills/d
 ## 6. Cursor
 
 1. 프로젝트에 `design/` 폴더를 만들고 표준 파일을 복사합니다.
-2. `integrations/cursor/gyeol-design.mdc`를 프로젝트의 `.cursor/rules/gyeol-design.mdc`로 복사합니다.
+2. `integrations/cursor/lex6-design.mdc`를 프로젝트의 `.cursor/rules/lex6-design.mdc`로 복사합니다.
    - HTML·CSS·JSX·TSX·Vue·Svelte 파일을 다룰 때 자동으로 붙습니다.
 
 ## 7. GitHub Copilot
@@ -133,9 +140,9 @@ git clone https://github.com/<계정>/gyeol-design-system.git ~/.claude/skills/d
 GitHub 저장소를 공개로 두고 버전 태그(예: `v1.9.2`)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9.2/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9.2/components.css">
-<script src="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9.2/components.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v1.9.2/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v1.9.2/components.css">
+<script src="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v1.9.2/components.js"></script>
 ```
 
 폐쇄망(내부망) 서비스는 CDN 대신 파일을 복사해 쓰고, Pretendard 글꼴 파일도 함께 둡니다.

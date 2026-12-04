@@ -1,9 +1,9 @@
 ---
-name: design-standard
-description: 사용자 개인 디자인 표준 "결"(웹·앱 공통). 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. AccessGrid(구조·괘선)와 Refero(쿨 그레이·칩·사이드바·유리)를 합친 토큰·컴포넌트·레이아웃 규칙. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "결 디자인". 발표 덱·영상·포스터는 대상이 아니다(deck-forge·hyperframes 소관).
+name: lex6-design-skill
+description: Lex6 디자인 스킬 — 사용자 개인 디자인 표준(웹·앱 공통). 디자인 네 가지 결(기본, 업무 도구·관리자)·공(공공 포털)·포털(서비스 포털)·브루(시민 안내·홍보)를 같은 부품으로 제공한다. 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. 토큰·컴포넌트·레이아웃 규칙과 의무 서명 워드마크 포함. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "Lex6 디자인", "결 디자인", "공 디자인", "포털 디자인", "브루 디자인". 발표 덱·영상·포스터는 대상이 아니다(deck-forge·hyperframes 소관).
 ---
 
-# 결 디자인 표준 v1.9.2
+# Lex6 디자인 스킬 v1.9.2
 
 > 정본 파일: [tokens.css](tokens.css) · [components.css](components.css) · [components.js](components.js) · 시안: [preview.html](preview.html)
 > 제정 2026-11-21. 근거 분석은 [references/sources.md](references/sources.md).
@@ -195,7 +195,7 @@ description: 사용자 개인 디자인 표준 "결"(웹·앱 공통). 화면이
 
 ```bash
 CH="/c/Program Files/Google/Chrome/Application/chrome.exe"   # 또는 msedge.exe
-T=~/.claude/skills/design-standard/tools
+T=~/.claude/skills/lex6-design-skill/tools
 "$CH" --headless=new --disable-gpu --allow-file-access-from-files --user-data-dir="<임시폴더>/audit" \
   --window-size=1600,1100 --virtual-time-budget=40000 --dump-dom \
   "file:///$T/layout-audit.html?src=file:///<검사할 페이지 경로>&widths=1440,768,390" | python -I "$T/summarize.py"
@@ -219,7 +219,7 @@ T=~/.claude/skills/design-standard/tools
 | `README.md` · `docs/apply-guide.md` | 소개, Claude·ChatGPT·Gemini·Codex·Cursor·Copilot 적용 방법 |
 | `integrations/core-rules.md` | AI 도구용 규칙 정본. 도구별 파일은 `tools/package.py`가 만든다 |
 | `tools/package.py` | 도구별 규칙 파일 + 배포 압축 파일(전체, claude.ai 스킬용) 만들기 |
-| `gyeol-design-guide.html` + `tools/build-guide.py`·`guide-template.html` | **한 파일 안내서.** 비교 시안 전체(다섯 화면 × 결·공·포털·브루, 테마·크기)에 '안내'(AI 요청문·부품 마크업·규칙·서명·적용법·원본 파일·시작 템플릿)와 '네 디자인 나란히' 화면을 더하고 CSS·JS를 모두 안에 넣었다. 어떤 AI에든 이 파일 하나를 건넨다. 표준을 고치면 `python -I tools/build-variants.py` 다음 `python -I tools/build-guide.py` |
+| `lex6-design-guide.html` + `tools/build-guide.py`·`guide-template.html` | **한 파일 안내서.** 비교 시안 전체(다섯 화면 × 결·공·포털·브루, 테마·크기)에 '안내'(AI 요청문·부품 마크업·규칙·서명·적용법·원본 파일·시작 템플릿)와 '네 디자인 나란히' 화면을 더하고 CSS·JS를 모두 안에 넣었다. 어떤 AI에든 이 파일 하나를 건넨다. 표준을 고치면 `python -I tools/build-variants.py` 다음 `python -I tools/build-guide.py` |
 | `assets/brand/` + `tools/make-brand.py` | 서명 워드마크·Lex6 낙관 벡터(SVG·PDF)와 PNG. 워드마크를 고치면 make-brand.py 출력으로 tokens.css `--sign-mark`·`--sign-ratio`와 adapters.md 5절을 맞춘다 |
 | `tailwind-preset.js` | Tailwind v3 프리셋(토큰을 CSS 변수로 연결) |
 | `tokens.ts` | React Native·Expo·JS용 토큰 객체 |
@@ -238,7 +238,7 @@ T=~/.claude/skills/design-standard/tools
 - 변주 v0.8 (2026-12-05) 포털을 klocal 정책서랍·예전 보안 포털 팔레트 분석으로 다시 맞춤(같은 moon·harbor·ice·soft·herb·진녹 체계를 파랑은 한 단계 진하게 #2a5fb5, 녹색은 청록 쪽 #14775f, 라임 #c6ef62로; 흰 큰 판·옅은 하늘 안쪽 면·진파랑 사이드바·라임 현재 메뉴·진녹 주요 버튼·파랑→라임 진행). 브루를 사용자 카드뉴스(하루 한 개념, 책자형 브루) 배색으로 바꿈(노랑 모눈, 초록 머리 띠, 주황·연보라·분홍 버튼, 분홍 형광펜, 창 점·겹친 종이·별 폐기).
 - v1.9.1 (2026-12-05) `.table-wrap`에 `position: relative` 추가. 표 머리의 화면 읽기 전용 글자(절대 위치)가 스크롤 상자 밖으로 새어 390px 화면이 664px로 가로 스크롤되던 결함(표준 모드에서만 드러남). 비교 시안에 doctype을 붙여 표준 모드로 점검하도록 바꿨다.
 - 변주 v0.7 (2026-12-05) 네 번째 디자인 '포털' 추가(보안 게이트 포털의 결 이전 디자인을 캐주얼·귀여움·믿음직한 파랑으로 다듬음: 나눔스퀘어라운드, 파랑 하나만 행동색, 젤리 알약, 구름 히어로, 초점 표시·대비·터치 44px 보완). 브루를 참고 포스터처럼 바꿈(겨자 모눈, 창 제목 띠와 세 점, 겹친 종이, 모든 상자 각진 네모, 주황빨강·초록·연보라). 네 디자인을 나란히 보는 compare.html 추가.
-- v1.9 (2026-12-05) 한 파일 안내서 `gyeol-design-guide.html` 추가(사용자 요청: HTML 하나로 어떤 AI든 이해·적용). 맨 위 AI용 주석에 규칙 전문, 표준 CSS·JS를 그대로 품어 페이지 자체가 견본, 디자인·테마·크기 전환, 부품 견본 8묶음과 마크업, 원본 파일 12개, 시작 템플릿 저장.
+- v1.9 (2026-12-05) 한 파일 안내서 `lex6-design-guide.html` 추가(사용자 요청: HTML 하나로 어떤 AI든 이해·적용). 맨 위 AI용 주석에 규칙 전문, 표준 CSS·JS를 그대로 품어 페이지 자체가 견본, 디자인·테마·크기 전환, 부품 견본 8묶음과 마크업, 원본 파일 12개, 시작 템플릿 저장.
 - v1.9 (2026-12-05) 서명을 글자에서 워드마크 그림으로 바꿨다. 사용자가 시안 다섯 개(필기 서명·워드마크·모노그램·낙관·결 엠블럼) 중 워드마크를 서명으로, 낙관을 별도 활용 파일로 골랐다. 서명은 결·공·포털·브루 모든 디자인에 의무다. `html::after`가 `--sign-mark`(선으로 그린 SVG) 마스크에 `--sign-color`(=`--text-3`)를 칠하므로 글꼴 없이 같은 모양이고 라이트·다크를 따른다. 높이 11px, 불투명도 0.6, 인쇄·고대비 모드에서도 나온다. 낙관은 `assets/brand/`에 SVG 3종(투명·단색 바탕·먹색)·PDF·PNG(1024/256/64)로 두었다.
 - v1.8 (2026-12-04) 글자·버튼 크기를 키우고 크기 단계를 넣었다(사용자 요청: 전체적으로 글씨와 버튼이 작다, 조절할 수 있게). 기본 본문 16→17, 버튼·입력 40→44(작게 36·크게 52·아주 크게 64), 칩 36→38, 배지 22→24, 체크박스 18→20. `html[data-size="lg"|"xl"]`과 `data-ds-size` 버튼(크기 기억)을 추가했다. 표 최소 폭은 글자 크기를 따라 넓어지고, 숫자·날짜 칸은 줄바꿈하지 않는다. 점검 도구는 탭 줄을 스크롤 상자로 본다.
 - v1.7 (2026-12-04) 버튼 크기 '아주 크게'(`.btn-xl`, 높이 60·글자 18px·최소 폭 168, 휴대폰 54) 추가. 사용자 요청: 히어로·강조 버튼이 작아서 눈에 띄지 않는다. 시안의 랜딩 히어로와 마지막 행동 유도 구역 버튼을 xl로 바꿨고, 공·브루 변주에도 같은 크기로 적용했다.

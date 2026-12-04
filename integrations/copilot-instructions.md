@@ -1,8 +1,8 @@
-<!-- 저장소의 .github/copilot-instructions.md로 복사한다. 결 디자인 표준 v1.9.2 -->
+<!-- 저장소의 .github/copilot-instructions.md로 복사한다. Lex6 디자인 스킬 v1.9.2 -->
 
 표준 파일은 `design/` 폴더에 있다.
 
-# 결 디자인 표준 — AI 도구용 규칙 (v1.9.2)
+# Lex6 디자인 스킬 — AI 도구용 규칙 (v1.9.2)
 
 화면이 있는 개발(웹페이지, 랜딩, 대시보드, 업무 도구, 모바일 앱, HTML 시안)을 할 때 이 규칙을 따른다.
 이 내용은 ChatGPT·Claude 프로젝트 지침, AGENTS.md, Cursor 규칙, Copilot 지침에 그대로 붙여 쓴다.

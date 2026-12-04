@@ -289,10 +289,10 @@ def must(s, old, new, count=1):
 
 def main():
     s = SRC.read_text(encoding="utf-8")
-    s = must(s, "<title>결 디자인 표준</title>", "<title>결 변주 시안</title>")
+    s = must(s, "<title>Lex6 디자인 스킬</title>", "<title>결 변주 시안</title>")
     s = must(s, "Noto+Sans+KR:wght@400..700", "Noto+Sans+KR:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700")
     s = must(s, '<link rel="stylesheet" href="components.css">', '<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="variants.css">' + CSS)
-    s, n = re.subn(r'결 디자인 표준 <small>[^<]*</small>', '결 · 공 · 포털 · 브루 <small>같은 화면을 네 디자인으로</small>', s)
+    s, n = re.subn(r'Lex6 디자인 스킬 <small>[^<]*</small>', '결 · 공 · 포털 · 브루 <small>같은 화면을 네 디자인으로</small>', s)
     if n != 1:
         sys.exit("도구막대 이름을 찾지 못했습니다")
     s = must(s, '<div class="tool-group"><span>테마</span>', STYLE_TABS)

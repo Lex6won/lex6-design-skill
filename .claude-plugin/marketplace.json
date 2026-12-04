@@ -1,0 +1,15 @@
+{
+  "name": "lex6",
+  "description": "Lex6 디자인 스킬 마켓플레이스",
+  "owner": {
+    "name": "Lex6"
+  },
+  "plugins": [
+    {
+      "name": "lex6-design-skill",
+      "source": "./",
+      "description": "Lex6 디자인 스킬 — 웹·업무 도구·대시보드·모바일 앱 화면용 개인 디자인 표준. 결·공·포털·브루 네 디자인, 라이트·다크, 크기 3단계, 서명 워드마크.",
+      "version": "1.9.2"
+    }
+  ]
+}

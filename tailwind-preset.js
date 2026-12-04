@@ -1,5 +1,5 @@
 /**
- * design-standard(결) Tailwind v3 프리셋 v1.0 (2026-11-21)
+ * Lex6 디자인 스킬(결) Tailwind v3 프리셋 v1.0 (2026-11-21)
  * 값은 tokens.css의 CSS 변수를 가리킨다. tokens.css를 전역 CSS에서 먼저 불러올 것.
  * 다크 모드는 tokens.css가 처리하므로 dark: 접두어 없이도 색이 바뀐다.
  */

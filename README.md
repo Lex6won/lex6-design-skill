@@ -1,7 +1,30 @@
-# 결 디자인 표준 (v1.9.2)
+# Lex6 디자인 스킬 (v1.9.2)
 
 웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만들기 위한 개인 디자인 표준입니다.
+**결·공·포털·브루 네 디자인**을 같은 부품으로 담았고, 한 번 설치하면 네 디자인을 모두 씁니다.
 색·글꼴·간격 토큰, 부품 CSS, 동작 JS, 시안, 자동 점검 도구, AI 도구 연동 파일을 한곳에 담았습니다.
+
+## 설치 (한 번에 네 디자인 모두)
+
+**Claude Code — 플러그인으로(권장)**
+
+```text
+/plugin marketplace add Lex6won/lex6-design-skill
+/plugin install lex6-design-skill@lex6
+```
+
+셸에서는 `claude plugin marketplace add Lex6won/lex6-design-skill` 다음 `claude plugin install lex6-design-skill@lex6`.
+저장소가 비공개이면 GitHub에 로그인된 git이 있어야 합니다.
+
+**Claude Code — 스킬 폴더에 직접**
+
+```bash
+git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6-design-skill
+```
+
+**claude.ai** — 릴리스의 `lex6-design-skill-v*.zip`(또는 저장소를 zip으로 받은 것)을 설정의 스킬 올리기에 올립니다.
+
+**그 밖의 AI(ChatGPT·Gemini·Cursor·Copilot 등)** — `lex6-design-guide.html` 한 파일을 올리고 안내서의 'AI 요청문'을 붙입니다. 도구별 방법은 [docs/apply-guide.md](docs/apply-guide.md).
 
 - 강조색: 경기도 도정슬로건 지정 색상 "경기 혁신 하늘"(#0084bb)
 - 한국어 기준: Pretendard, `word-break: keep-all`, 날짜 "2026. 11. 27.(금)"
@@ -22,7 +45,7 @@
 
 ## 한 파일 안내서
 
-`gyeol-design-guide.html` 하나에 표준 전체가 들어 있습니다. 완성 화면 시안(토큰·컴포넌트, 폼·도구, 웹 랜딩, 웹 업무앱, 모바일 앱 × 결·공·포털·브루 × 라이트·다크 × 크기 3단계)과 안내(AI 요청문·부품 마크업·규칙·서명·적용법·원본 파일), 네 디자인 나란히 보기까지 한 파일입니다. 브라우저로 열어 보고, ChatGPT·Claude·Gemini·코딩 도구 등 어떤 AI에든 이 파일을 올린 뒤 안내서의 'AI 요청문'을 붙이면 됩니다.
+`lex6-design-guide.html` 하나에 표준 전체가 들어 있습니다. 완성 화면 시안(토큰·컴포넌트, 폼·도구, 웹 랜딩, 웹 업무앱, 모바일 앱 × 결·공·포털·브루 × 라이트·다크 × 크기 3단계)과 안내(AI 요청문·부품 마크업·규칙·서명·적용법·원본 파일), 네 디자인 나란히 보기까지 한 파일입니다. 브라우저로 열어 보고, ChatGPT·Claude·Gemini·코딩 도구 등 어떤 AI에든 이 파일을 올린 뒤 안내서의 'AI 요청문'을 붙이면 됩니다.
 
 ## 미리 보기
 

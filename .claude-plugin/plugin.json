@@ -1,0 +1,17 @@
+{
+  "name": "lex6-design-skill",
+  "version": "1.9.2",
+  "description": "Lex6 디자인 스킬 — 웹·업무 도구·대시보드·모바일 앱 화면용 개인 디자인 표준. 결·공·포털·브루 네 디자인, 라이트·다크, 크기 3단계, 서명 워드마크.",
+  "author": {
+    "name": "Lex6"
+  },
+  "homepage": "https://github.com/Lex6won/lex6-design-skill",
+  "repository": "https://github.com/Lex6won/lex6-design-skill",
+  "keywords": [
+    "design-system",
+    "ui",
+    "korean",
+    "skill",
+    "lex6"
+  ]
+}

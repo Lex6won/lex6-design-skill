@@ -1,8 +1,8 @@
-<!-- ChatGPT 프로젝트 '지침' 또는 GPT '지침' 칸에 이 파일 내용을 붙여 넣는다. 결 디자인 표준 v1.9.2 -->
+<!-- ChatGPT 프로젝트 '지침' 또는 GPT '지침' 칸에 이 파일 내용을 붙여 넣는다. Lex6 디자인 스킬 v1.9.2 -->
 
-이 대화(프로젝트)에 올린 파일 `tokens.css`, `components.css`, `components.js`, `SKILL.md`, `references/controls.md`가 결 디자인 표준의 정본이다. HTML을 만들 때는 이 파일 내용을 그대로 쓰고(한 파일로 줄 때는 `<style>`·`<script>`에 넣는다), 값을 지어내지 않는다.
+이 대화(프로젝트)에 올린 파일 `tokens.css`, `components.css`, `components.js`, `SKILL.md`, `references/controls.md`가 Lex6 디자인 스킬의 정본이다. HTML을 만들 때는 이 파일 내용을 그대로 쓰고(한 파일로 줄 때는 `<style>`·`<script>`에 넣는다), 값을 지어내지 않는다.
 
-# 결 디자인 표준 — AI 도구용 규칙 (v1.9.2)
+# Lex6 디자인 스킬 — AI 도구용 규칙 (v1.9.2)
 
 화면이 있는 개발(웹페이지, 랜딩, 대시보드, 업무 도구, 모바일 앱, HTML 시안)을 할 때 이 규칙을 따른다.
 이 내용은 ChatGPT·Claude 프로젝트 지침, AGENTS.md, Cursor 규칙, Copilot 지침에 그대로 붙여 쓴다.

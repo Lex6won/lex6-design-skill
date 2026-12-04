@@ -1,5 +1,5 @@
 /**
- * design-standard(결) 토큰 v1.8 (2026-12-04) — React Native / Expo / JS용
+ * Lex6 디자인 스킬(결) 토큰 v1.8 (2026-12-04) — React Native / Expo / JS용
  * 정본은 tokens.css. 값을 바꾸면 이 파일도 같이 맞춘다.
  */
 const palette = {
