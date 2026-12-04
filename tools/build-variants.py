@@ -3,10 +3,10 @@
 
 1) variants.html — preview.html의 다섯 화면(토큰·컴포넌트 / 폼·도구 / 웹·랜딩 / 웹·업무앱 / 모바일 앱)을 그대로 두고
    - variants.css(공·포털·브루 값)를 불러오고
-   - 도구막대에 '디자인' 전환(결 · 공 · 포털 · 브루)을 넣고
+   - 도구막대에 '디자인' 전환(결 · 공 · 포털 · 브루 · 심)을 넣고
    - 화면 위에 '이 디자인에서 바뀐 값' 설명을 넣는다.
    주소 옵션: ?style=gyeol|gong|portal|bru  &theme=light|dark  &size=lg|xl  &embed=1(도구막대·설명 숨김)  #화면
-2) compare.html — 네 디자인을 같은 화면·테마·크기로 한 번에 나란히 본다(variants.html을 iframe 네 개로).
+2) compare.html — 다섯 디자인을 같은 화면·테마·크기로 한 번에 나란히 본다(variants.html을 iframe 네 개로).
 
 결 시안을 고친 뒤 이 스크립트를 다시 돌리면 비교 시안도 같이 맞춰진다.
 
@@ -20,11 +20,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "preview.html"
 OUT = ROOT / "variants.html"
 CMP = ROOT / "compare.html"
-STYLES = ["gyeol", "gong", "portal", "bru"]
+STYLES = ["gyeol", "gong", "portal", "bru", "sim"]
 
 DIFF = """
 <div class="vx-diffs">
-  <p class="vx-cmp"><a class="btn btn-secondary btn-sm" href="compare.html">네 디자인 나란히 보기</a></p>
+  <p class="vx-cmp"><a class="btn btn-secondary btn-sm" href="compare.html">다섯 디자인 나란히 보기</a></p>
   <details class="card vx-diff" data-for="gyeol" open>
     <summary>결 <small>비교 기준. 결 표준 그대로 · 업무 도구·관리자·일반 웹·앱</small></summary>
     <div class="vx-grid">
@@ -32,7 +32,7 @@ DIFF = """
       <div><b>강조</b><span><em>혁신 하늘 원색 #0084bb 하나</em>(주요 버튼도 원색, 링크 글자만 #0077a8)</span></div>
       <div><b>구조</b><span>1px 옅은 괘선, 그림자는 떠 있는 것만, 상태는 아이콘 모서리 점</span></div>
       <div><b>글자</b><span>Pretendard(없으면 Inter + Noto Sans KR), 본문 17px</span></div>
-      <div><b>크기</b><span>위 '크기'로 <em>보통·크게·아주 크게</em> — 글자와 버튼·입력칸이 함께 커짐(네 디자인 공통)</span></div>
+      <div><b>크기</b><span>위 '크기'로 <em>보통·크게·아주 크게</em> — 글자와 버튼·입력칸이 함께 커짐(다섯 디자인 공통)</span></div>
       <div><b>테마</b><span>라이트·다크</span></div>
     </div>
   </details>
@@ -69,6 +69,18 @@ DIFF = """
       <div><b>버튼</b><span>주요 <em>하늘</em> · 보조 <em>분홍</em> · 외곽선 <em>노랑</em>, 모두 먹 글자</span></div>
       <div><b>강조</b><span>낱말 뒤 <em>분홍 상자</em>, 검은 이름표에 노랑 글자, 먹 표 머리, 빗금 진행 막대, 반짝이 별 둘</span></div>
       <div><b>모양</b><span><em>모든 상자 각진 네모</em>(점·라디오·스위치까지). 점수 링·로딩 원만 둥글게</span></div>
+      <div><b>테마</b><span>라이트·다크 모두</span></div>
+    </div>
+  </details>
+  <details class="card vx-diff" data-for="sim" open hidden>
+    <summary>심 <small>정부 표준 문서형(KRDS 계열) · 심사·평가·신청 같은 행정 서비스 · simsaimdang 참고</small></summary>
+    <div class="vx-grid">
+      <div><b>바탕·틀</b><span><em>무채 회색 바탕</em>, 사이드바·띠는 <em>진한 남색</em> + 흰 글자, 현재 메뉴는 반투명 흰 면</span></div>
+      <div><b>색</b><span><em>KRDS 파랑 #256ef4 하나</em>(주요 버튼·선택·진행), 그라데이션·장식 없음</span></div>
+      <div><b>입력·버튼</b><span><em>진한 회색 1px 테두리</em> 입력칸, 모서리 10px. 보조 버튼은 흰 면 + 남색 테두리</span></div>
+      <div><b>탭·칩</b><span><em>3px 파랑 밑줄</em> 탭, 고른 칩은 옅은 파랑 면 + 파랑 테두리</span></div>
+      <div><b>판·표</b><span>흰 판 모서리 20px + 남색 기운 그림자, 옅은 회색 표 머리, 오늘 날짜는 검은 원</span></div>
+      <div><b>글꼴</b><span><em>Pretendard GOV</em>, 굵기 700 위주</span></div>
       <div><b>테마</b><span>라이트·다크 모두</span></div>
     </div>
   </details>
@@ -125,13 +137,14 @@ STYLE_TABS = """<div class="tool-group"><span>디자인</span>
         <button role="tab" data-style-set="gong">공</button>
         <button role="tab" data-style-set="portal">포털</button>
         <button role="tab" data-style-set="bru">브루</button>
+        <button role="tab" data-style-set="sim">심</button>
       </div>
     </div>
     <div class="tool-group"><span>테마</span>"""
 
 SCRIPT = """
 <script>
-/* 비교 시안 전용: 디자인 전환. 테마(시스템·라이트·다크)는 네 디자인 모두 같은 '테마' 버튼을 따른다 */
+/* 비교 시안 전용: 디자인 전환. 테마(시스템·라이트·다크)는 다섯 디자인 모두 같은 '테마' 버튼을 따른다 */
 (function () {
   var root = document.documentElement, KEY = "vx-style", STYLES = %s, EMBED = root.classList.contains("vx-embed");
   function store(k, v) { if (EMBED) return null; try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -161,12 +174,12 @@ COMPARE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Lex6">
-<title>네 디자인 비교</title>
+<title>다섯 디자인 비교</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
-  /* 네 디자인 비교: 같은 화면을 결·공·포털·브루로 나란히. 각 칸은 variants.html을 줄여 띄운 것 */
+  /* 다섯 디자인 비교: 같은 화면을 결·공·포털·브루·심로 나란히. 각 칸은 variants.html을 줄여 띄운 것 */
   body { background: var(--bg); color: var(--text-1); }
   .cmp-bar { position: sticky; top: 0; z-index: var(--z-header); background: var(--glass); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: inset 0 -1px 0 var(--line); }
   .cmp-bar-in { padding-block: var(--sp-3); padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px));
@@ -174,9 +187,9 @@ COMPARE = r"""<!doctype html>
   .cmp-title { display: flex; align-items: baseline; gap: var(--sp-2); margin-right: auto; font-weight: var(--fw-semibold); white-space: nowrap; }
   .cmp-title small { color: var(--text-3); font-weight: var(--fw-regular); font-size: var(--fs-hint); }
   .cmp-ctl { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-3); font-size: var(--fs-hint); }
-  .cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5);
+  .cmp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5);
     padding-block: var(--sp-5) var(--sp-16); padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px)); }
-  .cmp-grid.is-phone { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cmp-grid.is-phone { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .cmp-cell { margin: 0; min-width: 0; display: grid; gap: var(--sp-2); align-content: start; }
   .cmp-cell figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-2); }
   .cmp-cell figcaption b { font-size: var(--fs-lg); }
@@ -184,13 +197,13 @@ COMPARE = r"""<!doctype html>
   .cmp-cell figcaption a { margin-left: auto; font-size: var(--fs-hint); color: var(--text-accent); }
   .cmp-frame { position: relative; overflow: hidden; height: var(--cmp-h, 72vh); border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
   .cmp-frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: var(--surface); }
-  @media (max-width: 1100px) { .cmp-grid.is-phone { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .cmp-grid, .cmp-grid.is-phone { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .cmp-grid, .cmp-grid.is-phone { grid-template-columns: minmax(0, 1fr); } .cmp-bar { position: static; } }
 </style>
 </head>
 <body>
 <header class="cmp-bar"><div class="cmp-bar-in">
-  <div class="cmp-title">네 디자인 비교 <small>결 · 공 · 포털 · 브루</small></div>
+  <div class="cmp-title">다섯 디자인 비교 <small>결 · 공 · 포털 · 브루 · 심</small></div>
   <div class="cmp-ctl"><span>화면</span><div class="segmented" role="tablist" id="cmpView" aria-label="화면">
     <button role="tab" data-v="tokens">토큰·부품</button><button role="tab" data-v="controls">폼·도구</button><button role="tab" data-v="web">랜딩</button><button role="tab" data-v="webapp">업무앱</button><button role="tab" data-v="app">모바일</button></div></div>
   <div class="cmp-ctl"><span>보기</span><div class="segmented" role="tablist" id="cmpDevice" aria-label="보기 폭">
@@ -206,6 +219,7 @@ COMPARE = r"""<!doctype html>
   <figure class="cmp-cell" data-style="gyeol"><figcaption><b>결</b><span>업무 도구·관리자 · 혁신 하늘 하나, 1px 괘선</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="결 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="gong"><figcaption><b>공</b><span>공공 서비스 포털 · 블루→바이올렛 그라데이션</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="공 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="portal"><figcaption><b>포털</b><span>둥글고 믿음직한 밝은 파랑 · 흰 판, 라임 선택</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="포털 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="sim"><figcaption><b>심</b><span>정부 표준 문서형 · 남색 틀, KRDS 파랑</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="심 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="bru"><figcaption><b>브루</b><span>만화 패널 · 크림 바탕, 분홍·하늘·노랑, 각진 네모</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="브루 디자인" loading="eager"></iframe></div></figure>
 </main>
 <script src="components.js"></script>
@@ -291,8 +305,8 @@ def main():
     s = SRC.read_text(encoding="utf-8")
     s = must(s, "<title>Lex6 디자인 스킬</title>", "<title>결 변주 시안</title>")
     s = must(s, "Noto+Sans+KR:wght@400..700", "Noto+Sans+KR:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700")
-    s = must(s, '<link rel="stylesheet" href="components.css">', '<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="variants.css">' + CSS)
-    s, n = re.subn(r'Lex6 디자인 스킬 <small>[^<]*</small>', '결 · 공 · 포털 · 브루 <small>같은 화면을 네 디자인으로</small>', s)
+    s = must(s, '<link rel="stylesheet" href="components.css">', '<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">\n<link rel="stylesheet" href="variants.css">' + CSS)
+    s, n = re.subn(r'Lex6 디자인 스킬 <small>[^<]*</small>', '결 · 공 · 포털 · 브루 · 심 <small>같은 화면을 다섯 디자인으로</small>', s)
     if n != 1:
         sys.exit("도구막대 이름을 찾지 못했습니다")
     s = must(s, '<div class="tool-group"><span>테마</span>', STYLE_TABS)

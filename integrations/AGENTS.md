@@ -1,17 +1,17 @@
-<!-- 프로젝트 루트의 AGENTS.md에 이 내용을 넣는다(이미 있으면 '## 화면 디자인' 절로 붙인다). Lex6 디자인 스킬 v1.9.2 -->
+<!-- 프로젝트 루트의 AGENTS.md에 이 내용을 넣는다(이미 있으면 '## 화면 디자인' 절로 붙인다). Lex6 디자인 스킬 v2.0 -->
 
 ## 화면 디자인
 
 이 저장소의 화면은 Lex6 디자인 스킬을 따른다. 표준 파일은 `design/` 폴더(tokens.css·components.css·components.js·variants.css·references/)에 있다.
 
-# Lex6 디자인 스킬 — AI 도구용 규칙 (v1.9.2)
+# Lex6 디자인 스킬 — AI 도구용 규칙 (v2.0)
 
 화면이 있는 개발(웹페이지, 랜딩, 대시보드, 업무 도구, 모바일 앱, HTML 시안)과 책자형 문서·카드뉴스(HTML)를 만들 때 이 규칙을 따른다.
 이 내용은 ChatGPT·Claude 프로젝트 지침, AGENTS.md, Cursor 규칙, Copilot 지침에 그대로 붙여 쓴다.
 
 ## 파일과 불러오는 순서
 - `tokens.css`(값의 정본) → `components.css`(부품 모양) → `components.js`(동작, `</body>` 바로 앞). 이 순서를 지킨다.
-- 공·포털·브루 디자인을 쓸 때만 `variants.css`를 components.css 다음에 추가로 불러오고 `<html data-style="gong">`·`<html data-style="portal">`·`<html data-style="bru">` 중 하나를 단다. (공·포털·브루는 아직 시안 단계)
+- 공·포털·브루·심 디자인을 쓸 때만 `variants.css`를 components.css 다음에 추가로 불러오고 `<html data-style="gong">`·`"portal"`·`"bru"`·`"sim"` 중 하나를 단다. (공·포털·브루·심은 아직 시안 단계)
 - 색·글꼴·간격·모서리 값을 코드에 직접 쓰지 않는다. 역할 토큰만 쓴다: `--bg` `--bg-subtle` `--surface` `--surface-muted` `--text-1` `--text-2` `--text-3` `--accent` `--accent-strong` `--accent-soft` `--text-accent` `--line` `--line-strong` `--success` `--warning` `--danger`(+ `-soft`).
 - 프레임워크별 연결법(Tailwind·React·Streamlit·React Native)은 `references/adapters.md`를 본다.
 
@@ -20,6 +20,7 @@
 - **공**: 공공 서비스 포털. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리, 밝은 사이드바.
 - **포털**: 둥글고 부드러우면서 믿음직한 서비스 포털(klocal 정책서랍 계열). 하늘빛 바탕 위 흰 큰 판, 주요 버튼·사이드바·띠는 밝은 파랑(#1673e0) + 흰 글자, 테두리·안쪽 면은 하늘 계열, 현재·선택은 밝은 라임 하나, 진행 막대는 파랑→하늘→라임. 글꼴 나눔스퀘어라운드.
 - **브루**: 시민 안내·홍보·모집. 만화 패널형 네오브루탈리즘. 크림 바탕 + 옅은 망점, 흰 종이 카드 위 색 띠(분홍·하늘·노랑 차례), 모든 상자 각진 네모(2.5px 먹선, 딱딱한 그림자). 주요 버튼 하늘 · 보조 분홍 · 외곽선 노랑 · 선택 노랑, 낱말 강조는 분홍 상자, 이름표는 검정에 노랑 글자. 버튼 글자는 모두 먹색.
+- **심**: 심사·평가·신청 같은 행정 서비스. 정부 표준 문서형(KRDS 계열). 무채 회색 바탕, 사이드바·띠는 진한 남색 + 흰 글자, KRDS 파랑(#256ef4) 하나, 진한 회색 1px 테두리 입력칸, 3px 파랑 탭 밑줄, 모서리 조작 요소 10px·판 20px, 장식 없음, 글꼴 Pretendard GOV.
 - 어느 디자인이든 색을 늘리지 않는다. 카드마다 다른 바탕색을 칠하지 않는다. 상태색(통과·검토·위험)은 상태에만 쓴다.
 
 ## 규칙
@@ -29,7 +30,7 @@
 4. 읽는 글자는 대비 4.5:1 이상. `--text-disabled`는 비활성·자리표시자에만.
 5. 라이트·다크 둘 다 깨지지 않아야 한다(OS 설정 또는 `<html data-theme="light|dark">`). `body` 배경은 토큰으로.
 6. 크기 단계: `<html data-size="lg|xl">`이면 글자·버튼·입력칸이 함께 커진다. 버튼에 `data-ds-size="md|lg|xl"`을 달면 components.js가 바꾸고 기억한다(공공 누리집 '글자 크기').
-7. 서명은 의무다. 결·공·포털·브루 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, `--sign-mark`)이 반투명하게 자동으로 붙는다(components.css `html::after`). 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 아래 고정 탭바와 겹칠 때만 `--sign-bottom`으로 올린다. 낙관(`assets/brand/lex6-seal*.svg`)은 서명 자리에 쓰지 않는다.
+7. 서명은 의무다. 결·공·포털·브루·심 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, `--sign-mark`)이 반투명하게 자동으로 붙는다(components.css `html::after`). 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 아래 고정 탭바와 겹칠 때만 `--sign-bottom`으로 올린다. 낙관(`assets/brand/lex6-seal*.svg`)은 서명 자리에 쓰지 않는다.
 8. 한국어 문구: '-습니다'로 통일, 버튼은 동사로("저장", "요청 보내기"), 날짜는 "2026. 11. 27.(금)", 숫자는 천 단위 쉼표, `word-break: keep-all`.
 9. 1열로 접히는 격자는 `minmax(0, 1fr)`. 표는 `.table-wrap` 안에서 가로 스크롤(좁은 화면에서 칸을 짜부라뜨리지 않는다).
 10. 움직임은 상태가 바뀔 때만 짧게(150~300ms). 반복 움직임은 기다리는 동안에만. `prefers-reduced-motion`이면 끈다.

@@ -28,9 +28,9 @@ AI에게 화면을 만들게 할 때 Lex6 디자인 스킬을 따르게 하는 �
 스킬은 화면 작업을 할 때 Claude가 스스로 꺼내 읽는 규칙 묶음입니다.
 
 1. claude.ai에서 **설정 → 기능(Capabilities)** 으로 가서 **스킬(Skills)** 이 켜져 있는지 확인합니다.
-2. **스킬 올리기(Upload skill)** 를 누르고 `lex6-design-skill-v1.9.2.zip`을 고릅니다.
+2. **스킬 올리기(Upload skill)** 를 누르고 `lex6-design-skill-v2.0.zip`을 고릅니다.
 3. 예전 이름(`gyeol-design-standard`)이나 예전 버전으로 올린 스킬이 있으면 먼저 지운 뒤 올립니다.
-4. 대화에서 "업무 신청 화면 만들어줘"처럼 요청하면 표준을 따릅니다. 확실히 하려면 "결 디자인으로", "공 디자인으로", "포털 디자인으로", "브루 디자인으로"를 붙입니다.
+4. 대화에서 "업무 신청 화면 만들어줘"처럼 요청하면 표준을 따릅니다. 확실히 하려면 "결 디자인으로", "공 디자인으로", "포털 디자인으로", "브루 디자인으로", "심 디자인으로"를 붙입니다.
 
 > 메뉴 이름은 claude.ai 화면 개편에 따라 조금 다를 수 있습니다. "스킬"을 찾으면 됩니다.
 
@@ -44,7 +44,7 @@ AI에게 화면을 만들게 할 때 Lex6 디자인 스킬을 따르게 하는 �
 
 ## 2. Claude Code
 
-### 플러그인으로 설치 (권장, 네 디자인 한 번에)
+### 플러그인으로 설치 (권장, 다섯 디자인 한 번에)
 
 ```text
 /plugin marketplace add Lex6won/lex6-design-skill
@@ -57,7 +57,7 @@ AI에게 화면을 만들게 할 때 Lex6 디자인 스킬을 따르게 하는 �
 
 ```bash
 git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6-design-skill
-# 압축 파일로 받을 때: lex6-design-skill-v1.9.2.zip을 풀면 나오는 lex6-design-skill 폴더를
+# 압축 파일로 받을 때: lex6-design-skill-v2.0.zip을 풀면 나오는 lex6-design-skill 폴더를
 # ~/.claude/skills/ 아래에 둡니다 (Windows: C:\Users\<사용자>\.claude\skills\lex6-design-skill)
 ```
 
@@ -137,12 +137,12 @@ git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6
 
 ### 저장소를 공개하면 CDN으로도 쓸 수 있습니다
 
-GitHub 저장소를 공개로 두고 버전 태그(예: `v1.9.2`)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.
+GitHub 저장소를 공개로 두고 버전 태그(예: `v2.0`)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v1.9.2/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v1.9.2/components.css">
-<script src="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v1.9.2/components.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.0/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.0/components.css">
+<script src="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.0/components.js"></script>
 ```
 
 폐쇄망(내부망) 서비스는 CDN 대신 파일을 복사해 쓰고, Pretendard 글꼴 파일도 함께 둡니다.
@@ -155,7 +155,7 @@ GitHub 저장소를 공개로 두고 버전 태그(예: `v1.9.2`)를 달면, 파
 
 | 속성 | 값 | 뜻 |
 |---|---|---|
-| `data-style` | 없음 · `gong` · `portal` · `bru` | 결 · 공 · 포털 · 브루 (공·포털·브루는 `variants.css` 필요) |
+| `data-style` | 없음 · `gong` · `portal` · `bru` · `sim` | 결 · 공 · 포털 · 브루 · 심 (공·포털·브루·심은 `variants.css` 필요) |
 | `data-size` | 없음 · `lg` · `xl` | 보통 · 크게 · 아주 크게 |
 | `data-theme` | 없음 · `light` · `dark` | OS 설정 따름 · 라이트 · 다크 |
 

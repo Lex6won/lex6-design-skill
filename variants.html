@@ -9,11 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+KR:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&family=Noto+Serif+KR:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">
 <link rel="stylesheet" href="variants.css">
 <script>
 /* 첫 화면을 그리기 전에 디자인·테마·크기를 정한다. 늦게 바꾸면 결 모양이 잠깐 보였다가 바뀐다 */
 (function () {
-  var r = document.documentElement, S = ["gyeol", "gong", "portal", "bru"], q = null, s = null, t = null, z = null;
+  var r = document.documentElement, S = ["gyeol", "gong", "portal", "bru", "sim"], q = null, s = null, t = null, z = null;
   try { q = new URLSearchParams(location.search); } catch (e) {}
   try {
     s = q && q.get("style"); if (S.indexOf(s) < 0) s = localStorage.getItem("vx-style");
@@ -357,7 +358,7 @@
 
 <header class="toolbar glass wrap" data-ds="sticky">
   <div class="toolbar-in">
-    <div class="brandmark"><svg class="icon" style="width:22px;height:22px"><use href="#logo"/></svg>결 · 공 · 포털 · 브루 <small>같은 화면을 네 디자인으로</small></div>
+    <div class="brandmark"><svg class="icon" style="width:22px;height:22px"><use href="#logo"/></svg>결 · 공 · 포털 · 브루 · 심 <small>같은 화면을 다섯 디자인으로</small></div>
     <div class="views">
       <div class="segmented" role="tablist" id="viewTabs">
         <button role="tab" data-view="tokens">토큰·컴포넌트</button>
@@ -373,6 +374,7 @@
         <button role="tab" data-style-set="gong">공</button>
         <button role="tab" data-style-set="portal">포털</button>
         <button role="tab" data-style-set="bru">브루</button>
+        <button role="tab" data-style-set="sim">심</button>
       </div>
     </div>
     <div class="tool-group"><span>테마</span>
@@ -400,7 +402,7 @@
 
 <main class="wrap">
 <div class="vx-diffs">
-  <p class="vx-cmp"><a class="btn btn-secondary btn-sm" href="compare.html">네 디자인 나란히 보기</a></p>
+  <p class="vx-cmp"><a class="btn btn-secondary btn-sm" href="compare.html">다섯 디자인 나란히 보기</a></p>
   <details class="card vx-diff" data-for="gyeol" open>
     <summary>결 <small>비교 기준. 결 표준 그대로 · 업무 도구·관리자·일반 웹·앱</small></summary>
     <div class="vx-grid">
@@ -408,7 +410,7 @@
       <div><b>강조</b><span><em>혁신 하늘 원색 #0084bb 하나</em>(주요 버튼도 원색, 링크 글자만 #0077a8)</span></div>
       <div><b>구조</b><span>1px 옅은 괘선, 그림자는 떠 있는 것만, 상태는 아이콘 모서리 점</span></div>
       <div><b>글자</b><span>Pretendard(없으면 Inter + Noto Sans KR), 본문 17px</span></div>
-      <div><b>크기</b><span>위 '크기'로 <em>보통·크게·아주 크게</em> — 글자와 버튼·입력칸이 함께 커짐(네 디자인 공통)</span></div>
+      <div><b>크기</b><span>위 '크기'로 <em>보통·크게·아주 크게</em> — 글자와 버튼·입력칸이 함께 커짐(다섯 디자인 공통)</span></div>
       <div><b>테마</b><span>라이트·다크</span></div>
     </div>
   </details>
@@ -445,6 +447,18 @@
       <div><b>버튼</b><span>주요 <em>하늘</em> · 보조 <em>분홍</em> · 외곽선 <em>노랑</em>, 모두 먹 글자</span></div>
       <div><b>강조</b><span>낱말 뒤 <em>분홍 상자</em>, 검은 이름표에 노랑 글자, 먹 표 머리, 빗금 진행 막대, 반짝이 별 둘</span></div>
       <div><b>모양</b><span><em>모든 상자 각진 네모</em>(점·라디오·스위치까지). 점수 링·로딩 원만 둥글게</span></div>
+      <div><b>테마</b><span>라이트·다크 모두</span></div>
+    </div>
+  </details>
+  <details class="card vx-diff" data-for="sim" open hidden>
+    <summary>심 <small>정부 표준 문서형(KRDS 계열) · 심사·평가·신청 같은 행정 서비스 · simsaimdang 참고</small></summary>
+    <div class="vx-grid">
+      <div><b>바탕·틀</b><span><em>무채 회색 바탕</em>, 사이드바·띠는 <em>진한 남색</em> + 흰 글자, 현재 메뉴는 반투명 흰 면</span></div>
+      <div><b>색</b><span><em>KRDS 파랑 #256ef4 하나</em>(주요 버튼·선택·진행), 그라데이션·장식 없음</span></div>
+      <div><b>입력·버튼</b><span><em>진한 회색 1px 테두리</em> 입력칸, 모서리 10px. 보조 버튼은 흰 면 + 남색 테두리</span></div>
+      <div><b>탭·칩</b><span><em>3px 파랑 밑줄</em> 탭, 고른 칩은 옅은 파랑 면 + 파랑 테두리</span></div>
+      <div><b>판·표</b><span>흰 판 모서리 20px + 남색 기운 그림자, 옅은 회색 표 머리, 오늘 날짜는 검은 원</span></div>
+      <div><b>글꼴</b><span><em>Pretendard GOV</em>, 굵기 700 위주</span></div>
       <div><b>테마</b><span>라이트·다크 모두</span></div>
     </div>
   </details>
@@ -1654,9 +1668,9 @@
 </script>
 
 <script>
-/* 비교 시안 전용: 디자인 전환. 테마(시스템·라이트·다크)는 네 디자인 모두 같은 '테마' 버튼을 따른다 */
+/* 비교 시안 전용: 디자인 전환. 테마(시스템·라이트·다크)는 다섯 디자인 모두 같은 '테마' 버튼을 따른다 */
 (function () {
-  var root = document.documentElement, KEY = "vx-style", STYLES = ["gyeol", "gong", "portal", "bru"], EMBED = root.classList.contains("vx-embed");
+  var root = document.documentElement, KEY = "vx-style", STYLES = ["gyeol", "gong", "portal", "bru", "sim"], EMBED = root.classList.contains("vx-embed");
   function store(k, v) { if (EMBED) return null; try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function repaint() {
     var cs = getComputedStyle(root);
