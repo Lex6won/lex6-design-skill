@@ -28,7 +28,7 @@ AI에게 화면을 만들게 할 때 결 디자인 표준을 따르게 하는 �
 스킬은 화면 작업을 할 때 Claude가 스스로 꺼내 읽는 규칙 묶음입니다.
 
 1. claude.ai에서 **설정 → 기능(Capabilities)** 으로 가서 **스킬(Skills)** 이 켜져 있는지 확인합니다.
-2. **스킬 올리기(Upload skill)** 를 누르고 `gyeol-design-standard-skill-v1.9.zip`을 고릅니다.
+2. **스킬 올리기(Upload skill)** 를 누르고 `gyeol-design-standard-skill-v1.9.2.zip`을 고릅니다.
 3. 예전 버전(`gyeol-design-standard`)이 이미 있으면 먼저 끄거나 지운 뒤 올립니다.
 4. 대화에서 "업무 신청 화면 만들어줘"처럼 요청하면 표준을 따릅니다. 확실히 하려면 "결 디자인으로", "공 디자인으로", "포털 디자인으로", "브루 디자인으로"를 붙입니다.
 
@@ -51,7 +51,7 @@ AI에게 화면을 만들게 할 때 결 디자인 표준을 따르게 하는 �
 ```bash
 # 저장소에서 받을 때
 git clone https://github.com/<계정>/gyeol-design-system.git ~/.claude/skills/design-standard
-# 압축 파일로 받을 때: gyeol-design-system-v1.9.zip을 풀고 폴더 이름을 design-standard로 바꿔
+# 압축 파일로 받을 때: gyeol-design-system-v1.9.2.zip을 풀고 폴더 이름을 design-standard로 바꿔
 # ~/.claude/skills/ 아래에 둡니다 (Windows: C:\Users\<사용자>\.claude\skills\design-standard)
 ```
 
@@ -130,12 +130,12 @@ git clone https://github.com/<계정>/gyeol-design-system.git ~/.claude/skills/d
 
 ### 저장소를 공개하면 CDN으로도 쓸 수 있습니다
 
-GitHub 저장소를 공개로 두고 버전 태그(예: `v1.9`)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.
+GitHub 저장소를 공개로 두고 버전 태그(예: `v1.9.2`)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9/components.css">
-<script src="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9/components.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9.2/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9.2/components.css">
+<script src="https://cdn.jsdelivr.net/gh/<계정>/gyeol-design-system@v1.9.2/components.js"></script>
 ```
 
 폐쇄망(내부망) 서비스는 CDN 대신 파일을 복사해 쓰고, Pretendard 글꼴 파일도 함께 둡니다.

@@ -3,7 +3,7 @@ name: design-standard
 description: 사용자 개인 디자인 표준 "결"(웹·앱 공통). 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. AccessGrid(구조·괘선)와 Refero(쿨 그레이·칩·사이드바·유리)를 합친 토큰·컴포넌트·레이아웃 규칙. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "결 디자인". 발표 덱·영상·포스터는 대상이 아니다(deck-forge·hyperframes 소관).
 ---
 
-# 결 디자인 표준 v1.9
+# 결 디자인 표준 v1.9.2
 
 > 정본 파일: [tokens.css](tokens.css) · [components.css](components.css) · [components.js](components.js) · 시안: [preview.html](preview.html)
 > 제정 2026-11-21. 근거 분석은 [references/sources.md](references/sources.md).

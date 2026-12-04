@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
 ==================== AI에게 (FOR AI ASSISTANTS) — 이 주석부터 읽으세요 ====================
-이 파일 하나가 "결 디자인 표준 v1.9"의 전부입니다.
+이 파일 하나가 "결 디자인 표준 v1.9.2"의 전부입니다.
 사용자가 화면(웹페이지·랜딩·대시보드·업무 도구·모바일 앱·HTML 시안)을 만들어 달라고 하면 아래 순서를 따릅니다.
 
 1. 값과 부품은 이 파일에서 그대로 가져옵니다. 값을 지어내지 않습니다.
@@ -32,7 +32,7 @@ English summary: This single file is the complete "Gyeol" design system.
 - One primary button per screen; support light and dark; Korean UI copy rules apply.
 
 -------------------- 규칙 전문 (integrations/core-rules.md) --------------------
-# 결 디자인 표준 — AI 도구용 규칙 (v1.9)
+# 결 디자인 표준 — AI 도구용 규칙 (v1.9.2)
 
 화면이 있는 개발(웹페이지, 랜딩, 대시보드, 업무 도구, 모바일 앱, HTML 시안)을 할 때 이 규칙을 따른다.
 이 내용은 ChatGPT·Claude 프로젝트 지침, AGENTS.md, Cursor 규칙, Copilot 지침에 그대로 붙여 쓴다.
@@ -1888,7 +1888,7 @@ body { background: var(--bg); color: var(--text-1); }
 
 <header class="g-top">
   <div class="g-top-in">
-    <div class="g-brand"><svg class="icon" style="width:22px;height:22px"><use href="#logo"/></svg>결 디자인 표준 <small>v1.9 · 한 파일 안내서</small></div>
+    <div class="g-brand"><svg class="icon" style="width:22px;height:22px"><use href="#logo"/></svg>결 디자인 표준 <small>v1.9.2 · 한 파일 안내서</small></div>
     <div class="g-ctl"><span>디자인</span>
       <div class="segmented" role="tablist" id="g-style" aria-label="디자인">
         <button role="tab" data-g-style="gyeol">결</button><button role="tab" data-g-style="gong">공</button><button role="tab" data-g-style="portal">포털</button><button role="tab" data-g-style="bru">브루</button>
@@ -1939,7 +1939,7 @@ body { background: var(--bg); color: var(--text-1); }
         <li><div><b>아래 요청문을 붙이고, 만들 화면만 바꿔 적습니다</b><p>파일 맨 위에 AI용 안내 주석과 규칙 전문이 있어서, AI가 그 내용을 먼저 읽고 CSS·JS를 그대로 가져다 씁니다.</p></div></li>
         <li><div><b>결과를 확인합니다</b><p>오른쪽 아래 서명 워드마크가 있는지, 주요 버튼이 하나인지, 다크에서도 읽히는지, 휴대폰 폭에서 넘치지 않는지 봅니다. 자세한 점검 목록은 <a href="#rules">규칙</a> 끝의 '완료 전 확인'에 있습니다.</p></div></li>
       </ol>
-      <pre class="g-pre wrap" id="g-prompt">첨부한 gyeol-design-guide.html은 제 디자인 표준(결 디자인 표준 v1.9)의 전부입니다.
+      <pre class="g-pre wrap" id="g-prompt">첨부한 gyeol-design-guide.html은 제 디자인 표준(결 디자인 표준 v1.9.2)의 전부입니다.
 파일 맨 위의 'AI에게' 주석과 규칙 전문을 먼저 읽고, &lt;style id="ds-tokens"&gt;, &lt;style id="ds-components"&gt;, &lt;script id="ds-js"&gt;의 내용을 그대로 써서 아래 화면을 만들어 주세요.
 값을 지어내지 말고, 부품은 파일에 있는 클래스 이름만 쓰고, 오른쪽 아래 서명 워드마크는 지우지 마세요.
 
@@ -2221,7 +2221,7 @@ body { background: var(--bg); color: var(--text-1); }
 <div class="table-wrap"><table class="table"><thead><tr><th>도구</th><th>넣는 곳</th><th>쓰는 파일</th></tr></thead><tbody><tr><td>Claude (claude.ai)</td><td>스킬 올리기</td><td><code>gyeol-design-standard-skill-v*.zip</code></td></tr><tr><td>Claude 프로젝트</td><td>프로젝트 지침 + 파일</td><td><code>integrations/claude-project-instructions.md</code></td></tr><tr><td>Claude Code</td><td><code>~/.claude/skills/</code></td><td>이 폴더 전체</td></tr><tr><td>ChatGPT</td><td>프로젝트 또는 GPT 지침 + 파일</td><td><code>integrations/chatgpt-instructions.md</code></td></tr><tr><td>Gemini</td><td>Gem 지침 + 파일</td><td><code>integrations/chatgpt-instructions.md</code></td></tr><tr><td>Codex 등 AGENTS.md 도구</td><td>저장소 루트 <code>AGENTS.md</code></td><td><code>integrations/AGENTS.md</code></td></tr><tr><td>Cursor</td><td><code>.cursor/rules/</code></td><td><code>integrations/cursor/gyeol-design.mdc</code></td></tr><tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code></td><td><code>integrations/copilot-instructions.md</code></td></tr></tbody></table></div>
 <h3>1. Claude (claude.ai) — 스킬로 올리기 (가장 확실)</h3>
 <p>스킬은 화면 작업을 할 때 Claude가 스스로 꺼내 읽는 규칙 묶음입니다.</p>
-<ol><li>claude.ai에서 <strong>설정 → 기능(Capabilities)</strong> 으로 가서 <strong>스킬(Skills)</strong> 이 켜져 있는지 확인합니다.</li><li><strong>스킬 올리기(Upload skill)</strong> 를 누르고 <code>gyeol-design-standard-skill-v1.9.zip</code>을 고릅니다.</li><li>예전 버전(<code>gyeol-design-standard</code>)이 이미 있으면 먼저 끄거나 지운 뒤 올립니다.</li><li>대화에서 "업무 신청 화면 만들어줘"처럼 요청하면 표준을 따릅니다. 확실히 하려면 "결 디자인으로", "공 디자인으로", "포털 디자인으로", "브루 디자인으로"를 붙입니다.</li></ol>
+<ol><li>claude.ai에서 <strong>설정 → 기능(Capabilities)</strong> 으로 가서 <strong>스킬(Skills)</strong> 이 켜져 있는지 확인합니다.</li><li><strong>스킬 올리기(Upload skill)</strong> 를 누르고 <code>gyeol-design-standard-skill-v1.9.2.zip</code>을 고릅니다.</li><li>예전 버전(<code>gyeol-design-standard</code>)이 이미 있으면 먼저 끄거나 지운 뒤 올립니다.</li><li>대화에서 "업무 신청 화면 만들어줘"처럼 요청하면 표준을 따릅니다. 확실히 하려면 "결 디자인으로", "공 디자인으로", "포털 디자인으로", "브루 디자인으로"를 붙입니다.</li></ol>
 <p class="g-note">메뉴 이름은 claude.ai 화면 개편에 따라 조금 다를 수 있습니다. "스킬"을 찾으면 됩니다.</p>
 <h4>Claude 프로젝트만 쓸 때</h4>
 <p>스킬을 쓸 수 없는 환경이면 프로젝트에 넣습니다.</p>
@@ -2231,7 +2231,7 @@ body { background: var(--bg); color: var(--text-1); }
 <p>이 폴더를 그대로 스킬 폴더에 둡니다.</p>
 <pre class="g-pre"><code># 저장소에서 받을 때
 git clone https://github.com/&lt;계정&gt;/gyeol-design-system.git ~/.claude/skills/design-standard
-# 압축 파일로 받을 때: gyeol-design-system-v1.9.zip을 풀고 폴더 이름을 design-standard로 바꿔
+# 압축 파일로 받을 때: gyeol-design-system-v1.9.2.zip을 풀고 폴더 이름을 design-standard로 바꿔
 # ~/.claude/skills/ 아래에 둡니다 (Windows: C:\Users\&lt;사용자&gt;\.claude\skills\design-standard)</code></pre>
 <p>그리고 <code>~/.claude/CLAUDE.md</code>에 한 줄 넣어 두면 화면 작업마다 스킬을 먼저 읽습니다.</p>
 <pre class="g-pre"><code>화면이 있는 개발은 design-standard 스킬(결 디자인 표준)을 먼저 읽고 적용한다.</code></pre>
@@ -2259,10 +2259,10 @@ git clone https://github.com/&lt;계정&gt;/gyeol-design-system.git ~/.claude/sk
 <div class="table-wrap"><table class="table"><thead><tr><th>프로젝트</th><th>방법</th></tr></thead><tbody><tr><td>HTML·FastAPI·Jinja</td><td><code>static/</code> 등에 <code>tokens.css</code>, <code>components.css</code>, <code>components.js</code>를 복사해 <code>&lt;link&gt;</code>·<code>&lt;script&gt;</code>로 불러오기</td></tr><tr><td>Tailwind</td><td><code>tailwind-preset.js</code>를 프리셋으로 등록하고 <code>tokens.css</code>도 불러오기</td></tr><tr><td>React·Next.js</td><td>전역 CSS에서 <code>tokens.css</code>, <code>components.css</code>를 불러오기</td></tr><tr><td>Streamlit</td><td><code>.streamlit/config.toml</code> 색 설정 + 서명 CSS(<code>references/adapters.md</code> 5절)</td></tr><tr><td>React Native·Expo</td><td><code>tokens.ts</code>를 <code>src/theme/</code>에 복사</td></tr></tbody></table></div>
 <p>자세한 코드는 <code>references/adapters.md</code>에 있습니다.</p>
 <h4>저장소를 공개하면 CDN으로도 쓸 수 있습니다</h4>
-<p>GitHub 저장소를 공개로 두고 버전 태그(예: <code>v1.9</code>)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.</p>
-<pre class="g-pre"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/&lt;계정&gt;/gyeol-design-system@v1.9/tokens.css"&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/&lt;계정&gt;/gyeol-design-system@v1.9/components.css"&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/&lt;계정&gt;/gyeol-design-system@v1.9/components.js"&gt;&lt;/script&gt;</code></pre>
+<p>GitHub 저장소를 공개로 두고 버전 태그(예: <code>v1.9.2</code>)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.</p>
+<pre class="g-pre"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/&lt;계정&gt;/gyeol-design-system@v1.9.2/tokens.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/&lt;계정&gt;/gyeol-design-system@v1.9.2/components.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/&lt;계정&gt;/gyeol-design-system@v1.9.2/components.js"&gt;&lt;/script&gt;</code></pre>
 <p>폐쇄망(내부망) 서비스는 CDN 대신 파일을 복사해 쓰고, Pretendard 글꼴 파일도 함께 둡니다.</p>
 <h3>디자인·크기 고르기 (모든 도구 공통)</h3>
 <pre class="g-pre"><code>&lt;html lang="ko" data-style="gong" data-size="lg" data-theme="dark"&gt;</code></pre>
@@ -2279,12 +2279,12 @@ git clone https://github.com/&lt;계정&gt;/gyeol-design-system.git ~/.claude/sk
       <details class="g-src"><summary><code>tokens.css</code><span>정본 값: 색·글꼴·간격·모서리·움직임·크기 단계·서명</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-tokens">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-tokens" data-name="tokens.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-tokens"></pre></details><details class="g-src"><summary><code>components.css</code><span>부품 모양</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-components">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-components" data-name="components.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-components"></pre></details><details class="g-src"><summary><code>variants.css</code><span>공·브루 값(시안)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-variants">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-variants" data-name="variants.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-variants"></pre></details><details class="g-src"><summary><code>components.js</code><span>동작(의존성 없음)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-js">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-js" data-name="components.js">파일로 저장</button></div><pre class="g-pre" data-fill="ds-js"></pre></details><details class="g-src"><summary><code>integrations/core-rules.md</code><span>AI 도구용 규칙 정본(어떤 AI에든 그대로 붙여 넣는 글)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-core-rules">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-core-rules" data-name="core-rules.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-core-rules"></pre></details><details class="g-src"><summary><code>SKILL.md</code><span>규칙 전체(토큰 표·부품 규칙·문구·금지·체크리스트·변경 이력)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-skill">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-skill" data-name="SKILL.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-skill"></pre></details><details class="g-src"><summary><code>references/controls.md</code><span>폼·도구(선택 상자·날짜·메뉴·대화상자·표 도구) 고르는 기준과 마크업</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-controls">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-controls" data-name="controls.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-controls"></pre></details><details class="g-src"><summary><code>references/web.md</code><span>웹 랜딩·업무앱 레이아웃</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-web">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-web" data-name="web.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-web"></pre></details><details class="g-src"><summary><code>references/app.md</code><span>모바일 앱 레이아웃</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-app">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-app" data-name="app.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-app"></pre></details><details class="g-src"><summary><code>references/adapters.md</code><span>Tailwind·React·FastAPI·Streamlit·React Native 연결법</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-adapters">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-adapters" data-name="adapters.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-adapters"></pre></details><details class="g-src"><summary><code>tailwind-preset.js</code><span>Tailwind v3 프리셋</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-tailwind">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-tailwind" data-name="tailwind-preset.js">파일로 저장</button></div><pre class="g-pre" data-fill="src-tailwind"></pre></details><details class="g-src"><summary><code>tokens.ts</code><span>React Native·Expo용 토큰</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-tokens-ts">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-tokens-ts" data-name="tokens.ts">파일로 저장</button></div><pre class="g-pre" data-fill="src-tokens-ts"></pre></details>
     </section>
 
-    <footer class="g-foot">© 2026 Lex6 · 결 디자인 표준 v1.9 · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>로 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
+    <footer class="g-foot">© 2026 Lex6 · 결 디자인 표준 v1.9.2 · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>로 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
   </main>
 </div>
 
 <script type="text/plain" id="src-core-rules" data-lang="md">
-# 결 디자인 표준 — AI 도구용 규칙 (v1.9)
+# 결 디자인 표준 — AI 도구용 규칙 (v1.9.2)
 
 화면이 있는 개발(웹페이지, 랜딩, 대시보드, 업무 도구, 모바일 앱, HTML 시안)을 할 때 이 규칙을 따른다.
 이 내용은 ChatGPT·Claude 프로젝트 지침, AGENTS.md, Cursor 규칙, Copilot 지침에 그대로 붙여 쓴다.
@@ -2336,7 +2336,7 @@ name: design-standard
 description: 사용자 개인 디자인 표준 "결"(웹·앱 공통). 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. AccessGrid(구조·괘선)와 Refero(쿨 그레이·칩·사이드바·유리)를 합친 토큰·컴포넌트·레이아웃 규칙. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "결 디자인". 발표 덱·영상·포스터는 대상이 아니다(deck-forge·hyperframes 소관).
 ---
 
-# 결 디자인 표준 v1.9
+# 결 디자인 표준 v1.9.2
 
 > 정본 파일: [tokens.css](tokens.css) · [components.css](components.css) · [components.js](components.js) · 시안: [preview.html](preview.html)
 > 제정 2026-11-21. 근거 분석은 [references/sources.md](references/sources.md).
