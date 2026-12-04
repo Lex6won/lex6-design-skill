@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""결 디자인 표준 '한 파일 안내서' 만들기.
+"""결 디자인 표준 '한 파일 안내서' 만들기 — 비교 시안(variants.html) 전체 + 안내.
 
 gyeol-design-guide.html 하나에 표준 전체를 담는다.
 - 사람: 열면 디자인(결·공·브루)·테마·크기를 바꿔 보며 토큰·부품·규칙·서명·적용법을 본다.
@@ -240,10 +240,17 @@ SOURCES = [  # (id, 파일, 언어, 설명)
 ]
 
 
-def sprite():
-    p = rd("preview.html")
-    a = p.index('<svg width="0" height="0" style="position:absolute" aria-hidden="true">')
-    return p[a:p.index("</svg>", p.index("</defs>", a)) + 6]
+def must(s, old, new, count=1):
+    n = s.count(old)
+    if n != count:
+        sys.exit("variants.html 구조가 바뀌어 찾지 못했습니다(%d곳): %s" % (n, old[:70]))
+    return s.replace(old, new)
+
+
+def part(tpl, name):
+    a = tpl.index("<!--PART:%s-->" % name) + len("<!--PART:%s-->" % name)
+    b = tpl.find("<!--PART:", a)
+    return tpl[a:b if b >= 0 else None].strip("\n") + "\n"
 
 
 def main():
@@ -253,49 +260,57 @@ def main():
     seal_solid = rd("assets/brand/lex6-seal-solid.svg").strip()
     seal_mono = rd("assets/brand/lex6-seal-mono.svg").strip().replace("lex6-seal-cut", "lex6-seal-cut-mono")
     wordmark = rd("assets/brand/lex6-wordmark.svg").strip()
-    guide_tpl = (ROOT / "tools" / "guide-template.html").read_text(encoding="utf-8")
+    tpl = (ROOT / "tools" / "guide-template.html").read_text(encoding="utf-8")
 
     demos = []
     for n, (title, desc, code) in enumerate(DEMOS, 1):
         demos.append('<section class="g-demo" id="demo-%d"><h3>%s</h3><p class="meta">%s</p><div class="g-live">%s</div>'
                      '<details class="g-code"><summary>마크업 보기</summary><button type="button" class="btn btn-ghost btn-sm g-copy" data-copy-text>복사</button>'
                      '<pre class="g-pre"><code>%s</code></pre></details></section>' % (n, esc(title), inline(desc), code, esc(code)))
-
-    swatches = "".join('<div class="g-sw"><i style="background:var(%s)"></i><code>%s</code><span data-tok="%s"></span></div>' % (t, t, t) for t in SWATCHES)
-
-    sources = []
-    for id_, rel, lang, desc in SOURCES:
-        sources.append(plain_block(id_, rd(rel), lang))
+    sources = [plain_block(id_, rd(rel), lang) for id_, rel, lang, _d in SOURCES]
     src_list = "".join(
         '<details class="g-src"><summary><code>%s</code><span>%s</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="%s">전체 복사</button>'
         '<button type="button" class="btn btn-ghost btn-sm" data-save-src="%s" data-name="%s">파일로 저장</button></div><pre class="g-pre" data-fill="%s"></pre></details>'
         % (f, d, i, i, pathlib.PurePosixPath(f).name, i)
         for i, f, d in [("ds-tokens", "tokens.css", "정본 값: 색·글꼴·간격·모서리·움직임·크기 단계·서명"),
                         ("ds-components", "components.css", "부품 모양"),
-                        ("ds-variants", "variants.css", "공·브루 값(시안)"),
+                        ("ds-variants", "variants.css", "공·포털·브루 값(시안)"),
                         ("ds-js", "components.js", "동작(의존성 없음)")]
         + [(i, f, d) for i, f, _l, d in SOURCES])
 
-    out = (guide_tpl
-           .replace("{{VER}}", ver)
-           .replace("{{AI_RULES}}", core.replace("-->", "- ->"))
-           .replace("{{TOKENS_CSS}}", rd("tokens.css"))
-           .replace("{{COMPONENTS_CSS}}", rd("components.css"))
-           .replace("{{VARIANTS_CSS}}", rd("variants.css"))
-           .replace("{{COMPONENTS_JS}}", rd("components.js"))
-           .replace("{{SPRITE}}", sprite())
-           .replace("{{RULES_HTML}}", md(core.split("\n", 1)[1], base=2))
-           .replace("{{APPLY_HTML}}", md(rd("docs/apply-guide.md").split("\n", 1)[1], base=2))
-           .replace("{{DEMOS}}", "\n".join(demos))
-           .replace("{{SWATCHES}}", swatches)
-           .replace("{{SEAL}}", seal).replace("{{SEAL_SOLID}}", seal_solid).replace("{{SEAL_MONO}}", seal_mono)
-           .replace("{{WORDMARK}}", wordmark)
-           .replace("{{SOURCE_LIST}}", src_list)
-           .replace("{{SOURCE_BLOCKS}}", "\n".join(sources)))
-    left = re.findall(r"\{\{[A-Z_]+\}\}", out)
+    def fill(t):
+        return (t.replace("{{VER}}", ver)
+                 .replace("{{AI_RULES}}", core.replace("-->", "- ->"))
+                 .replace("{{RULES_HTML}}", md(core.split("\n", 1)[1], base=2))
+                 .replace("{{APPLY_HTML}}", md(rd("docs/apply-guide.md").split("\n", 1)[1], base=2))
+                 .replace("{{DEMOS}}", "\n".join(demos))
+                 .replace("{{SEAL}}", seal).replace("{{SEAL_SOLID}}", seal_solid).replace("{{SEAL_MONO}}", seal_mono)
+                 .replace("{{WORDMARK}}", wordmark)
+                 .replace("{{SOURCE_LIST}}", src_list))
+
+    # 바탕: 게시본과 같은 비교 시안(다섯 화면 × 네 디자인)
+    s = rd("variants.html")
+    s = must(s, "<!doctype html>\n", "<!doctype html>\n" + fill(part(tpl, "COMMENT")))
+    s = must(s, "<title>결 변주 시안</title>", "<title>결 디자인 표준 안내서</title>")
+    # 외부 파일을 안에 넣는다(한 파일로 어디서든 열리게)
+    s = must(s, '<link rel="stylesheet" href="tokens.css">', '<style id="ds-tokens">\n' + rd("tokens.css") + "</style>")
+    s = must(s, '<link rel="stylesheet" href="components.css">', '<style id="ds-components">\n' + rd("components.css") + "</style>")
+    s = must(s, '<link rel="stylesheet" href="variants.css">', '<style id="ds-variants">\n' + rd("variants.css") + "</style>\n" + part(tpl, "CSS"))
+    s = must(s, '<script src="components.js"></script>', '<script id="ds-js">\n' + rd("components.js") + "</script>")
+    # 화면 탭: 맨 앞 '안내', 맨 뒤 '네 디자인 나란히'. 주소에 화면이 없으면 '안내'부터
+    s = must(s, '<button role="tab" data-view="tokens">토큰·컴포넌트</button>',
+             '<button role="tab" data-view="guide">안내</button>\n        <button role="tab" data-view="tokens">토큰·컴포넌트</button>')
+    s = must(s, '<button role="tab" data-view="app">모바일 앱</button>',
+             '<button role="tab" data-view="app">모바일 앱</button>\n        <button role="tab" data-view="compare">네 디자인 나란히</button>')
+    s = must(s, 'var views = ["tokens", "controls", "web", "webapp", "app"];', 'var views = ["guide", "tokens", "controls", "web", "webapp", "app", "compare"];')
+    s = must(s, 'if (views.indexOf(v) < 0) v = "tokens";', 'if (views.indexOf(v) < 0) v = "guide";')
+    s = must(s, 'href="compare.html">네 디자인 나란히 보기</a>', 'href="#compare">네 디자인 나란히 보기</a>')
+    s = must(s, '<section class="view" id="view-tokens" hidden>', fill(part(tpl, "SECTIONS")) + '<section class="view" id="view-tokens" hidden>')
+    s = s.rstrip() + "\n" + "\n".join(sources) + "\n" + part(tpl, "SCRIPT")
+    left = re.findall(r"\{\{[A-Z_]+\}\}", s)
     if left:
         sys.exit("채우지 못한 자리: %s" % left)
-    OUT.write_text(out, encoding="utf-8", newline="\n")
+    OUT.write_text(s, encoding="utf-8", newline="\n")
     print("만들었습니다:", OUT, "(%.0f KB)" % (OUT.stat().st_size / 1024))
     if len(sys.argv) > 1:
         dst = pathlib.Path(sys.argv[1]) / OUT.name

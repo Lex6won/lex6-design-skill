@@ -1,7 +1,7 @@
-<!doctype html>
+<!--PART:COMMENT-->
 <!--
 ==================== AI에게 (FOR AI ASSISTANTS) — 이 주석부터 읽으세요 ====================
-이 파일 하나가 "결 디자인 표준 v{{VER}}"의 전부입니다.
+이 파일 하나가 "결 디자인 표준 v{{VER}}"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 네 디자인)와 안내가 나옵니다.
 사용자가 화면(웹페이지·랜딩·대시보드·업무 도구·모바일 앱·HTML 시안)을 만들어 달라고 하면 아래 순서를 따릅니다.
 
 1. 값과 부품은 이 파일에서 그대로 가져옵니다. 값을 지어내지 않습니다.
@@ -14,20 +14,23 @@
 2. 결과물이 HTML 한 파일이면 위 블록 내용을 그대로 <style>·<script>에 넣습니다.
    프로젝트라면 tokens.css · components.css · components.js(공·포털·브루면 variants.css도) 파일로 나눠 두고 이 순서로 불러옵니다.
 3. 디자인 고르기
-   - 결: 기본값. 업무 도구·관리자·일반 웹·앱
-   - 공: <html data-style="gong">. 공공 서비스 포털
-   - 포털: <html data-style="portal">. 둥글고 믿음직한 서비스 포털(klocal 계열, 글꼴 나눔스퀘어라운드는 ds-variants의 @font-face가 불러옴)
-   - 브루: <html data-style="bru">. 시민 안내·홍보·모집
-   - 공·브루를 쓸 때는 ds-variants 내용과 Google Fonts(Noto Sans KR, Space Grotesk, Space Mono)를 함께 넣습니다.
+   - 결: 기본값. 업무 도구·관리자·일반 웹·앱(경기 혁신 하늘 #0084bb 하나)
+   - 공: <html data-style="gong">. 공공 서비스 포털(블루→바이올렛)
+   - 포털: <html data-style="portal">. 둥글고 믿음직한 서비스 포털(밝은 파랑·라임, 글꼴 나눔스퀘어라운드는 ds-variants의 @font-face가 불러옴)
+   - 브루: <html data-style="bru">. 시민 안내·홍보·모집(만화 패널, 각진 네모)
+   - 공·브루를 쓸 때는 Google Fonts(Noto Sans KR, Space Grotesk, Space Mono)도 함께 넣습니다.
 4. 서명은 의무입니다. 표준 CSS를 불러오면 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"이 자동으로 붙습니다.
    지우거나 가리거나 다른 모양·문구로 바꾸지 않습니다. 낙관(도장)은 서명 자리에 쓰지 않습니다.
-5. 부품 마크업 견본은 id="components" 구역의 <details class="g-code"> 안에 있습니다.
-   클래스 이름을 새로 만들지 말고 그대로 씁니다. 이름이 "g-"로 시작하는 클래스는 이 안내서 전용이므로 결과물에 쓰지 않습니다.
-6. 아래 규칙 전문을 지킵니다. 더 자세한 규칙은 src-skill(SKILL.md), 폼·도구는 src-controls에 있습니다.
+5. 이 파일의 화면(주소 #이름): #guide 안내 · #tokens 토큰·컴포넌트 · #controls 폼·도구 · #web 랜딩 · #webapp 업무앱 · #app 모바일 · #compare 네 디자인 나란히.
+   - 부품 마크업 견본은 #guide 화면의 <details class="g-code"> 안에 있습니다. 클래스 이름을 새로 만들지 말고 그대로 씁니다.
+   - #tokens~#app 화면은 완성 화면 예시입니다. 그 안의 .site .phone .hero .tile-in 같은 이름은 이 시안 전용(<style> 안)이라 표준 부품이 아닙니다.
+     화면 구성(배치·여백·위계)은 참고하고, 부품은 components.css에 있는 이름만 씁니다.
+   - 이름이 "g-" 또는 "vx-"로 시작하는 클래스는 이 안내서 전용이므로 결과물에 쓰지 않습니다.
+6. 아래 규칙 전문을 지킵니다. 더 자세한 규칙은 src-skill(SKILL.md), 폼·도구는 src-controls, 화면 배치는 src-web·src-app에 있습니다.
 
-English summary: This single file is the complete "Gyeol" design system.
+English summary: This single file is the complete "Gyeol" design system plus a live showcase (5 screens x 4 styles).
 - Copy CSS/JS verbatim from #ds-tokens, #ds-components, #ds-js (+ #ds-variants for data-style="gong"|"portal"|"bru").
-- Never invent values; use only role tokens and the existing class names.
+- Never invent values; use only role tokens and the class names defined in components.css.
 - Keep the mandatory bottom-right signature (wordmark "© 2026 LEX6").
 - One primary button per screen; support light and dark; Korean UI copy rules apply.
 
@@ -35,52 +38,13 @@ English summary: This single file is the complete "Gyeol" design system.
 {{AI_RULES}}
 ==================================================================================
 -->
-<html lang="ko" data-style="gyeol">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="author" content="Lex6">
-<title>결 디자인 표준 안내서</title>
-<script>
-  /* 첫 화면 전에 고른 디자인·테마를 되살린다(깜빡임 방지). 크기는 components.js가 되살린다. */
-  (function () { try {
-    var d = document.documentElement, s = localStorage.getItem("g-style"), t = localStorage.getItem("g-theme");
-    if (s === "gong" || s === "portal" || s === "bru") d.setAttribute("data-style", s);
-    if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
-  } catch (e) {} })();
-</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700&display=swap">
-<style id="ds-tokens">
-{{TOKENS_CSS}}
-</style>
-<style id="ds-components">
-{{COMPONENTS_CSS}}
-</style>
-<style id="ds-variants">
-{{VARIANTS_CSS}}
-</style>
+<!--PART:CSS-->
 <style id="g-guide">
-/* ---------- 안내서 전용(g-). 결과물에는 쓰지 않는다. 색·간격은 모두 표준 토큰 ---------- */
-body { background: var(--bg); color: var(--text-1); }
-.g-top { position: sticky; top: 0; z-index: var(--z-header); background: var(--glass); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: inset 0 -1px 0 var(--line); }
-.g-top-in { max-width: var(--content-max); margin: 0 auto; padding-block: var(--sp-3);
-  padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px));
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); }
-.g-brand { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-semibold); margin-right: auto; white-space: nowrap; }
-.g-brand small { color: var(--text-3); font-weight: var(--fw-regular); font-size: var(--fs-hint); }
-.g-ctl { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-3); font-size: var(--fs-hint); }
-.g-shell { max-width: var(--content-max); margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-12);
-  padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px)); }
-.g-toc { position: sticky; top: 88px; align-self: start; padding-block: var(--sp-10); }
-.g-toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.g-toc a { display: block; padding: 8px 12px; border-radius: var(--r-md); color: var(--text-2); text-decoration: none; font-size: var(--fs-ui); }
-.g-toc a:hover { background: var(--surface-muted); color: var(--text-1); }
-.g-toc a.is-on { background: var(--accent-soft); color: var(--text-accent); font-weight: var(--fw-semibold); }
-.g-main { min-width: 0; padding-block: var(--sp-10) var(--sp-16); }
-.g-sec { padding-block: var(--sp-12); box-shadow: inset 0 1px 0 var(--line); scroll-margin-top: 80px; }
-.g-sec:first-child { padding-top: var(--sp-6); box-shadow: none; }
+/* ---------- 안내서 전용(g-). 결과물에는 쓰지 않는다. 색·간격은 모두 표준 토큰이라 네 디자인을 그대로 따른다 ---------- */
+.g-guide { max-width: 1040px; }
+.g-toc { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-8); }
+.g-sec { padding-block: var(--sp-12); box-shadow: inset 0 1px 0 var(--line); scroll-margin-top: 96px; }
+.g-sec:first-of-type { padding-top: var(--sp-6); box-shadow: none; }
 .g-sec > .h2 { margin: 0 0 var(--sp-3); }
 .g-lead { font-size: var(--fs-lg); line-height: 1.7; color: var(--text-2); max-width: var(--text-max); margin: 0 0 var(--sp-6); }
 .g-hero h1 { margin: 0 0 var(--sp-4); text-wrap: balance; }
@@ -88,51 +52,36 @@ body { background: var(--bg); color: var(--text-1); }
 .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
 .g-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
 .g-span2 { grid-column: 1 / -1; }
-.g-cards3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
-.g-cards3 .card { display: grid; gap: var(--sp-3); align-content: start; }
-.g-cards3 .card h3 { margin: 0; }
-.g-cards3 .card p { margin: 0; color: var(--text-2); }
+.g-cards4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
+.g-cards4 .card { display: grid; gap: var(--sp-3); align-content: start; }
+.g-cards4 .card h3 { margin: 0; }
+.g-cards4 .card p { margin: 0; color: var(--text-2); }
+.g-cards4 .card > .badge, .g-cards4 .card > .btn { justify-self: start; }
 .g-steps { display: grid; gap: var(--sp-4); counter-reset: g; padding: 0; margin: 0 0 var(--sp-6); list-style: none; }
 .g-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
-.g-steps li::before { counter-increment: g; content: counter(g); width: 36px; height: 36px; border-radius: var(--r-full); display: grid; place-items: center;
-  background: var(--accent-soft); color: var(--text-accent); font-weight: var(--fw-semibold); }
+.g-steps li::before { counter-increment: g; content: counter(g); width: 36px; height: 36px; border-radius: var(--r-full); display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-soft-fg); font-weight: var(--fw-semibold); }
 .g-steps b { display: block; margin-bottom: 2px; }
 .g-steps p { margin: 0; color: var(--text-2); }
-.g-pre { margin: 0; padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-muted); color: var(--text-1); overflow: auto; max-height: 520px;
-  font: 13px/1.65 var(--font-mono); white-space: pre; tab-size: 2; }
+.g-pre { margin: 0; padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-muted); color: var(--text-1); overflow: auto; max-height: 520px; font: 13px/1.65 var(--font-mono); white-space: pre; tab-size: 2; }
 .g-pre.wrap { white-space: pre-wrap; word-break: break-word; max-height: none; font-family: var(--font-sans); font-size: var(--fs-ui); }
 .g-prose { max-width: 860px; }
 .g-prose h3 { font-size: var(--fs-h4); margin: var(--sp-10) 0 var(--sp-3); }
 .g-prose h4 { font-size: var(--fs-lg); margin: var(--sp-6) 0 var(--sp-2); }
-.g-prose h3:first-child { margin-top: 0; }
 .g-prose p, .g-prose li { color: var(--text-2); }
 .g-prose ul, .g-prose ol { padding-left: 1.3em; display: grid; gap: 6px; }
 .g-prose .table-wrap, .g-prose .g-pre { margin-block: var(--sp-3); }
 .g-note { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--accent-soft); color: var(--text-1); }
-:where(.g-main) :not(pre) > code { font-family: var(--font-mono); font-size: .88em; background: var(--surface-muted); color: var(--text-1); padding: 1px 6px; border-radius: var(--r-xs); }
+.g-guide :not(pre) > code { font-family: var(--font-mono); font-size: .88em; background: var(--surface-muted); color: var(--text-1); padding: 1px 6px; border-radius: var(--r-xs); }
 .g-demo { margin-top: var(--sp-10); }
 .g-demo h3 { margin: 0 0 4px; font-size: var(--fs-h4); }
 .g-demo > .meta { margin: 0 0 var(--sp-3); max-width: var(--text-max); }
 .g-live { padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: var(--sp-4); min-width: 0; }
-.g-code { margin-top: var(--sp-2); }
-.g-live > .segmented, .g-live > .chips, .g-live > .progress { justify-self: start; }
-.g-live > .progress { justify-self: stretch; }
-.g-cards3 .card > .badge, .g-cards3 .card > .btn { justify-self: start; }
+.g-live > .segmented, .g-live > .chips { justify-self: start; }
 .g-live .choice-list { display: grid; gap: var(--sp-3); align-content: start; }
+.g-code { margin-top: var(--sp-2); }
 .g-code summary, .g-src summary { cursor: pointer; padding-block: var(--sp-2); color: var(--text-accent); font-size: var(--fs-ui); font-weight: var(--fw-medium); }
 .g-code .g-copy { float: right; margin: 0 0 var(--sp-2); }
 .g-code .g-pre { clear: both; }
-.g-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-3); }
-.g-sw { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--sp-3); align-items: center; padding: 10px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-.g-sw i { grid-row: span 2; width: 40px; height: 40px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line); }
-.g-sw code { background: none !important; padding: 0 !important; font-size: 13px; }
-.g-sw span { font: 12px/1.4 var(--font-mono); color: var(--text-3); overflow-wrap: anywhere; }
-.g-scale { display: grid; gap: var(--sp-3); margin-top: var(--sp-6); }
-.g-scale > * { margin: 0; }
-.g-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); }
-.g-kv div { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-.g-kv b { display: block; font-size: var(--fs-hint); color: var(--text-3); font-weight: var(--fw-medium); }
-.g-kv span { font: 600 18px/1.4 var(--font-mono); }
 .g-marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); }
 .g-mark { margin: 0; display: grid; gap: var(--sp-2); }
 .g-mark .tile { height: 168px; border-radius: var(--r-lg); display: grid; place-items: center; padding: var(--sp-4); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
@@ -151,61 +100,33 @@ body { background: var(--bg); color: var(--text-1); }
 .g-src summary span { color: var(--text-3); font-size: var(--fs-hint); font-weight: var(--fw-regular); }
 .g-src-bar { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-3); }
 .g-src .g-pre { margin-bottom: var(--sp-4); }
-.g-foot { padding-block: var(--sp-10) var(--sp-16); color: var(--text-3); font-size: var(--fs-hint); box-shadow: inset 0 1px 0 var(--line); }
-@media (max-width: 1279px) { .g-cards3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 1023px) {
-  .g-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .g-toc { position: static; padding-block: var(--sp-4) 0; }
-  .g-toc ul { display: flex; overflow-x: auto; gap: var(--sp-2); padding-bottom: 4px; }
-  .g-toc a { white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-full); }
-  .g-cards3, .g-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 767px) {
-  .g-top { position: static; }
-  .g-grid2, .g-cards3, .g-marks { grid-template-columns: minmax(0, 1fr); }
-  .g-live { padding: var(--sp-4); }
-  .g-sec { padding-block: var(--sp-10); }
-}
+.g-foot { padding-block: var(--sp-10) var(--sp-8); color: var(--text-3); font-size: var(--fs-hint); box-shadow: inset 0 1px 0 var(--line); }
+/* 네 디자인 나란히 */
+.g-cmp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-5); }
+.g-cmp-bar .g-ctl { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-3); font-size: var(--fs-hint); }
+.g-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
+.g-cmp.is-phone { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-cmp figure { margin: 0; min-width: 0; display: grid; gap: var(--sp-2); align-content: start; }
+.g-cmp figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-2); }
+.g-cmp figcaption b { font-size: var(--fs-lg); }
+.g-cmp figcaption span { color: var(--text-3); font-size: var(--fs-hint); }
+.g-frame { position: relative; overflow: hidden; height: 72vh; border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+.g-cmp.is-phone .g-frame { height: 78vh; }
+.g-frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: var(--surface); }
+@media (max-width: 1100px) { .g-cards4, .g-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-cmp.is-phone { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .g-grid2, .g-cards4, .g-marks, .g-cmp, .g-cmp.is-phone { grid-template-columns: minmax(0, 1fr); } .g-live { padding: var(--sp-4); } .g-sec { padding-block: var(--sp-10); } }
 </style>
-</head>
-<body>
-{{SPRITE}}
+<!--PART:SECTIONS-->
+<section class="view" id="view-guide" hidden>
+  <div class="g-guide">
+    <nav class="g-toc" aria-label="안내 목차">
+      <a class="chip" href="#g-start">시작하기</a><a class="chip" href="#g-designs">네 디자인</a><a class="chip" href="#g-components">부품 마크업</a>
+      <a class="chip" href="#g-rules">규칙</a><a class="chip" href="#g-signature">서명·낙관</a><a class="chip" href="#g-apply">도구별 적용</a><a class="chip" href="#g-source">원본 파일</a>
+    </nav>
 
-<header class="g-top">
-  <div class="g-top-in">
-    <div class="g-brand"><svg class="icon" style="width:22px;height:22px"><use href="#logo"/></svg>결 디자인 표준 <small>v{{VER}} · 한 파일 안내서</small></div>
-    <div class="g-ctl"><span>디자인</span>
-      <div class="segmented" role="tablist" id="g-style" aria-label="디자인">
-        <button role="tab" data-g-style="gyeol">결</button><button role="tab" data-g-style="gong">공</button><button role="tab" data-g-style="portal">포털</button><button role="tab" data-g-style="bru">브루</button>
-      </div></div>
-    <div class="g-ctl"><span>테마</span>
-      <div class="segmented" role="tablist" id="g-theme" aria-label="테마">
-        <button role="tab" data-g-theme="system">시스템</button><button role="tab" data-g-theme="light">라이트</button><button role="tab" data-g-theme="dark">다크</button>
-      </div></div>
-    <div class="g-ctl"><span>크기</span>
-      <div class="segmented" role="tablist" id="g-size" aria-label="글자·버튼 크기">
-        <button role="tab" data-ds-size="md">보통</button><button role="tab" data-ds-size="lg">크게</button><button role="tab" data-ds-size="xl">아주 크게</button>
-      </div></div>
-  </div>
-</header>
-
-<div class="g-shell">
-  <nav class="g-toc" aria-label="목차"><ul>
-    <li><a href="#start">시작하기</a></li>
-    <li><a href="#designs">세 디자인</a></li>
-    <li><a href="#tokens">토큰</a></li>
-    <li><a href="#components">부품 견본</a></li>
-    <li><a href="#rules">규칙</a></li>
-    <li><a href="#signature">서명·낙관</a></li>
-    <li><a href="#apply">도구별 적용</a></li>
-    <li><a href="#source">원본 파일</a></li>
-  </ul></nav>
-
-  <main class="g-main">
-
-    <section class="g-sec g-hero" id="start">
+    <section class="g-sec g-hero" id="g-start">
       <h1 class="h1">결 디자인 표준</h1>
-      <p class="g-lead">웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만드는 개인 디자인 표준입니다. 이 파일 하나에 값(토큰)·부품·동작·규칙·서명이 모두 들어 있습니다. 사람은 열어서 보고, AI에게는 이 파일을 그대로 건네면 됩니다.</p>
+      <p class="g-lead">웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만드는 개인 디자인 표준입니다. 이 파일 하나에 값(토큰)·부품·동작·규칙·서명과 완성 화면 시안(다섯 화면 × 네 디자인)이 모두 들어 있습니다. 사람은 열어서 보고, AI에게는 이 파일을 그대로 건네면 됩니다.</p>
       <div class="g-facts">
         <span class="badge badge--accent">강조색 경기 혁신 하늘 #0084bb</span>
         <span class="badge">라이트 · 다크</span>
@@ -217,74 +138,51 @@ body { background: var(--bg); color: var(--text-1); }
         <button type="button" class="btn btn-primary btn-xl" data-copy-prompt>AI 요청문 복사</button>
         <button type="button" class="btn btn-secondary btn-xl" data-starter>시작 템플릿 저장</button>
       </div>
-
+      <h2 class="h3">이 파일 보는 법</h2>
+      <p class="g-lead" style="font-size:var(--fs-body)">위쪽 막대에서 <b>화면</b>(안내 · 토큰·컴포넌트 · 폼·도구 · 웹 랜딩 · 웹 업무앱 · 모바일 앱 · 네 디자인 나란히), <b>디자인</b>(결·공·포털·브루), <b>테마</b>, <b>크기</b>를 바꿔 봅니다. 화면 위의 설명 상자는 지금 고른 디자인에서 무엇이 바뀌는지 알려 줍니다.</p>
       <h2 class="h3">AI에게 이 파일 주는 법</h2>
       <ol class="g-steps">
         <li><div><b>이 파일을 AI에 올립니다</b><p>ChatGPT·Claude·Gemini는 대화나 프로젝트에 파일로 첨부합니다. Claude Code·Codex·Cursor·Copilot 같은 코딩 도구는 프로젝트 폴더(예: <code>design/</code>)에 넣습니다.</p></div></li>
         <li><div><b>아래 요청문을 붙이고, 만들 화면만 바꿔 적습니다</b><p>파일 맨 위에 AI용 안내 주석과 규칙 전문이 있어서, AI가 그 내용을 먼저 읽고 CSS·JS를 그대로 가져다 씁니다.</p></div></li>
-        <li><div><b>결과를 확인합니다</b><p>오른쪽 아래 서명 워드마크가 있는지, 주요 버튼이 하나인지, 다크에서도 읽히는지, 휴대폰 폭에서 넘치지 않는지 봅니다. 자세한 점검 목록은 <a href="#rules">규칙</a> 끝의 '완료 전 확인'에 있습니다.</p></div></li>
+        <li><div><b>결과를 확인합니다</b><p>오른쪽 아래 서명 워드마크가 있는지, 주요 버튼이 하나인지, 다크에서도 읽히는지, 휴대폰 폭에서 넘치지 않는지 봅니다. 점검 목록은 <a href="#g-rules">규칙</a> 끝의 '완료 전 확인'에 있습니다.</p></div></li>
       </ol>
       <pre class="g-pre wrap" id="g-prompt">첨부한 gyeol-design-guide.html은 제 디자인 표준(결 디자인 표준 v{{VER}})의 전부입니다.
 파일 맨 위의 'AI에게' 주석과 규칙 전문을 먼저 읽고, &lt;style id="ds-tokens"&gt;, &lt;style id="ds-components"&gt;, &lt;script id="ds-js"&gt;의 내용을 그대로 써서 아래 화면을 만들어 주세요.
-값을 지어내지 말고, 부품은 파일에 있는 클래스 이름만 쓰고, 오른쪽 아래 서명 워드마크는 지우지 마세요.
+값을 지어내지 말고, 부품은 파일에 있는 클래스 이름만 쓰고, 오른쪽 아래 서명 워드마크는 지우지 마세요. 화면 구성은 파일 속 완성 화면(#web·#webapp·#app)을 참고하세요.
 
 - 디자인: 결 (공공 포털이면 공, 서비스 포털이면 포털, 시민 안내·홍보면 브루)
 - 만들 화면: (여기에 적기. 예: 민원 접수 목록과 상세 화면, 휴대폰에서도 쓰는 업무 도구)</pre>
       <div class="g-row" style="margin-top:var(--sp-3)"><button type="button" class="btn btn-secondary btn-sm" data-copy-prompt>요청문 복사</button></div>
     </section>
 
-    <section class="g-sec" id="designs">
-      <h2 class="h2">세 디자인</h2>
-      <p class="g-lead">부품 이름과 마크업은 같고 겉모양만 다릅니다. 버튼을 누르면 이 안내서 전체가 그 디자인으로 바뀝니다.</p>
-      <div class="g-cards3">
-        <div class="card"><span class="badge badge--success"><i class="dot"></i>표준</span><h3 class="h4">결</h3><p>업무 도구·관리자·일반 웹·앱. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘 하나만 강조하고, 1px 괘선으로 구조를 보입니다.</p><p><code>&lt;html&gt;</code> 그대로</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gyeol">결로 보기</button></div>
-        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">공</h3><p>공공 서비스 포털. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리, 밝은 사이드바.</p><p><code>data-style="gong"</code> + variants.css</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gong">공으로 보기</button></div>
-        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">포털</h3><p>서비스 포털(klocal 계열). 흰 큰 판, 밝은 파랑 주요 버튼·사이드바, 하늘 계열 면·테두리, 라임 선택, 나눔스퀘어라운드.</p><p><code>data-style="portal"</code> + variants.css</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="portal">포털로 보기</button></div>
-        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">브루</h3><p>시민 안내·홍보·모집. 만화 패널: 크림 바탕, 분홍·하늘·노랑 띠 카드, 모든 상자 각진 네모, 하늘·분홍·노랑 버튼.</p><p><code>data-style="bru"</code> + variants.css</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="bru">브루로 보기</button></div>
+    <section class="g-sec" id="g-designs">
+      <h2 class="h2">네 디자인</h2>
+      <p class="g-lead">부품 이름과 마크업은 같고 겉모양만 다릅니다. 버튼을 누르면 이 파일 전체가 그 디자인으로 바뀝니다. 네 디자인을 한 번에 보려면 위쪽 화면에서 '네 디자인 나란히'를 고릅니다.</p>
+      <div class="g-cards4">
+        <div class="card"><span class="badge badge--success"><i class="dot"></i>표준</span><h3 class="h4">결</h3><p>업무 도구·관리자·일반 웹·앱. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘 원색 하나, 1px 괘선.</p><p><code>&lt;html&gt;</code> 그대로</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gyeol">결로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">공</h3><p>공공 서비스 포털. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리.</p><p><code>data-style="gong"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gong">공으로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">포털</h3><p>서비스 포털(klocal 계열). 흰 큰 판, 밝은 파랑 주요 버튼·사이드바, 하늘 계열 면, 라임 선택, 나눔스퀘어라운드.</p><p><code>data-style="portal"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="portal">포털로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">브루</h3><p>시민 안내·홍보·모집. 만화 패널: 크림 바탕, 분홍·하늘·노랑 띠 카드, 모든 상자 각진 네모.</p><p><code>data-style="bru"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="bru">브루로 보기</button></div>
       </div>
-      <pre class="g-pre" style="margin-top:var(--sp-6)"><code>&lt;html lang="ko" data-style="gong" data-size="lg" data-theme="dark"&gt;
-  data-style : 없음(결) · gong · portal · bru
+      <pre class="g-pre" style="margin-top:var(--sp-6)"><code>&lt;html lang="ko" data-style="portal" data-size="lg" data-theme="dark"&gt;
+  data-style : 없음(결) · gong · portal · bru        (공·포털·브루는 variants.css 필요)
   data-size  : 없음(보통) · lg(크게) · xl(아주 크게)   버튼에 data-ds-size="md|lg|xl"을 달면 사용자가 바꾸고 기억됩니다
   data-theme : 없음(OS 설정) · light · dark</code></pre>
     </section>
 
-    <section class="g-sec" id="tokens">
-      <h2 class="h2">토큰</h2>
-      <p class="g-lead">색·글꼴·간격 값은 코드에 직접 쓰지 않고 역할 토큰만 씁니다. 아래 값은 지금 고른 디자인·테마에서 실제로 쓰이는 값입니다.</p>
-      <div class="g-swatches">{{SWATCHES}}</div>
-      <div class="g-scale">
-        <p class="display" style="font-size:var(--fs-h1);line-height:1.2">제목 1 · 행정을 더 가볍게</p>
-        <p class="h2">제목 2 · 이번 주 점검 현황</p>
-        <p class="h3">제목 3 · 발견 항목</p>
-        <p class="h4">제목 4 · 조치 기록</p>
-        <p class="lead">큰 본문 · 요청을 보내면 담당자가 확인한 뒤 결과를 알려 드립니다.</p>
-        <p>본문 · 한국어는 낱말 단위로 줄을 바꾸고(<code>word-break: keep-all</code>), 날짜는 2026. 12. 5.(토)처럼 씁니다.</p>
-        <p class="meta">보조 글자 · 마지막 저장 2026. 12. 5. 오후 3:20</p>
-      </div>
-      <div class="g-kv">
-        <div><b>본문 글자</b><span data-tok="--fs-body"></span></div>
-        <div><b>버튼·입력 높이</b><span data-tok="--ctl-h"></span></div>
-        <div><b>부품 글자</b><span data-tok="--fs-ui"></span></div>
-        <div><b>체크박스</b><span data-tok="--check-size"></span></div>
-        <div><b>모서리(중)</b><span data-tok="--r-md"></span></div>
-        <div><b>서명 높이</b><span data-tok="--sign-h"></span></div>
-      </div>
-      <p class="meta" style="margin-top:var(--sp-3)">위쪽 '크기'를 크게·아주 크게로 바꾸면 글자·버튼·입력칸이 함께 커집니다.</p>
-    </section>
-
-    <section class="g-sec" id="components">
-      <h2 class="h2">부품 견본</h2>
-      <p class="g-lead">실제로 눌러 볼 수 있는 부품입니다. '마크업 보기'의 코드를 그대로 쓰면 같은 모양과 동작이 나옵니다.</p>
+    <section class="g-sec" id="g-components">
+      <h2 class="h2">부품 마크업</h2>
+      <p class="g-lead">실제로 눌러 볼 수 있는 부품과 그 마크업입니다. '마크업 보기'의 코드를 그대로 쓰면 같은 모양과 동작이 나옵니다. 더 많은 부품은 위쪽 '토큰·컴포넌트'와 '폼·도구' 화면에 있습니다.</p>
       {{DEMOS}}
     </section>
 
-    <section class="g-sec g-prose" id="rules">
+    <section class="g-sec g-prose" id="g-rules">
       <h2 class="h2">규칙</h2>
       <p class="g-lead">AI 도구에 그대로 붙여 쓰는 규칙 전문입니다(<code>integrations/core-rules.md</code>). 더 자세한 내용은 아래 원본 파일의 SKILL.md에 있습니다.</p>
       {{RULES_HTML}}
     </section>
 
-    <section class="g-sec" id="signature">
+    <section class="g-sec" id="g-signature">
       <h2 class="h2">서명과 낙관</h2>
       <p class="g-lead">서명은 모든 화면에 의무로 들어가고, 낙관은 아이콘·문서·발표 등 어디에든 자유롭게 씁니다. 둘 다 글꼴 없이 선으로 그린 벡터라 크기를 마음대로 바꿔도 깨지지 않습니다.</p>
       <h3 class="h4">서명 · 워드마크 (의무)</h3>
@@ -295,7 +193,6 @@ body { background: var(--bg); color: var(--text-1); }
         <li>지우거나 가리거나 바꾸지 않습니다. 아래 고정 탭바와 겹칠 때만 <code>--sign-bottom</code>으로 위치를 올립니다.</li>
       </ul>
       <div class="g-row" style="margin-top:var(--sp-3)"><button type="button" class="btn btn-secondary btn-sm" data-copy-svg="g-wordmark">SVG 코드 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-svg="g-wordmark" data-name="lex6-wordmark.svg">SVG 파일로 저장</button></div>
-
       <h3 class="h4" style="margin-top:var(--sp-10)">낙관 (자유 활용)</h3>
       <div class="g-marks">
         <figure class="g-mark"><div class="tile" id="g-seal">{{SEAL}}</div><figcaption><b>기본 · lex6-seal.svg</b>웹·피그마·일러스트레이터. 글자 부분이 투명합니다.</figcaption>
@@ -309,34 +206,45 @@ body { background: var(--bg); color: var(--text-1); }
       <p class="meta" style="margin-top:var(--sp-4)">PNG(1024·256·64)와 인쇄용 벡터 PDF는 표준 폴더의 <code>assets/brand/</code>에 있습니다. 낙관은 서명 자리(화면 오른쪽 아래)에 쓰지 않습니다.</p>
     </section>
 
-    <section class="g-sec g-prose" id="apply">
+    <section class="g-sec g-prose" id="g-apply">
       <h2 class="h2">도구별 적용</h2>
-      <p class="g-lead">가장 쉬운 방법은 이 파일 하나를 올리는 것입니다(<a href="#start">시작하기</a>). 도구마다 늘 적용되게 하려면 아래처럼 넣습니다. 여기서 말하는 <code>integrations/</code>·<code>assets/</code> 파일은 표준 폴더(압축 파일)에 들어 있습니다.</p>
+      <p class="g-lead">가장 쉬운 방법은 이 파일 하나를 올리는 것입니다(<a href="#g-start">시작하기</a>). 도구마다 늘 적용되게 하려면 아래처럼 넣습니다. 여기서 말하는 <code>integrations/</code>·<code>assets/</code> 파일은 표준 폴더(압축 파일)에 들어 있습니다.</p>
       {{APPLY_HTML}}
     </section>
 
-    <section class="g-sec" id="source">
+    <section class="g-sec" id="g-source">
       <h2 class="h2">원본 파일</h2>
-      <p class="g-lead">표준을 이루는 파일 원문입니다. 펼쳐서 복사하거나 파일로 저장해 프로젝트에 넣습니다. 위 네 개(토큰·부품·변주·동작)는 이 페이지를 그리는 데 실제로 쓰이고 있는 코드 그대로입니다.</p>
+      <p class="g-lead">표준을 이루는 파일 원문입니다. 펼쳐서 복사하거나 파일로 저장해 프로젝트에 넣습니다. 위 네 개(토큰·부품·변주·동작)는 이 파일을 그리는 데 실제로 쓰이고 있는 코드 그대로입니다.</p>
       {{SOURCE_LIST}}
     </section>
 
-    <footer class="g-foot">© 2026 Lex6 · 결 디자인 표준 v{{VER}} · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>로 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
-  </main>
-</div>
+    <footer class="g-foot">© 2026 Lex6 · 결 디자인 표준 v{{VER}} · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>가 비교 시안(variants.html)에 안내를 더해 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
+  </div>
+</section>
 
-{{SOURCE_BLOCKS}}
-
-<script id="ds-js">
-{{COMPONENTS_JS}}
-</script>
+<section class="view" id="view-compare" hidden>
+  <div class="g-cmp-bar">
+    <div class="g-ctl"><span>화면</span><div class="segmented" role="tablist" id="gCmpView" aria-label="비교할 화면">
+      <button role="tab" data-cv="tokens">토큰·부품</button><button role="tab" data-cv="controls">폼·도구</button><button role="tab" data-cv="web">랜딩</button><button role="tab" data-cv="webapp">업무앱</button><button role="tab" data-cv="app">모바일</button></div></div>
+    <div class="g-ctl"><span>보기</span><div class="segmented" role="tablist" id="gCmpDevice" aria-label="보기 폭">
+      <button role="tab" data-cd="desktop">데스크톱</button><button role="tab" data-cd="phone">휴대폰</button></div></div>
+    <label class="check"><input type="checkbox" id="gCmpSync" checked><span>같이 스크롤</span></label>
+    <span class="meta">테마·크기는 위쪽 막대를 따릅니다</span>
+  </div>
+  <div class="g-cmp" id="gCmp">
+    <figure data-s="gyeol"><figcaption><b>결</b><span>업무 도구·관리자 · 혁신 하늘 원색, 1px 괘선</span></figcaption><div class="g-frame"><iframe title="결 디자인"></iframe></div></figure>
+    <figure data-s="gong"><figcaption><b>공</b><span>공공 서비스 포털 · 블루→바이올렛</span></figcaption><div class="g-frame"><iframe title="공 디자인"></iframe></div></figure>
+    <figure data-s="portal"><figcaption><b>포털</b><span>둥글고 믿음직한 밝은 파랑 · 라임 선택</span></figcaption><div class="g-frame"><iframe title="포털 디자인"></iframe></div></figure>
+    <figure data-s="bru"><figcaption><b>브루</b><span>만화 패널 · 크림 바탕, 각진 네모</span></figcaption><div class="g-frame"><iframe title="브루 디자인"></iframe></div></figure>
+  </div>
+</section>
+<!--PART:SCRIPT-->
 <script id="g-guide-js">
 (function () {
   "use strict";
   var root = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function say(msg) { if (window.ds && ds.toast) ds.toast(msg); }
   function textOf(id) {
     var el = document.getElementById(id); if (!el) return "";
@@ -359,45 +267,9 @@ body { background: var(--bg); color: var(--text-1); }
       say(name + " 파일을 저장했습니다");
     } catch (e) { copy(text, "저장할 수 없어 내용을 복사했습니다"); }
   }
-
-  /* 디자인·테마 */
-  function markTabs() {
-    var st = root.getAttribute("data-style") || "gyeol", th = root.getAttribute("data-theme") || "system", sz = root.getAttribute("data-size") || "md";
-    $$("#g-style [data-g-style]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.gStyle === st)); });
-    $$("#g-theme [data-g-theme]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.gTheme === th)); });
-    $$("#g-size [data-ds-size]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.dsSize === sz)); });
-  }
-  function paintTokens() {
-    var cs = getComputedStyle(root);
-    $$("[data-tok]").forEach(function (el) { el.textContent = cs.getPropertyValue(el.dataset.tok).trim(); });
-  }
-  function refresh() { markTabs(); requestAnimationFrame(paintTokens); setTimeout(paintTokens, 60); }
-  document.addEventListener("click", function (e) {
-    var s = e.target.closest("[data-g-style]");
-    if (s) { root.setAttribute("data-style", s.dataset.gStyle); store("g-style", s.dataset.gStyle === "gyeol" ? null : s.dataset.gStyle); refresh(); if (!s.closest("#g-style")) say(s.textContent.replace("로 보기", "").replace("으로 보기", "") + " 디자인으로 바꿨습니다"); return; }
-    var t = e.target.closest("[data-g-theme]");
-    if (t) { var v = t.dataset.gTheme; if (v === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", v); store("g-theme", v === "system" ? null : v); refresh(); return; }
-    if (e.target.closest("[data-ds-size]")) { setTimeout(refresh, 0); return; }
-    if (e.target.closest("[data-copy-prompt]")) { copy($("#g-prompt").textContent, "AI 요청문을 복사했습니다"); return; }
-    var ct = e.target.closest("[data-copy-text]");
-    if (ct) { copy(ct.parentNode.querySelector("pre").textContent, "마크업을 복사했습니다"); return; }
-    var cs = e.target.closest("[data-copy-src]");
-    if (cs) { copy(textOf(cs.dataset.copySrc), "전체를 복사했습니다"); return; }
-    var ss = e.target.closest("[data-save-src]");
-    if (ss) { save(ss.dataset.name, textOf(ss.dataset.saveSrc)); return; }
-    var cv = e.target.closest("[data-copy-svg]");
-    if (cv) { copy(svgOf(cv.dataset.copySvg), "SVG 코드를 복사했습니다"); return; }
-    var sv = e.target.closest("[data-save-svg]");
-    if (sv) { save(sv.dataset.name, svgOf(sv.dataset.saveSvg), "image/svg+xml"); return; }
-    if (e.target.closest("[data-starter]")) { save("index.html", starter(root.getAttribute("data-style")), "text/html;charset=utf-8"); return; }
-  });
-  function svgOf(id) {
-    var s = $("#" + id + " svg").outerHTML.replace("lex6-seal-cut-mono", "lex6-seal-cut");
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + s + "\n";
-  }
+  function svgOf(id) { return '<?xml version="1.0" encoding="UTF-8"?>\n' + $("#" + id + " svg").outerHTML.replace("lex6-seal-cut-mono", "lex6-seal-cut") + "\n"; }
   function starter(style) {
-    var alt = style === "gong" || style === "portal" || style === "bru";
-    var S = "script";
+    var alt = style === "gong" || style === "portal" || style === "bru", S = "script";
     return "<!doctype html>\n<html lang=\"ko\"" + (alt ? " data-style=\"" + style + "\"" : "") + ">\n<head>\n<meta charset=\"utf-8\">\n" +
       "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>새 화면</title>\n" +
       "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css\">\n" +
@@ -406,31 +278,75 @@ body { background: var(--bg); color: var(--text-1); }
       "<!-- components.css -->\n<style>\n" + textOf("ds-components") + "\n</style>\n" +
       (alt ? "<!-- variants.css (공·포털·브루) -->\n<style>\n" + textOf("ds-variants") + "\n</style>\n" : "") +
       "</head>\n<body>\n  <main style=\"max-width:var(--content-max);margin:0 auto;padding:48px 16px\">\n" +
-      "    <h1 class=\"h2\">화면 제목</h1>\n    <p class=\"lead\">여기에 화면을 만듭니다. 부품은 결 디자인 표준 안내서의 견본 마크업을 씁니다.</p>\n" +
+      "    <h1 class=\"h2\">화면 제목</h1>\n    <p class=\"lead\">여기에 화면을 만듭니다. 부품은 결 디자인 표준 안내서의 부품 마크업을 씁니다.</p>\n" +
       "    <button class=\"btn btn-primary\">요청 보내기</button>\n  </main>\n" +
       "<!-- components.js -->\n<" + S + ">\n" + textOf("ds-js") + "\n</" + S + ">\n</body>\n</html>\n";
   }
-
-  /* 원본 파일 펼칠 때 채우기 */
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest("[data-g-style]");
+    if (s) { var t = $('#styleTabs [data-style-set="' + s.dataset.gStyle + '"]'); if (t) t.click(); say(s.textContent.replace(/(으)?로 보기/, "") + " 디자인으로 바꿨습니다"); return; }
+    if (e.target.closest("[data-copy-prompt]")) { copy($("#g-prompt").textContent, "AI 요청문을 복사했습니다"); return; }
+    var ct = e.target.closest("[data-copy-text]"); if (ct) { copy(ct.parentNode.querySelector("pre").textContent, "마크업을 복사했습니다"); return; }
+    var cs = e.target.closest("[data-copy-src]"); if (cs) { copy(textOf(cs.dataset.copySrc), "전체를 복사했습니다"); return; }
+    var ss = e.target.closest("[data-save-src]"); if (ss) { save(ss.dataset.name, textOf(ss.dataset.saveSrc)); return; }
+    var cv = e.target.closest("[data-copy-svg]"); if (cv) { copy(svgOf(cv.dataset.copySvg), "SVG 코드를 복사했습니다"); return; }
+    var sv = e.target.closest("[data-save-svg]"); if (sv) { save(sv.dataset.name, svgOf(sv.dataset.saveSvg), "image/svg+xml"); return; }
+    if (e.target.closest("[data-starter]")) { save("index.html", starter(root.getAttribute("data-style")), "text/html;charset=utf-8"); return; }
+  });
   $$("details.g-src").forEach(function (d) {
-    d.addEventListener("toggle", function () {
-      var pre = $("pre[data-fill]", d);
-      if (d.open && !pre.dataset.filled) { pre.textContent = textOf(pre.dataset.fill); pre.dataset.filled = "1"; }
-    });
+    d.addEventListener("toggle", function () { var pre = $("pre[data-fill]", d); if (d.open && !pre.dataset.filled) { pre.textContent = textOf(pre.dataset.fill); pre.dataset.filled = "1"; } });
   });
 
-  /* 목차: 지금 보는 구역 표시 */
-  var links = $$(".g-toc a");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle("is-on", a.getAttribute("href") === "#" + en.target.id); }); });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    $$(".g-sec").forEach(function (s) { io.observe(s); });
+  /* 네 디자인 나란히: 이 파일 자신을 네 칸에 띄운다(같은 파일, ?style=…&embed=1) */
+  var cmp = $("#gCmp"), cells = $$("#gCmp figure"), cst = { v: "web", d: "desktop" }, W = { desktop: 1280, phone: 390 }, built = "";
+  try { var sv0 = JSON.parse(localStorage.getItem("g-cmp") || "{}"); if (sv0.v) cst.v = sv0.v; if (sv0.d) cst.d = sv0.d; } catch (e) {}
+  function base() { return location.href.split("#")[0].split("?")[0]; }
+  function fit() {
+    var w = W[cst.d];
+    cells.forEach(function (c) { var fr = $(".g-frame", c), f = $("iframe", fr), k = Math.min(1, fr.clientWidth / w);
+      f.style.width = w + "px"; f.style.height = Math.ceil(fr.clientHeight / k) + "px"; f.style.transform = "scale(" + k + ")"; });
   }
-
-  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); (mq.addEventListener ? mq.addEventListener("change", refresh) : mq.addListener(refresh)); }
-  refresh();
+  function mark() {
+    $$("#gCmpView [data-cv]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.cv === cst.v)); });
+    $$("#gCmpDevice [data-cd]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.cd === cst.d)); });
+  }
+  function build(force) {
+    if ($("#view-compare").hidden) return;
+    var theme = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var size = root.getAttribute("data-size") || "md";
+    var key = [cst.v, cst.d, theme, size].join("|");
+    cmp.classList.toggle("is-phone", cst.d === "phone"); mark();
+    if (key !== built || force) {
+      cells.forEach(function (c) { $("iframe", c).src = base() + "?style=" + c.dataset.s + "&embed=1&theme=" + theme + "&size=" + size + "#" + cst.v; });
+      built = key;
+      try { localStorage.setItem("g-cmp", JSON.stringify(cst)); } catch (e) {}
+    }
+    requestAnimationFrame(fit);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cv], [data-cd]");
+    if (b) { if (b.dataset.cv) cst.v = b.dataset.cv; if (b.dataset.cd) cst.d = b.dataset.cd; build(); return; }
+    if (e.target.closest("#themeTabs button, [data-ds-size]")) setTimeout(build, 50);
+  });
+  var lock = false;
+  cells.forEach(function (c) {
+    var f = $("iframe", c);
+    f.addEventListener("load", function () {
+      try {
+        var w = f.contentWindow;
+        w.addEventListener("scroll", function () {
+          if (lock || !$("#gCmpSync").checked) return;
+          var de = w.document.documentElement, r = w.scrollY / Math.max(1, de.scrollHeight - w.innerHeight);
+          lock = true;
+          cells.forEach(function (o) { var ow = $("iframe", o).contentWindow; if (ow === w) return;
+            try { var od = ow.document.documentElement; ow.scrollTo(0, r * Math.max(0, od.scrollHeight - ow.innerHeight)); } catch (e2) {} });
+          requestAnimationFrame(function () { lock = false; });
+        }, { passive: true });
+      } catch (e) {}
+    });
+  });
+  window.addEventListener("hashchange", function () { setTimeout(build, 0); });
+  window.addEventListener("resize", fit);
+  setTimeout(build, 0);
 })();
 </script>
-</body>
-</html>

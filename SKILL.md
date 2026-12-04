@@ -219,7 +219,7 @@ T=~/.claude/skills/design-standard/tools
 | `README.md` · `docs/apply-guide.md` | 소개, Claude·ChatGPT·Gemini·Codex·Cursor·Copilot 적용 방법 |
 | `integrations/core-rules.md` | AI 도구용 규칙 정본. 도구별 파일은 `tools/package.py`가 만든다 |
 | `tools/package.py` | 도구별 규칙 파일 + 배포 압축 파일(전체, claude.ai 스킬용) 만들기 |
-| `gyeol-design-guide.html` + `tools/build-guide.py`·`guide-template.html` | **한 파일 안내서.** 토큰·부품·동작·규칙·서명·적용법·원본을 HTML 하나에 담아 어떤 AI에든 건넨다. 표준을 고치면 `python -I tools/build-guide.py`로 다시 만든다 |
+| `gyeol-design-guide.html` + `tools/build-guide.py`·`guide-template.html` | **한 파일 안내서.** 비교 시안 전체(다섯 화면 × 결·공·포털·브루, 테마·크기)에 '안내'(AI 요청문·부품 마크업·규칙·서명·적용법·원본 파일·시작 템플릿)와 '네 디자인 나란히' 화면을 더하고 CSS·JS를 모두 안에 넣었다. 어떤 AI에든 이 파일 하나를 건넨다. 표준을 고치면 `python -I tools/build-variants.py` 다음 `python -I tools/build-guide.py` |
 | `assets/brand/` + `tools/make-brand.py` | 서명 워드마크·Lex6 낙관 벡터(SVG·PDF)와 PNG. 워드마크를 고치면 make-brand.py 출력으로 tokens.css `--sign-mark`·`--sign-ratio`와 adapters.md 5절을 맞춘다 |
 | `tailwind-preset.js` | Tailwind v3 프리셋(토큰을 CSS 변수로 연결) |
 | `tokens.ts` | React Native·Expo·JS용 토큰 객체 |
@@ -232,6 +232,7 @@ T=~/.claude/skills/design-standard/tools
 
 ## 10. 변경 이력
 
+- v1.9.2 (2026-12-05) 한 파일 안내서를 비교 시안(variants.html) 전체 + 안내로 다시 만듦(사용자 요청: 게시본의 다섯 화면을 포함하고 그 위에 더할 것). 첫 화면 '안내', 마지막 '네 디자인 나란히'(같은 파일을 네 칸에).
 - v1.9.2 (2026-12-05) 결 주요 색을 혁신 하늘 원색으로: `--accent-strong` #0077a8 → #0084bb, `--accent-hover` #00658f → #0077a8, 주요 버튼 글자 600(사용자 요청: 메인 색이 진해 보인다). 흰 글자 대비가 4.18:1로 일반 글자 기준(4.5:1)에 조금 못 미치는 점을 알고 정했다. 링크 글자는 #0077a8 유지. 공·포털 안내 상자를 결과 같은 원칙(무채색 바탕, 아이콘만 의미색, 실패만 옅은 빨강)으로 단순화.
 - 변주 v0.9 (2026-12-05) 포털: 주요 색을 밝은 파랑 #1673e0(흰 글자 4.6:1, 그보다 밝으면 흰 글자가 안 읽힘)으로, 진녹 버튼 삭제, 녹색은 밝은 라임 #cdf86a 하나, 하늘 #3d9bf0·#7cc0fa를 테두리·막대·면에 넓게. 브루: '노랗기만 하다'는 지적으로 만화 패널(크림 바탕·망점, 분홍·하늘·노랑 띠 카드, 검은 이름표, 분홍 낱말 상자, 빗금 막대)과 Yellow Planet(창 제목 띠·세 점·반짝이) 참고 이미지 반영.
 - 변주 v0.8 (2026-12-05) 포털을 klocal 정책서랍·예전 보안 포털 팔레트 분석으로 다시 맞춤(같은 moon·harbor·ice·soft·herb·진녹 체계를 파랑은 한 단계 진하게 #2a5fb5, 녹색은 청록 쪽 #14775f, 라임 #c6ef62로; 흰 큰 판·옅은 하늘 안쪽 면·진파랑 사이드바·라임 현재 메뉴·진녹 주요 버튼·파랑→라임 진행). 브루를 사용자 카드뉴스(하루 한 개념, 책자형 브루) 배색으로 바꿈(노랑 모눈, 초록 머리 띠, 주황·연보라·분홍 버튼, 분홍 형광펜, 창 점·겹친 종이·별 폐기).
