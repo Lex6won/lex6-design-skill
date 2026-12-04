@@ -49,27 +49,27 @@ DIFF = """
     </div>
   </details>
   <details class="card vx-diff" data-for="portal" open hidden>
-    <summary>포털 <small>캐주얼하고 귀엽지만 믿음직한 파랑 · 보안 게이트 포털(결 이전 디자인)을 다듬음</small></summary>
+    <summary>포털 <small>둥글고 부드러우면서 믿음직한 파랑 · klocal 정책서랍·보안 게이트 포털 계열</small></summary>
     <div class="vx-grid">
-      <div><b>글꼴</b><span><em>나눔스퀘어라운드</em>(동글동글한 고딕). 제목 800 · 라벨 700 · 본문 400</span></div>
-      <div><b>색</b><span>행동색은 <em>믿음직한 파랑 하나</em>. 초록은 '통과'에만, 하늘빛 바탕 위 흰 판</span></div>
-      <div><b>버튼</b><span><em>말랑한 젤리 알약</em>(아래 안쪽 그림자 + 파란 빛), 보조는 옅은 파랑 알약</span></div>
-      <div><b>모양</b><span>모서리 16~28px, 구름 같은 옅은 푸른 그림자, <em>둥근 네모 아이콘</em>, 말풍선 안내</span></div>
-      <div><b>포털에서 고친 점</b><span>입력칸 초점 표시, 대비 4.5:1, 터치 44px, 굵기 900 → 400·700·800</span></div>
-      <div><b>귀여운 곳</b><span>히어로의 <em>구름 두 덩이</em>, 흰 알약 세그먼트, 둥근 굵은 탭 밑줄</span></div>
-      <div><b>테마</b><span>라이트·다크(밤하늘 남색) 모두</span></div>
+      <div><b>바탕·판</b><span>연보라빛 하늘 바탕 위 <em>흰 큰 판 + 푸른 큰 그림자</em>, 판 안 카드·칩·표 머리는 <em>옅은 하늘 면</em></span></div>
+      <div><b>파랑</b><span><em>진파랑 #2a5fb5</em>(klocal보다 한 단계 진함) — 사이드바·띠·현재 단계·링크, 남색 글자, 얼음 하늘 테두리·초점</span></div>
+      <div><b>녹색</b><span>주요 버튼은 <em>진녹 알약 #14775f</em> 하나, 현재 메뉴·고른 칩·태그 마우스는 <em>라임 #c6ef62</em></span></div>
+      <div><b>진행</b><span>진행 막대·점수 링은 <em>진파랑 → 라임 두 색 그라데이션</em></span></div>
+      <div><b>글꼴</b><span><em>나눔스퀘어라운드</em>. 제목 800 · 라벨 700 · 본문 400(예전 포털의 900 대신)</span></div>
+      <div><b>고친 점</b><span>입력칸 초점 표시, 대비 4.5:1, 터치 44px, 끝없는 반짝임 없음</span></div>
+      <div><b>테마</b><span>라이트·다크(남색 밤하늘) 모두</span></div>
     </div>
   </details>
   <details class="card vx-diff" data-for="bru" open hidden>
-    <summary>브루 <small>네오브루탈리즘 · 레트로 창 포스터 · 시민 안내·홍보·모집</small></summary>
+    <summary>브루 <small>네오브루탈리즘 · 카드뉴스 포스터형 · 시민 안내·홍보·모집</small></summary>
     <div class="vx-grid">
-      <div><b>바탕</b><span><em>겨자 노랑 모눈</em>, 판은 흰색·크림</span></div>
-      <div><b>창</b><span>큰 판마다 <em>먹 제목 띠 + 빨강·노랑·초록 점</em>, 결과·대화상자는 <em>겹친 종이</em></span></div>
-      <div><b>색 배치</b><span>강조 <em>주황빨강</em>(주요 버튼·지금 단계) · 선택 <em>초록</em> · 보조 <em>연보라</em> · 표 머리·수치 띠 <em>먹</em></span></div>
-      <div><b>모양</b><span><em>모든 상자 각진 네모</em>(점·라디오·스위치까지), 2.5px 먹선, 딱딱한 그림자</span></div>
-      <div><b>장식</b><span>히어로에 반짝이 별 하나와 띠 둘, 진행 막대는 빗금</span></div>
-      <div><b>글꼴</b><span>제목·본문 모두 <em>Space Grotesk + Noto Sans KR</em>(제목은 굵게), 숫자 Space Mono</span></div>
-      <div><b>테마</b><span>라이트·다크(다크는 먹 바탕 + 겨자 띠) 모두</span></div>
+      <div><b>바탕</b><span><em>노랑 #f2c318 + 흰 모눈</em>, 위쪽 띠는 초록, 목록판은 크림</span></div>
+      <div><b>카드</b><span>흰 종이 + <em>초록 머리 띠</em> + 굵은 먹선·딱딱한 그림자, 안의 상자는 크림</span></div>
+      <div><b>버튼</b><span>주요 <em>주황</em>('다음') · 보조 <em>연보라</em>('이전') · 외곽선 <em>분홍</em>(관계 링크)</span></div>
+      <div><b>선택</b><span>고른 칩·탭·세그먼트·현재 메뉴·표 머리 = <em>초록</em>, 배지 = 노랑 칩</span></div>
+      <div><b>글자</b><span>큰 제목에 <em>분홍 형광펜</em>, Space Grotesk + Noto Sans KR(제목 굵게), 숫자 Space Mono</span></div>
+      <div><b>모양</b><span><em>모든 상자 각진 네모</em>(점·라디오·스위치까지). 점수 링·로딩 원만 둥글게</span></div>
+      <div><b>테마</b><span>라이트·다크(어두운 겨자 바탕) 모두</span></div>
     </div>
   </details>
 </div>
@@ -205,8 +205,8 @@ COMPARE = r"""<!doctype html>
 <main class="cmp-grid" id="cmpGrid">
   <figure class="cmp-cell" data-style="gyeol"><figcaption><b>결</b><span>업무 도구·관리자 · 혁신 하늘 하나, 1px 괘선</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="결 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="gong"><figcaption><b>공</b><span>공공 서비스 포털 · 블루→바이올렛 그라데이션</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="공 디자인" loading="eager"></iframe></div></figure>
-  <figure class="cmp-cell" data-style="portal"><figcaption><b>포털</b><span>캐주얼·귀여움·믿음직한 파랑 · 둥근 글꼴</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="포털 디자인" loading="eager"></iframe></div></figure>
-  <figure class="cmp-cell" data-style="bru"><figcaption><b>브루</b><span>시민 안내·홍보 · 겨자 모눈, 창, 각진 네모</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="브루 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="portal"><figcaption><b>포털</b><span>둥글고 믿음직한 파랑 · 흰 판, 진녹 버튼, 라임</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="포털 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="bru"><figcaption><b>브루</b><span>카드뉴스 포스터 · 노랑 모눈, 초록 띠, 각진 네모</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="브루 디자인" loading="eager"></iframe></div></figure>
 </main>
 <script src="components.js"></script>
 <script>

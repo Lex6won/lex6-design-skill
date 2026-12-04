@@ -16,7 +16,7 @@
 3. 디자인 고르기
    - 결: 기본값. 업무 도구·관리자·일반 웹·앱
    - 공: <html data-style="gong">. 공공 서비스 포털
-   - 포털: <html data-style="portal">. 캐주얼하고 귀엽지만 믿음직한 서비스 포털(글꼴 나눔스퀘어라운드는 ds-variants의 @font-face가 불러옴)
+   - 포털: <html data-style="portal">. 둥글고 믿음직한 서비스 포털(klocal 계열, 글꼴 나눔스퀘어라운드는 ds-variants의 @font-face가 불러옴)
    - 브루: <html data-style="bru">. 시민 안내·홍보·모집
    - 공·브루를 쓸 때는 ds-variants 내용과 Google Fonts(Noto Sans KR, Space Grotesk, Space Mono)를 함께 넣습니다.
 4. 서명은 의무입니다. 표준 CSS를 불러오면 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"이 자동으로 붙습니다.
@@ -228,7 +228,7 @@ body { background: var(--bg); color: var(--text-1); }
 파일 맨 위의 'AI에게' 주석과 규칙 전문을 먼저 읽고, &lt;style id="ds-tokens"&gt;, &lt;style id="ds-components"&gt;, &lt;script id="ds-js"&gt;의 내용을 그대로 써서 아래 화면을 만들어 주세요.
 값을 지어내지 말고, 부품은 파일에 있는 클래스 이름만 쓰고, 오른쪽 아래 서명 워드마크는 지우지 마세요.
 
-- 디자인: 결 (공공 포털이면 공, 캐주얼한 서비스 포털이면 포털, 시민 안내·홍보면 브루)
+- 디자인: 결 (공공 포털이면 공, 서비스 포털이면 포털, 시민 안내·홍보면 브루)
 - 만들 화면: (여기에 적기. 예: 민원 접수 목록과 상세 화면, 휴대폰에서도 쓰는 업무 도구)</pre>
       <div class="g-row" style="margin-top:var(--sp-3)"><button type="button" class="btn btn-secondary btn-sm" data-copy-prompt>요청문 복사</button></div>
     </section>
@@ -239,8 +239,8 @@ body { background: var(--bg); color: var(--text-1); }
       <div class="g-cards3">
         <div class="card"><span class="badge badge--success"><i class="dot"></i>표준</span><h3 class="h4">결</h3><p>업무 도구·관리자·일반 웹·앱. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘 하나만 강조하고, 1px 괘선으로 구조를 보입니다.</p><p><code>&lt;html&gt;</code> 그대로</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gyeol">결로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">공</h3><p>공공 서비스 포털. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리, 밝은 사이드바.</p><p><code>data-style="gong"</code> + variants.css</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gong">공으로 보기</button></div>
-        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">포털</h3><p>캐주얼한 서비스 포털. 하늘빛 바탕 위 둥근 흰 판, 동글동글한 나눔스퀘어라운드, 파랑 젤리 알약 버튼, 구름 히어로.</p><p><code>data-style="portal"</code> + variants.css</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="portal">포털로 보기</button></div>
-        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">브루</h3><p>시민 안내·홍보·모집. 레트로 창 포스터: 겨자 모눈 바탕, 창 제목 띠와 세 점, 모든 상자 각진 네모, 주황빨강·초록·연보라.</p><p><code>data-style="bru"</code> + variants.css</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="bru">브루로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">포털</h3><p>서비스 포털(klocal 계열). 흰 큰 판, 진파랑 사이드바·띠, 진녹 알약 주요 버튼, 라임 선택, 파랑→라임 진행 막대, 나눔스퀘어라운드.</p><p><code>data-style="portal"</code> + variants.css</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="portal">포털로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">브루</h3><p>시민 안내·홍보·모집. 카드뉴스 포스터: 노랑 모눈 바탕, 초록 머리 띠 카드, 모든 상자 각진 네모, 주황·연보라·분홍 버튼, 분홍 형광펜.</p><p><code>data-style="bru"</code> + variants.css</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="bru">브루로 보기</button></div>
       </div>
       <pre class="g-pre" style="margin-top:var(--sp-6)"><code>&lt;html lang="ko" data-style="gong" data-size="lg" data-theme="dark"&gt;
   data-style : 없음(결) · gong · portal · bru
