@@ -18,7 +18,7 @@
    - 공: <html data-style="gong">. 공공 서비스 포털(블루→바이올렛)
    - 포털: <html data-style="portal">. 둥글고 믿음직한 서비스 포털(밝은 파랑·라임, 글꼴 나눔스퀘어라운드는 ds-variants의 @font-face가 불러옴)
    - 브루: <html data-style="bru">. 시민 안내·홍보·모집(만화 패널, 각진 네모)
-   - 심: <html data-style="sim">. 심사·평가·신청 같은 행정 서비스(정부 표준 문서형, KRDS 파랑·남색 틀, 글꼴 Pretendard GOV)
+   - 심: <html data-style="sim">. 심사·평가·신청 같은 행정 서비스(심사임당 계열). 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.
    - 공·브루를 쓸 때는 Google Fonts(Noto Sans KR, Space Grotesk, Space Mono)도 함께 넣습니다.
 4. 서명은 의무입니다. 표준 CSS를 불러오면 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"이 자동으로 붙습니다.
    지우거나 가리거나 다른 모양·문구로 바꾸지 않습니다. 낙관(도장)은 서명 자리에 쓰지 않습니다.
@@ -164,7 +164,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">공</h3><p>공공 서비스 포털. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리.</p><p><code>data-style="gong"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gong">공으로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">포털</h3><p>서비스 포털(klocal 계열). 흰 큰 판, 밝은 파랑 주요 버튼·사이드바, 하늘 계열 면, 라임 선택, 나눔스퀘어라운드.</p><p><code>data-style="portal"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="portal">포털로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">브루</h3><p>시민 안내·홍보·모집. 만화 패널: 크림 바탕, 분홍·하늘·노랑 띠 카드, 모든 상자 각진 네모.</p><p><code>data-style="bru"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="bru">브루로 보기</button></div>
-        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">심</h3><p>심사·평가·신청 같은 행정 서비스. 정부 표준 문서형(KRDS): 무채 회색 바탕, 남색 틀, KRDS 파랑 하나, 진한 테두리 입력칸.</p><p><code>data-style="sim"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="sim">심으로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">심</h3><p>심사·평가·신청 같은 행정 서비스(심사임당 계열). 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.</p><p><code>data-style="sim"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="sim">심으로 보기</button></div>
       </div>
       <pre class="g-pre" style="margin-top:var(--sp-6)"><code>&lt;html lang="ko" data-style="portal" data-size="lg" data-theme="dark"&gt;
   data-style : 없음(결) · gong · portal · bru · sim  (공·포털·브루·심은 variants.css 필요)
@@ -237,7 +237,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
     <figure data-s="gyeol"><figcaption><b>결</b><span>업무 도구·관리자 · 혁신 하늘 원색, 1px 괘선</span></figcaption><div class="g-frame"><iframe title="결 디자인"></iframe></div></figure>
     <figure data-s="gong"><figcaption><b>공</b><span>공공 서비스 포털 · 블루→바이올렛</span></figcaption><div class="g-frame"><iframe title="공 디자인"></iframe></div></figure>
     <figure data-s="portal"><figcaption><b>포털</b><span>둥글고 믿음직한 밝은 파랑 · 라임 선택</span></figcaption><div class="g-frame"><iframe title="포털 디자인"></iframe></div></figure>
-    <figure data-s="sim"><figcaption><b>심</b><span>정부 표준 문서형 · 남색 틀, KRDS 파랑</span></figcaption><div class="g-frame"><iframe title="심 디자인"></iframe></div></figure>
+    <figure data-s="sim"><figcaption><b>심</b><span>심사임당 계열 · 남색 그라데이션·노랑 형광펜</span></figcaption><div class="g-frame"><iframe title="심 디자인"></iframe></div></figure>
     <figure data-s="bru"><figcaption><b>브루</b><span>만화 패널 · 크림 바탕, 각진 네모</span></figcaption><div class="g-frame"><iframe title="브루 디자인"></iframe></div></figure>
   </div>
 </section>

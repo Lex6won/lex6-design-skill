@@ -73,15 +73,15 @@ DIFF = """
     </div>
   </details>
   <details class="card vx-diff" data-for="sim" open hidden>
-    <summary>심 <small>정부 표준 문서형(KRDS 계열) · 심사·평가·신청 같은 행정 서비스 · simsaimdang 참고</small></summary>
+    <summary>심 <small>심사·평가·신청 같은 행정 서비스 · simsaimdang(심사임당) 첫 화면·업무 화면에서 뽑음</small></summary>
     <div class="vx-grid">
-      <div><b>바탕·틀</b><span><em>무채 회색 바탕</em>, 사이드바·띠는 <em>진한 남색</em> + 흰 글자, 현재 메뉴는 반투명 흰 면</span></div>
-      <div><b>색</b><span><em>KRDS 파랑 #256ef4 하나</em>(주요 버튼·선택·진행), 그라데이션·장식 없음</span></div>
-      <div><b>입력·버튼</b><span><em>진한 회색 1px 테두리</em> 입력칸, 모서리 10px. 보조 버튼은 흰 면 + 남색 테두리</span></div>
-      <div><b>탭·칩</b><span><em>3px 파랑 밑줄</em> 탭, 고른 칩은 옅은 파랑 면 + 파랑 테두리</span></div>
-      <div><b>판·표</b><span>흰 판 모서리 20px + 남색 기운 그림자, 옅은 회색 표 머리, 오늘 날짜는 검은 원</span></div>
-      <div><b>글꼴</b><span><em>Pretendard GOV</em>, 굵기 700 위주</span></div>
-      <div><b>테마</b><span>라이트·다크 모두</span></div>
+      <div><b>첫 화면</b><span><em>남색 그라데이션</em> + 오른쪽 아래 파랑 빛, 흰 대형 제목(자간 -0.045em)</span></div>
+      <div><b>버튼</b><span>첫 화면은 <em>흰 알약 + 파랑 이중 테두리</em>, 그 밖은 <em>남색 채운 알약</em>, 보조는 흰 면 + 회색 테두리 알약</span></div>
+      <div><b>강조</b><span><em>노랑 형광펜</em>, 쪽 번호 알약(옅은 파랑 면 + 파랑 테두리), 업체 색 A 파랑·B 초록·C 황토</span></div>
+      <div><b>면</b><span>역할별 <em>빛 번짐 면</em>(파랑·청록·보라), 위에서 빛이 비치는 남색 띠, 흰·회색 구역 번갈아</span></div>
+      <div><b>부품</b><span><em>아이콘 타일</em>(흰 반투명 둥근 네모, 고르면 파랑 채움), <em>4px 파랑 진행 밑줄</em> 탭, 보라→파랑 진행 막대</span></div>
+      <div><b>모서리·글꼴</b><span>입력 10 · 카드 20 · 큰 판 32 · 버튼 알약, <em>Pretendard GOV</em> 굵기 700</span></div>
+      <div><b>업무앱</b><span>남색 사이드바(현재 메뉴 파랑 왼쪽 띠), 진한 회색 테두리 입력칸(KRDS)</span></div>
     </div>
   </details>
 </div>
@@ -219,7 +219,7 @@ COMPARE = r"""<!doctype html>
   <figure class="cmp-cell" data-style="gyeol"><figcaption><b>결</b><span>업무 도구·관리자 · 혁신 하늘 하나, 1px 괘선</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="결 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="gong"><figcaption><b>공</b><span>공공 서비스 포털 · 블루→바이올렛 그라데이션</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="공 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="portal"><figcaption><b>포털</b><span>둥글고 믿음직한 밝은 파랑 · 흰 판, 라임 선택</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="포털 디자인" loading="eager"></iframe></div></figure>
-  <figure class="cmp-cell" data-style="sim"><figcaption><b>심</b><span>정부 표준 문서형 · 남색 틀, KRDS 파랑</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="심 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="sim"><figcaption><b>심</b><span>심사임당 계열 · 남색 그라데이션·노랑 형광펜</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="심 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="bru"><figcaption><b>브루</b><span>만화 패널 · 크림 바탕, 분홍·하늘·노랑, 각진 네모</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="브루 디자인" loading="eager"></iframe></div></figure>
 </main>
 <script src="components.js"></script>
