@@ -1,9 +1,9 @@
 ---
 name: lex6-design-skill
-description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 맞춘 개인 디자인 표준(웹·앱 공통). 디자인 다섯 가지 결(기본, 업무 도구·관리자)·공(공공 포털)·포털(서비스 포털)·브루(시민 안내·홍보)·심(심사·평가 행정 서비스)을 같은 부품으로 제공한다. 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)과 책자형 문서·카드뉴스(HTML)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. 토큰·컴포넌트·레이아웃 규칙과 의무 서명 워드마크 포함. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "Lex6 디자인", "결 디자인", "공 디자인", "포털 디자인", "브루 디자인", "심 디자인", "카드뉴스", "책자", "공공기관", "지자체". 발표 덱·영상은 대상이 아니다(deck-forge·hyperframes 소관).
+description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 맞춘 개인 디자인 표준(웹·앱 공통). 디자인 다섯 가지 결(기본, 차분·단정)·공(힘 있고 선명)·동(둥글고 친근)·브루(만화 패널, 눈에 띄게)·심(격식·믿음직)을 같은 부품으로 제공하고, 용도와 관계없이 골라 쓴다. 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)과 책자형 문서·카드뉴스(HTML)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. 토큰·컴포넌트·레이아웃 규칙과 의무 서명 워드마크 포함. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "Lex6 디자인", "결 디자인", "공 디자인", "동 디자인", "브루 디자인", "심 디자인", "카드뉴스", "책자", "공공기관", "지자체". 발표 덱·영상은 대상이 아니다(deck-forge·hyperframes 소관).
 ---
 
-# Lex6 디자인 스킬 v2.2
+# Lex6 디자인 스킬 v2.3
 
 > 정본 파일: [tokens.css](tokens.css) · [components.css](components.css) · [components.js](components.js) · 시안: [preview.html](preview.html)
 > 제정 2026-11-21. 근거 분석은 [references/sources.md](references/sources.md).
@@ -46,7 +46,7 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 8. **그림 대신 실제 제품 화면.** 일러스트·스톡 이미지 대신 단순화한 UI 조각(결과 카드, 폼, 표 일부)을 보여 준다.
 9. **읽는 글자는 4.5:1 이상.** `--text-3`(#6b7186)이 하한이고, `--text-disabled`(#9fa5ba)는 비활성·자리표시자 전용이다.
 10. **한글 기준.** `word-break: keep-all`, 본문 행간 1.6 이상, 터치 영역 44px 이상, 모바일 입력 글자 16px 이상(iOS 확대 방지).
-11. **서명은 의무.** 결·공·포털·브루·심 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, `--sign-mark`)이 반투명하게 들어간다. tokens.css·components.css를 불러오면 자동이다. 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 낙관(`assets/brand/lex6-seal*.svg`)은 아이콘·문서용이며 서명 자리에 쓰지 않는다. 아래 고정 탭바와 겹칠 때만 `--sign-bottom`으로 위치를 올린다. Streamlit·React Native처럼 components.css를 쓰지 않는 곳은 adapters.md의 방법으로 같은 자리에 넣는다.
+11. **서명은 의무.** 결·공·동·브루·심 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, `--sign-mark`)이 반투명하게 들어간다. tokens.css·components.css를 불러오면 자동이다. 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 낙관(`assets/brand/lex6-seal*.svg`)은 아이콘·문서용이며 서명 자리에 쓰지 않는다. 아래 고정 탭바와 겹칠 때만 `--sign-bottom`으로 위치를 올린다. Streamlit·React Native처럼 components.css를 쓰지 않는 곳은 adapters.md의 방법으로 같은 자리에 넣는다.
 
 ## 4. 토큰 요약
 
@@ -66,7 +66,7 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 | `--line` / `--line-strong` | 파랑 기운 10% / 18% | 밝은 파랑 10% / 20% | 괘선 / 입력 테두리 |
 | `--success` `--warning` `--danger` | #46781d #b45309 #e11d48 | #6bb92d #fbbf24 #fb7185 | 상태(강조색과 별개). 통과는 포용 초록 계열 |
 
-- **글꼴**: Pretendard Variable(라틴은 Inter, 한글은 본고딕 계열). 설치가 안 된 곳은 Inter + Noto Sans KR. 코드·수치는 JetBrains Mono. 디자인별 제목 글꼴은 core-rules·README의 '디자인별 글꼴' 표(v2.2: 공 G마켓 산스·포털 카페24 써라운드·브루 검은고딕·심 마루부리). 명조(`--font-serif`)는 편집형 제목 선택지이고, 기본값은 꺼져 있다.
+- **글꼴**: Pretendard Variable(라틴은 Inter, 한글은 본고딕 계열). 설치가 안 된 곳은 Inter + Noto Sans KR. 코드·수치는 JetBrains Mono. 디자인별 제목 글꼴은 core-rules·README의 '디자인별 글꼴' 표(v2.2: 공 G마켓 산스·동 카페24 써라운드·브루 검은고딕·심 마루부리). 명조(`--font-serif`)는 편집형 제목 선택지이고, 기본값은 꺼져 있다.
 - **크기**: 12 · 15 · 17(본문) · 19 · 20 · 24 · 36 · 48 · 64. 768px 아래에서는 display 36, h1 32, h2 26.
 - **크기 단계(글자 크기 조절)**: `html[data-size="lg"|"xl"]`이면 글자·버튼·입력칸·칩·배지·체크박스가 함께 커진다(공공 누리집의 '글자 크기' 버튼). 버튼에 `data-ds-size="md|lg|xl"`을 달면 components.js가 바꾸고 기억한다. 부품은 크기 토큰만 쓴다.
 
@@ -181,7 +181,7 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 - [ ] `lang="ko"`, `word-break: keep-all`, 숫자 열에 `tabular-nums`
 - [ ] 장식(점선 격자·어두운 띠)이 화면당 1회 이하다
 - [ ] 빈 상태·오류 상태·로딩 상태 문구가 있다
-- [ ] 오른쪽 아래에 서명 워드마크 "© 2026 LEX6"이 보이고(라이트·다크·공·포털·브루 모두), 탭바·버튼 글자와 겹치지 않는다
+- [ ] 오른쪽 아래에 서명 워드마크 "© 2026 LEX6"이 보이고(라이트·다크·공·동·브루 모두), 탭바·버튼 글자와 겹치지 않는다
 - [ ] 움직임 줄이기 설정을 존중한다(켜고 보면 숫자·링이 최종값, 반복 움직임 없음)
 - [ ] 반복 움직임은 기다리는 동안에만 있고, 나머지 움직임은 300ms 안에 끝난다(숫자·링만 800ms)
 - [ ] 빈 화면이 9가지 이유 중 어느 것인지 정하고 그에 맞는 문구와 행동 하나를 넣었다
@@ -216,11 +216,11 @@ T=~/.claude/skills/lex6-design-skill/tools
 | `references/controls.md` | 폼·도구 고르는 기준, 마크업, 규칙 |
 | `tools/layout-audit.html` + `summarize.py` | 화면 점검(넘침·화면 밖·글자 줄바꿈·좁은 칸). 어떤 페이지든 `?src=`로 검사한다 |
 | `tools/preview-test.html` | 시안 동작 회귀 테스트(77항목) |
-| `variants.css` · `variants.html` · `compare.html` · `tools/build-variants.py` | 공·포털·브루 변주(시안), 하나씩 보는 비교 시안, 다섯 디자인 나란히 보기 생성 |
+| `variants.css` · `variants.html` · `compare.html` · `tools/build-variants.py` | 공·동·브루 변주(시안), 하나씩 보는 비교 시안, 다섯 디자인 나란히 보기 생성 |
 | `README.md` · `docs/apply-guide.md` | 소개, Claude·ChatGPT·Gemini·Codex·Cursor·Copilot 적용 방법 |
 | `integrations/core-rules.md` | AI 도구용 규칙 정본. 도구별 파일은 `tools/package.py`가 만든다 |
 | `tools/package.py` | 도구별 규칙 파일 + 배포 압축 파일(전체, claude.ai 스킬용) 만들기 |
-| `lex6-design-guide.html` + `tools/build-guide.py`·`guide-template.html` | **한 파일 안내서.** 비교 시안 전체(다섯 화면 × 결·공·포털·브루·심, 테마·크기)에 '안내'(AI 요청문·부품 마크업·규칙·서명·적용법·원본 파일·시작 템플릿)와 '다섯 디자인 나란히' 화면을 더하고 CSS·JS를 모두 안에 넣었다. 어떤 AI에든 이 파일 하나를 건넨다. 표준을 고치면 `python -I tools/build-variants.py` 다음 `python -I tools/build-guide.py` |
+| `lex6-design-guide.html` + `tools/build-guide.py`·`guide-template.html` | **한 파일 안내서.** 비교 시안 전체(다섯 화면 × 결·공·동·브루·심, 테마·크기)에 '안내'(AI 요청문·부품 마크업·규칙·서명·적용법·원본 파일·시작 템플릿)와 '다섯 디자인 나란히' 화면을 더하고 CSS·JS를 모두 안에 넣었다. 어떤 AI에든 이 파일 하나를 건넨다. 표준을 고치면 `python -I tools/build-variants.py` 다음 `python -I tools/build-guide.py` |
 | `assets/brand/` + `tools/make-brand.py` | 서명 워드마크·Lex6 낙관 벡터(SVG·PDF)와 PNG. 워드마크를 고치면 make-brand.py 출력으로 tokens.css `--sign-mark`·`--sign-ratio`와 adapters.md 5절을 맞춘다 |
 | `tailwind-preset.js` | Tailwind v3 프리셋(토큰을 CSS 변수로 연결) |
 | `tokens.ts` | React Native·Expo·JS용 토큰 객체 |
@@ -233,6 +233,7 @@ T=~/.claude/skills/lex6-design-skill/tools
 
 ## 10. 변경 이력
 
+- v2.3 (2026-12-05) 디자인 이름 '포털'을 '동'으로 바꿨다(사용자 결정). 코드 이름도 `data-style="portal"` → `"dong"`, 변수 `--pt-*` → `--dong-*`, 글꼴 이름 Portal Round·Portal Ssurround → Dong Round·Dong Ssurround. 모양·색·글꼴은 그대로다. 이전 버전에서 `data-style="portal"`을 쓴 화면은 `"dong"`으로 바꿔야 한다. 아래 지난 이력의 '포털'은 지금의 '동'이다. 같은 날 디자인 설명에서 용도 낱말(공공 서비스 포털·시민 안내·행정 서비스·업무 도구 등)을 모두 빼고 느낌과 모양만 적었다(사용자: 특정 단어에 얽매이게 하지 말 것). 디자인마다 정해진 용도는 없고, 고르지 않으면 결.
 - v2.2 (2026-12-05) 디자인별 제목 글꼴. 사용자가 '자나깨나 입조심'(검은고딕 제목 + Noto 본문)을 보고 디자인마다 글꼴 차이를 원함 → 다섯 디자인 × 세 안 비교 페이지에서 고름: 결 Pretendard 유지, 공 G마켓 산스, 포털 카페24 써라운드, 브루 검은고딕(Black Han Sans, Space Grotesk 대신), 심 마루부리(명조). 본문 글꼴은 고딕 유지(브루 본문은 Noto Sans KR). 제목 글꼴은 .display·.h1~.h4·.stat-value·.app-title에만, `font-synthesis: none`으로 가짜 굵게 막음. 눈누·네이버 CDN 글꼴은 variants.css @font-face가 fonts/ 폴더를 먼저 찾는다.
 - v2.1 (2026-12-05) '심'을 다시 만들었다. 사용자 지적: 차별점이 안 보인다. simsaimdang 첫 화면(entry.html)까지 분석해 이 서비스만의 장치를 옮김 — 남색 그라데이션 첫 화면(#063a74→#083891→#0b50d0)과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜(#ffe27a), 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 보라→파랑 진행 막대, 쪽 번호 알약, 업체 색 A·B·C, 위에서 빛이 비치는 남색 띠.
 - v2.0 (2026-12-05) 이름을 Lex6 디자인 스킬로 바꾸고 GitHub 저장소·플러그인 배포를 시작했다. 다섯 번째 디자인 '심' 추가. 사용자 저장소 simsaimdang(심사임당)의 KRDS(범정부 UI/UX 디자인 시스템) 토큰을 분석해 정부 표준 문서형으로: 무채 회색 바탕, 남색 틀, KRDS 파랑 #256ef4 하나, 진한 회색 1px 테두리 입력, 3px 파랑 탭 밑줄, 모서리 10/20, Pretendard GOV, 굵기 700. 나란히 보기는 3열(휴대폰 5열).

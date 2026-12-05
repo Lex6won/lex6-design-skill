@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
-  /* 다섯 디자인 비교: 같은 화면을 결·공·포털·브루·심로 나란히. 각 칸은 variants.html을 줄여 띄운 것 */
+  /* 다섯 디자인 비교: 같은 화면을 결·공·동·브루·심로 나란히. 각 칸은 variants.html을 줄여 띄운 것 */
   body { background: var(--bg); color: var(--text-1); }
   .cmp-bar { position: sticky; top: 0; z-index: var(--z-header); background: var(--glass); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: inset 0 -1px 0 var(--line); }
   .cmp-bar-in { padding-block: var(--sp-3); padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px));
@@ -33,7 +33,7 @@
 </head>
 <body>
 <header class="cmp-bar"><div class="cmp-bar-in">
-  <div class="cmp-title">다섯 디자인 비교 <small>결 · 공 · 포털 · 브루 · 심</small></div>
+  <div class="cmp-title">다섯 디자인 비교 <small>결 · 공 · 동 · 브루 · 심</small></div>
   <div class="cmp-ctl"><span>화면</span><div class="segmented" role="tablist" id="cmpView" aria-label="화면">
     <button role="tab" data-v="tokens">토큰·부품</button><button role="tab" data-v="controls">폼·도구</button><button role="tab" data-v="web">랜딩</button><button role="tab" data-v="webapp">업무앱</button><button role="tab" data-v="app">모바일</button></div></div>
   <div class="cmp-ctl"><span>보기</span><div class="segmented" role="tablist" id="cmpDevice" aria-label="보기 폭">
@@ -46,10 +46,10 @@
   <a class="btn btn-secondary btn-sm" href="variants.html">하나씩 크게 보기</a>
 </div></header>
 <main class="cmp-grid" id="cmpGrid">
-  <figure class="cmp-cell" data-style="gyeol"><figcaption><b>결</b><span>업무 도구·관리자 · 혁신 하늘 하나, 1px 괘선</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="결 디자인" loading="eager"></iframe></div></figure>
-  <figure class="cmp-cell" data-style="gong"><figcaption><b>공</b><span>공공 서비스 포털 · 블루→바이올렛 그라데이션</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="공 디자인" loading="eager"></iframe></div></figure>
-  <figure class="cmp-cell" data-style="portal"><figcaption><b>포털</b><span>둥글고 믿음직한 밝은 파랑 · 흰 판, 라임 선택</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="포털 디자인" loading="eager"></iframe></div></figure>
-  <figure class="cmp-cell" data-style="sim"><figcaption><b>심</b><span>심사임당 계열 · 남색 그라데이션·노랑 형광펜</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="심 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="gyeol"><figcaption><b>결</b><span>차분·단정 · 혁신 하늘 하나, 1px 괘선</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="결 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="gong"><figcaption><b>공</b><span>힘 있고 선명 · 블루→바이올렛 그라데이션</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="공 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="dong"><figcaption><b>동</b><span>둥글고 믿음직한 밝은 파랑 · 흰 판, 라임 선택</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="동 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="sim"><figcaption><b>심</b><span>격식·믿음직 · 남색 그라데이션·노랑 형광펜</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="심 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="bru"><figcaption><b>브루</b><span>만화 패널 · 크림 바탕, 분홍·하늘·노랑, 각진 네모</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="브루 디자인" loading="eager"></iframe></div></figure>
 </main>
 <script src="components.js"></script>

@@ -274,7 +274,7 @@ def main():
         % (f, d, i, i, pathlib.PurePosixPath(f).name, i)
         for i, f, d in [("ds-tokens", "tokens.css", "정본 값: 색·글꼴·간격·모서리·움직임·크기 단계·서명"),
                         ("ds-components", "components.css", "부품 모양"),
-                        ("ds-variants", "variants.css", "공·포털·브루·심 값(시안)"),
+                        ("ds-variants", "variants.css", "공·동·브루·심 값(시안)"),
                         ("ds-js", "components.js", "동작(의존성 없음)")]
         + [(i, f, d) for i, f, _l, d in SOURCES])
 
