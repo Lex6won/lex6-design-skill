@@ -39,7 +39,7 @@ DIFF = """
   <details class="card vx-diff" data-for="gong" open hidden>
     <summary>공 <small>친근한 공공 서비스 포털 · klocal 정책서랍 + 보안 게이트 포털 + 학습 앱 참고 이미지</small></summary>
     <div class="vx-grid">
-      <div><b>글꼴</b><span><em>Noto Sans KR</em>(화면에서 오래 읽어도 편한 고딕), 제목 800</span></div>
+      <div><b>글꼴</b><span>제목 <em>G마켓 산스</em> + 본문 <em>Noto Sans KR</em>, 제목 800</span></div>
       <div><b>바탕</b><span>푸른 바탕 위 흰 판, 랜딩 히어로는 <em>하늘 그라데이션</em></span></div>
       <div><b>주요 버튼</b><span><em>로열 블루 → 바이올렛 그라데이션 알약</em>, 아주 큰 버튼엔 화살표</span></div>
       <div><b>카드</b><span><em>흰 판 + 옅은 테두리 + 푸른 그림자</em> 한 가지. 색은 남색·하늘만, 상태색은 상태에만</span></div>
@@ -56,7 +56,7 @@ DIFF = """
       <div><b>녹색</b><span><em>밝은 라임 #cdf86a 하나</em> — 현재 메뉴·고른 칩·태그에 마우스(진녹 버튼은 없앰)</span></div>
       <div><b>판</b><span>하늘빛 바탕 위 <em>흰 큰 판 + 푸른 큰 그림자</em>, 사이드바 버튼은 흰 알약</span></div>
       <div><b>진행</b><span>진행 막대·점수 링은 <em>파랑 → 하늘 → 라임</em></span></div>
-      <div><b>글꼴</b><span>나눔스퀘어라운드. 제목 800 · 라벨 700 · 본문 400</span></div>
+      <div><b>글꼴</b><span>제목 <em>카페24 써라운드</em> + 본문 나눔스퀘어라운드. 라벨 700 · 본문 400</span></div>
       <div><b>테마</b><span>라이트·다크(남색 밤하늘) 모두</span></div>
     </div>
   </details>
@@ -69,6 +69,7 @@ DIFF = """
       <div><b>버튼</b><span>주요 <em>하늘</em> · 보조 <em>분홍</em> · 외곽선 <em>노랑</em>, 모두 먹 글자</span></div>
       <div><b>강조</b><span>낱말 뒤 <em>분홍 상자</em>, 검은 이름표에 노랑 글자, 먹 표 머리, 빗금 진행 막대, 반짝이 별 둘</span></div>
       <div><b>모양</b><span><em>모든 상자 각진 네모</em>(점·라디오·스위치까지). 점수 링·로딩 원만 둥글게</span></div>
+      <div><b>글꼴</b><span>제목·큰 숫자 <em>검은고딕</em>(포스터·표어) + 본문 Noto Sans KR, 쪽 번호 Space Mono</span></div>
       <div><b>테마</b><span>라이트·다크 모두</span></div>
     </div>
   </details>
@@ -80,7 +81,7 @@ DIFF = """
       <div><b>강조</b><span><em>노랑 형광펜</em>, 쪽 번호 알약(옅은 파랑 면 + 파랑 테두리), 업체 색 A 파랑·B 초록·C 황토</span></div>
       <div><b>면</b><span>역할별 <em>빛 번짐 면</em>(파랑·청록·보라), 위에서 빛이 비치는 남색 띠, 흰·회색 구역 번갈아</span></div>
       <div><b>부품</b><span><em>아이콘 타일</em>(흰 반투명 둥근 네모, 고르면 파랑 채움), <em>4px 파랑 진행 밑줄</em> 탭, 보라→파랑 진행 막대</span></div>
-      <div><b>모서리·글꼴</b><span>입력 10 · 카드 20 · 큰 판 32 · 버튼 알약, <em>Pretendard GOV</em> 굵기 700</span></div>
+      <div><b>모서리·글꼴</b><span>입력 10 · 카드 20 · 큰 판 32 · 버튼 알약, 제목 <em>마루부리(명조)</em> + 본문 Pretendard GOV</span></div>
       <div><b>업무앱</b><span>남색 사이드바(현재 메뉴 파랑 왼쪽 띠), 진한 회색 테두리 입력칸(KRDS)</span></div>
     </div>
   </details>
@@ -304,7 +305,7 @@ def must(s, old, new, count=1):
 def main():
     s = SRC.read_text(encoding="utf-8")
     s = must(s, "<title>Lex6 디자인 스킬</title>", "<title>결 변주 시안</title>")
-    s = must(s, "Noto+Sans+KR:wght@400..700", "Noto+Sans+KR:wght@400..900&family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@400;700")
+    s = must(s, "Noto+Sans+KR:wght@400..700", "Noto+Sans+KR:wght@400..900&family=Black+Han+Sans&family=Space+Mono:wght@400;700")
     s = must(s, '<link rel="stylesheet" href="components.css">', '<link rel="stylesheet" href="components.css">\n<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">\n<link rel="stylesheet" href="variants.css">' + CSS)
     s, n = re.subn(r'Lex6 디자인 스킬 <small>[^<]*</small>', '결 · 공 · 포털 · 브루 · 심 <small>같은 화면을 다섯 디자인으로</small>', s)
     if n != 1:

@@ -1,4 +1,4 @@
-# Lex6 디자인 스킬 (v2.1)
+# Lex6 디자인 스킬 (v2.2)
 
 웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만들기 위한 개인 디자인 표준입니다.
 **결·공·포털·브루·심 다섯 디자인**을 같은 부품으로 담았고, 한 번 설치하면 다섯 디자인을 모두 씁니다.
@@ -76,6 +76,16 @@ git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6
 | **브루** | 시민 안내·홍보·모집 | 만화 패널: 크림 바탕, 분홍·하늘·노랑 띠 카드, 각진 네모, 창 제목 띠 | 시안 |
 | **심** | 심사·평가·신청 같은 행정 서비스 | 심사임당 계열: 남색 그라데이션 첫 화면, 흰 알약 버튼, 노랑 형광펜, 빛 번짐 면, 아이콘 타일 | 시안 |
 
+**디자인별 글꼴** — 제목은 디자인 성격을, 본문은 읽기 쉬운 고딕이 맡습니다. 모두 무료 글꼴(상업 이용 가능)입니다.
+
+| 디자인 | 제목 | 본문 |
+|---|---|---|
+| 결 | Pretendard | Pretendard |
+| 공 | G마켓 산스 | Noto Sans KR |
+| 포털 | 카페24 써라운드 | 나눔스퀘어라운드 |
+| 브루 | 검은고딕(Black Han Sans) | Noto Sans KR |
+| 심 | 마루부리(명조) | Pretendard GOV |
+
 **업무앱 화면**
 
 ![다섯 디자인의 업무앱 화면](docs/images/designs-webapp.png)
@@ -112,7 +122,7 @@ git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="design/tokens.css">
   <link rel="stylesheet" href="design/components.css">
-  <!-- 공·포털·브루를 쓸 때만: <link rel="stylesheet" href="design/variants.css"> -->
+  <!-- 공·포털·브루·심을 쓸 때만: <link rel="stylesheet" href="design/variants.css"> (공·브루는 Google Fonts Noto Sans KR·Black Han Sans도) -->
 </head>
 <body>
   <button class="btn btn-primary">요청 보내기</button>

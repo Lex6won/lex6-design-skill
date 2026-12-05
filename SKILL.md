@@ -3,7 +3,7 @@ name: lex6-design-skill
 description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 맞춘 개인 디자인 표준(웹·앱 공통). 디자인 다섯 가지 결(기본, 업무 도구·관리자)·공(공공 포털)·포털(서비스 포털)·브루(시민 안내·홍보)·심(심사·평가 행정 서비스)을 같은 부품으로 제공한다. 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)과 책자형 문서·카드뉴스(HTML)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. 토큰·컴포넌트·레이아웃 규칙과 의무 서명 워드마크 포함. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "Lex6 디자인", "결 디자인", "공 디자인", "포털 디자인", "브루 디자인", "심 디자인", "카드뉴스", "책자", "공공기관", "지자체". 발표 덱·영상은 대상이 아니다(deck-forge·hyperframes 소관).
 ---
 
-# Lex6 디자인 스킬 v2.1
+# Lex6 디자인 스킬 v2.2
 
 > 정본 파일: [tokens.css](tokens.css) · [components.css](components.css) · [components.js](components.js) · 시안: [preview.html](preview.html)
 > 제정 2026-11-21. 근거 분석은 [references/sources.md](references/sources.md).
@@ -66,7 +66,7 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 | `--line` / `--line-strong` | 파랑 기운 10% / 18% | 밝은 파랑 10% / 20% | 괘선 / 입력 테두리 |
 | `--success` `--warning` `--danger` | #46781d #b45309 #e11d48 | #6bb92d #fbbf24 #fb7185 | 상태(강조색과 별개). 통과는 포용 초록 계열 |
 
-- **글꼴**: Pretendard Variable(라틴은 Inter, 한글은 본고딕 계열). 설치가 안 된 곳은 Inter + Noto Sans KR. 코드·수치는 JetBrains Mono. 명조(`--font-serif`)는 편집형 제목 선택지이고, 기본값은 꺼져 있다.
+- **글꼴**: Pretendard Variable(라틴은 Inter, 한글은 본고딕 계열). 설치가 안 된 곳은 Inter + Noto Sans KR. 코드·수치는 JetBrains Mono. 디자인별 제목 글꼴은 core-rules·README의 '디자인별 글꼴' 표(v2.2: 공 G마켓 산스·포털 카페24 써라운드·브루 검은고딕·심 마루부리). 명조(`--font-serif`)는 편집형 제목 선택지이고, 기본값은 꺼져 있다.
 - **크기**: 12 · 15 · 17(본문) · 19 · 20 · 24 · 36 · 48 · 64. 768px 아래에서는 display 36, h1 32, h2 26.
 - **크기 단계(글자 크기 조절)**: `html[data-size="lg"|"xl"]`이면 글자·버튼·입력칸·칩·배지·체크박스가 함께 커진다(공공 누리집의 '글자 크기' 버튼). 버튼에 `data-ds-size="md|lg|xl"`을 달면 components.js가 바꾸고 기억한다. 부품은 크기 토큰만 쓴다.
 
@@ -233,6 +233,7 @@ T=~/.claude/skills/lex6-design-skill/tools
 
 ## 10. 변경 이력
 
+- v2.2 (2026-12-05) 디자인별 제목 글꼴. 사용자가 '자나깨나 입조심'(검은고딕 제목 + Noto 본문)을 보고 디자인마다 글꼴 차이를 원함 → 다섯 디자인 × 세 안 비교 페이지에서 고름: 결 Pretendard 유지, 공 G마켓 산스, 포털 카페24 써라운드, 브루 검은고딕(Black Han Sans, Space Grotesk 대신), 심 마루부리(명조). 본문 글꼴은 고딕 유지(브루 본문은 Noto Sans KR). 제목 글꼴은 .display·.h1~.h4·.stat-value·.app-title에만, `font-synthesis: none`으로 가짜 굵게 막음. 눈누·네이버 CDN 글꼴은 variants.css @font-face가 fonts/ 폴더를 먼저 찾는다.
 - v2.1 (2026-12-05) '심'을 다시 만들었다. 사용자 지적: 차별점이 안 보인다. simsaimdang 첫 화면(entry.html)까지 분석해 이 서비스만의 장치를 옮김 — 남색 그라데이션 첫 화면(#063a74→#083891→#0b50d0)과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜(#ffe27a), 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 보라→파랑 진행 막대, 쪽 번호 알약, 업체 색 A·B·C, 위에서 빛이 비치는 남색 띠.
 - v2.0 (2026-12-05) 이름을 Lex6 디자인 스킬로 바꾸고 GitHub 저장소·플러그인 배포를 시작했다. 다섯 번째 디자인 '심' 추가. 사용자 저장소 simsaimdang(심사임당)의 KRDS(범정부 UI/UX 디자인 시스템) 토큰을 분석해 정부 표준 문서형으로: 무채 회색 바탕, 남색 틀, KRDS 파랑 #256ef4 하나, 진한 회색 1px 테두리 입력, 3px 파랑 탭 밑줄, 모서리 10/20, Pretendard GOV, 굵기 700. 나란히 보기는 3열(휴대폰 5열).
 - v1.9.2 (2026-12-05) 적용 범위에 책자형 문서·카드뉴스(HTML)를 넣었다(사용자가 실제로 적용해 확인). 표준 부품만 쓴 예시 `examples/card-news.html`과 README 디자인 이미지 `docs/images/` 추가.
