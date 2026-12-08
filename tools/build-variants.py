@@ -37,14 +37,15 @@ DIFF = """
     </div>
   </details>
   <details class="card vx-diff" data-for="gong" open hidden>
-    <summary>공 <small>힘 있고 선명한 · 블루→바이올렛 그라데이션, 굵은 제목</small></summary>
+    <summary>공 <small>힘 있고 선명한 · 결과 같은 틀, 블루→바이올렛 색</small></summary>
     <div class="vx-grid">
       <div><b>글꼴</b><span>제목 <em>G마켓 산스</em> + 본문 <em>Noto Sans KR</em>, 제목 800</span></div>
       <div><b>바탕</b><span>푸른 바탕 위 흰 판, 랜딩 히어로는 <em>하늘 그라데이션</em></span></div>
-      <div><b>주요 버튼</b><span><em>로열 블루 → 바이올렛 그라데이션 알약</em>, 아주 큰 버튼엔 화살표</span></div>
-      <div><b>카드</b><span><em>흰 판 + 옅은 테두리 + 푸른 그림자</em> 한 가지. 색은 남색·하늘만, 상태색은 상태에만</span></div>
-      <div><b>아이콘</b><span>옅은 하늘 동그라미 한 가지. <em>모서리 점 대신 상태가 있을 때만 원 색으로</em></span></div>
-      <div><b>공공 느낌</b><span><em>남색 표 머리</em>, 남색 선택 알약, 왼쪽 색 띠 안내</span></div>
+      <div><b>틀</b><span>버튼·카드·입력·모서리·그림자는 <em>결과 같다</em>(v2.5). 다른 것은 색과 그 배치뿐</span></div>
+      <div><b>주요 버튼</b><span>결 모양 그대로, 색만 <em>로열 블루 → 바이올렛 그라데이션</em></span></div>
+      <div><b>카드</b><span>결과 같은 흰 판. 색은 남색·하늘만, 상태색은 상태에만</span></div>
+      <div><b>아이콘</b><span>결과 같은 네모 상자, 바탕을 <em>옅은 하늘·상태색 면</em>으로</span></div>
+      <div><b>공공 느낌</b><span><em>남색 표 머리</em>, 그라데이션 선택 표시</span></div>
       <div><b>테마</b><span>라이트·다크 모두</span></div>
     </div>
   </details>

@@ -16,11 +16,14 @@ html[data-style] :is(.display, .h1, .h2, .h3, .h4, .stat-value, .app-title) { fo
   src: url("fonts/GmarketSansBold.woff") format("woff"), url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff"); }
 
 /* ==========================================================================
-   공 — 힘 있고 선명한 블루→바이올렛
-   klocal 정책서랍·보안 게이트 포털(알약 버튼, 남색 표 머리, 왼쪽 색 띠 안내, 굵은 한글 제목)에
-   학습 앱 참고 이미지의 가벼움(밝은 사이드바, 하늘 그라데이션 히어로, 동그란 아이콘)을 더했다.
-   색은 공 팔레트(역할 토큰)만, 그것도 다른 디자인처럼 적게 쓴다: 흰 판·남색·하늘 + 상태색은 상태에만.
-   주요 버튼은 --accent-strong → --text-accent 그라데이션(두 끝 모두 흰 글자 6:1 이상), 글꼴은 제목 G마켓 산스(둥근 기하학, 지마켓 무료 글꼴) + 본문 Noto Sans KR(읽기 편한 굵기)
+   공 — 힘 있고 선명한 블루→바이올렛 (v2.5: 결과 같은 틀, 색과 색의 배치만 다르다)
+   v2.5(사용자 결정, 2026-12-08): 알약 버튼·동그란 아이콘·큰 모서리·푸른 그림자·굵은 800 라벨을 없애고
+   버튼·카드·입력·배지·아이콘·진행 막대의 모양과 크기·굵기는 결(tokens.css·components.css)을 그대로 쓴다.
+   공이 결과 다른 것은 색과 그 배치뿐이다:
+     주요 버튼·선택 표시·진행·점수 링·달력 선택 = 로열 블루 → 바이올렛 그라데이션(두 끝 흰 글자 7.0·5.6:1)
+     표 머리 = 남색 + 흰 글자 · 히어로 = 옅은 하늘→연보라 그라데이션 · 어두운 띠 = 남색→보라
+     바탕 = 푸른빛 도는 흰색 · 아이콘 상자 = 상태색 옅은 면
+   글꼴은 v2.2 결정대로 제목 G마켓 산스 + 본문 Noto Sans KR.
    ========================================================================== */
 html:root[data-style="gong"] {
   /* 공 팔레트: 결의 경기 색과 겹치지 않게 진하고 선명한 로열 블루 → 바이올렛(사용자 결정, 결의 '경기 색만' 규칙의 예외) */
@@ -42,9 +45,7 @@ html:root[data-style="gong"] {
   --warning: #9a4a00; --warning-soft: #fff0dc;
   --danger: #c4122f;  --danger-soft: #ffe6ea;
   --focus-ring: 0 0 0 3px rgba(47, 91, 234, 0.35);
-  --shadow-sm: 0 6px 18px rgba(36, 72, 232, 0.08); --shadow-md: 0 12px 30px rgba(36, 72, 232, 0.14); --shadow-lg: 0 18px 45px rgba(36, 72, 232, 0.18);
-  --btn-highlight: none; --control-off: #c6cbec;
-  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 26px; --r-2xl: 28px;
+  --control-off: #c6cbec;   /* 모서리·그림자·버튼 광택은 결 값을 그대로 쓴다(v2.5) */
   --font-sans: "Noto Sans KR", "Pretendard Variable", Pretendard, system-ui, sans-serif; /* 화면에서 오래 읽어도 편한 고딕 */
   --font-display: "Gong Gmarket", "Noto Sans KR", "Pretendard Variable", Pretendard, system-ui, sans-serif;
   --fw-display: 800; --fw-semibold: 700;
@@ -89,68 +90,38 @@ html:root[data-style="gong"][data-theme="dark"] {
 }
 [data-style="gong"] :is(.display, .h1, .h2) { font-weight: 800; letter-spacing: -0.02em; }
 [data-style="gong"] :is(.h3, .h4, .app-title, .card h3) { font-weight: 700; }
-[data-style="gong"] .label { font-weight: 700; }
-/* 카드: 흰 판 + 옅은 테두리 + 푸른 그림자 */
-[data-style="gong"] :is(.card, .result-card, .form-card, .list-card, .month, .file-item, .cal-card) { box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
-[data-style="gong"] .card--interactive:hover { box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-md); transform: translateY(-2px); }
-[data-style="gong"] :is(.site, .shell) { box-shadow: inset 0 0 0 1px var(--line), var(--shadow-md); }
-/* 카드는 흰 판 + 옅은 테두리 + 푸른 그림자 한 가지로(다른 디자인처럼 색을 늘리지 않는다) */
-html[data-style="gong"] .features { gap: 14px; padding: 14px; }
-html[data-style="gong"] .feature { border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
-/* 버튼: 알약 + 굵게. 주요 버튼은 공정 파랑 → 혁신 하늘 그라데이션, 아주 큰 주요 버튼은 화살표 */
-[data-style="gong"] .btn { border-radius: 999px; font-weight: 800; padding-inline: 20px; }
-[data-style="gong"] .btn-sm { padding-inline: 14px; }
+/* 모양은 결 그대로 — 아래는 색과 색의 배치만 바꾼다 */
+/* 버튼: 주요 버튼만 그라데이션, 나머지는 결과 같다 */
 [data-style="gong"] .btn-primary { background: var(--gong-cta); }
 [data-style="gong"] .btn-primary:hover { background: var(--gong-cta); filter: brightness(1.1); }
-[data-style="gong"] .btn-xl { padding-inline: 34px; font-weight: 800; }
-[data-style="gong"] .btn-xl.btn-primary { box-shadow: var(--shadow-md); }
-[data-style="gong"] .btn-xl.btn-primary::after { content: "→"; font-size: 20px; line-height: 1; transition: transform var(--dur) var(--ease); }
-[data-style="gong"] .btn-xl.btn-primary:hover::after { transform: translateX(3px); }
-[data-style="gong"] .btn-secondary { background: var(--surface); color: var(--text-accent); box-shadow: inset 0 0 0 1px var(--line-strong); }
-[data-style="gong"] .btn-xl.btn-secondary { box-shadow: inset 0 0 0 1.5px var(--line-strong), var(--shadow-sm); }
-[data-style="gong"] .btn-secondary:hover { background: var(--accent-soft); }
 [data-style="gong"] .btn-outline, [data-style="gong"] .btn-ghost { color: var(--text-accent); }
-/* 배지·칩·태그: 옅은 파랑 알약, 굵은 글자 */
-[data-style="gong"] .badge { border-radius: 999px; height: 24px; padding-inline: 10px; font-weight: 800; }
+/* 배지·칩·태그: 결과 같은 모양, 옅은 파랑 면 */
 [data-style="gong"] .badge:not([class*="badge--"]) { background: var(--accent-soft); color: var(--accent-soft-fg); }
-[data-style="gong"] .chip { background: var(--surface); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); font-weight: 800; }
-[data-style="gong"] .chip:hover { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-1); }
-[data-style="gong"] .chip[aria-pressed="true"], [data-style="gong"] .chip.is-active { background: var(--gong-active); color: var(--gong-active-fg); box-shadow: none; }
+[data-style="gong"] .chip[aria-pressed="true"], [data-style="gong"] .chip.is-active { background: var(--gong-active); color: var(--gong-active-fg); }
 [data-style="gong"] .chip[aria-pressed="true"] .count { color: var(--gong-active-fg); }
-[data-style="gong"] .tag { border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-fg); font-weight: 700; }
-/* 선택 알약은 남색 판에 흰 글자 */
-[data-style="gong"] .segmented button { font-weight: 700; }
-[data-style="gong"] .segmented > .seg-ind { background: var(--accent-strong); box-shadow: var(--shadow-sm); }
+[data-style="gong"] .tag { background: var(--accent-soft); color: var(--accent-soft-fg); }
+/* 선택 표시: 그라데이션 판 + 흰 글자 */
 [data-style="gong"] .segmented button[aria-selected="true"] { color: var(--text-on-accent); }
-[data-style="gong"] .tabs button { font-weight: 700; }
-[data-style="gong"] .tabs > .seg-ind { height: 3px; background: var(--accent-strong); }
 html[data-style="gong"] .band-inverse .tabs > .seg-ind { background: var(--text-inverse); }
-/* 안내 상자: 결과 같은 원칙 — 바탕은 옅은 무채색 한 가지, 아이콘만 의미색, 실패만 옅은 빨강 바탕(2026-12-05 사용자 지적: 색이 많고 산만) */
-[data-style="gong"] .alert { border-radius: var(--r-md); }
-/* 표: 남색 머리 + 흰 굵은 글자(전자정부 표 느낌) */
-[data-style="gong"] .table th { background: var(--gong-th); color: var(--gong-th-fg); font-weight: 800; border-bottom: 0; }
+/* 표: 남색 머리 + 흰 글자(전자정부 표 느낌) */
+[data-style="gong"] .table th { background: var(--gong-th); color: var(--gong-th-fg); border-bottom: 0; }
 [data-style="gong"] .table th[aria-sort] button::after { color: var(--gong-th-fg); opacity: 0.6; }
-[data-style="gong"] .table-wrap { border-radius: var(--r-md); }
-[data-style="gong"] .search { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
-/* 아이콘: 동그란 색 원. 모서리 점 대신 원의 색으로 상태를 보인다 */
-[data-style="gong"] .icon-box { border-radius: 50%; background: var(--accent-soft); color: var(--accent-soft-fg); box-shadow: none; }
+/* 아이콘 상자: 결과 같은 모양, 상태를 옅은 면 색으로 */
+[data-style="gong"] .icon-box { background: var(--accent-soft); color: var(--accent-soft-fg); box-shadow: none; }
 [data-style="gong"] .icon-box[data-status]::after { display: none; }
 [data-style="gong"] .icon-box[data-status="danger"] { background: var(--danger-soft); color: var(--danger); }
 [data-style="gong"] .icon-box[data-status="warning"] { background: var(--warning-soft); color: var(--warning); }
 [data-style="gong"] .icon-box[data-status="success"] { background: var(--success-soft); color: var(--success); }
 [data-style="gong"] .icon-box[data-status="active"] { background: var(--surface-muted); color: var(--accent-strong); }
-/* 진행·단계·쪽 번호 */
-[data-style="gong"] .progress { height: 8px; border-radius: 999px; }
-[data-style="gong"] .progress > i { border-radius: 999px; background: var(--gong-cta); }
-[data-style="gong"] .wizard li::before { height: 6px; border-radius: 999px; }
-[data-style="gong"] .pagination button { border-radius: 999px; }
-[data-style="gong"] .pagination button[aria-current="page"] { background: var(--accent-strong); color: var(--text-on-accent); box-shadow: none; }
-[data-style="gong"] .stat-value { color: var(--accent-strong); font-weight: 800; }
+/* 쪽 번호·수치 */
+[data-style="gong"] .pagination button[aria-current="page"] { color: var(--text-on-accent); box-shadow: none; }
+[data-style="gong"] .stat-value { color: var(--accent-strong); }
 html[data-style="gong"][data-theme="dark"] .stat-value { color: var(--text-accent); }
 @media (prefers-color-scheme: dark) { html[data-style="gong"]:not([data-theme="light"]) .stat-value { color: var(--text-accent); } }
 
 /* 그라데이션: 선택 표시·진행·점수 링·그래프 강조 막대·띠 (결과 같은 단색 하늘을 쓰지 않는다) */
 [data-style="gong"] .segmented > .seg-ind, [data-style="gong"] .tabs > .seg-ind, [data-style="gong"] .pagination button[aria-current="page"] { background: var(--gong-grad); }
+[data-style="gong"] .progress > i { background: var(--gong-cta); }
 [data-style="gong"] .switch input:checked, [data-style="gong"] :is(.check, .radio) input:checked, [data-style="gong"] .check input:indeterminate { background: var(--gong-grad); }
 [data-style="gong"] .ring::before { background: conic-gradient(var(--gong-ring-a) 0%, var(--gong-ring-b) calc(var(--p) * 1%), var(--surface-muted) 0); }
 [data-style="gong"] :is(.cal-day.is-selected, .cal-day.range-start, .cal-day.range-end), [data-style="gong"] .month-cell.is-today .d { background: var(--gong-grad); }
@@ -160,22 +131,18 @@ html[data-style="gong"] .band-inverse { background: linear-gradient(120deg, #1b1
 html[data-style="gong"] .media-card:first-child .tile { background: linear-gradient(135deg, #1b1f6b 0%, #2d1b80 100%) !important; }
 html[data-style="gong"] .stat-value { background: var(--gong-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* 시안 화면 조각 — 그라데이션 히어로, 밝은 사이드바 */
+/* 시안 화면 조각 — 색 배치: 그라데이션 히어로, 밝은 사이드바, 그라데이션 요약 카드 */
 html[data-style="gong"] .hero { background: var(--gong-hero); }
 html[data-style="gong"] .two-tone > .tone-accent { color: var(--accent-strong); }
-html[data-style="gong"] .result-card { border-radius: var(--r-xl); }
 [data-style="gong"] .sidebar { background: var(--gong-side); border-right-color: var(--line); color: var(--gong-side-fg); }
 [data-style="gong"] .sidebar .side-label { color: var(--gong-side-2); }
-[data-style="gong"] .sidebar .side-nav a { color: var(--gong-side-fg); font-weight: 700; border-radius: var(--r-md); }
+[data-style="gong"] .sidebar .side-nav a { color: var(--gong-side-fg); }
 [data-style="gong"] .sidebar .side-nav a:hover { background: var(--surface-muted); }
 [data-style="gong"] .sidebar .side-nav a[aria-current="page"] { background: var(--gong-active); color: var(--gong-active-fg); }
 [data-style="gong"] .sidebar .side-nav a[aria-current="page"] .count { color: var(--gong-active-fg); }
-[data-style="gong"] .sidebar .user { background: var(--accent-soft); border-radius: var(--r-lg); }
-[data-style="gong"] .hero-card { border-radius: var(--r-xl); background: var(--gong-cta); }
-[data-style="gong"] .media-card .tile { border-radius: var(--r-lg); }
-[data-style="gong"] .finding { border-radius: var(--r-md); }
-[data-style="gong"] .app-search { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
-[data-style="gong"] .tabbar a[aria-current="page"] { color: var(--text-accent); font-weight: 800; }
+[data-style="gong"] .sidebar .user { background: var(--accent-soft); }
+[data-style="gong"] .hero-card { background: var(--gong-cta); }
+[data-style="gong"] .tabbar a[aria-current="page"] { color: var(--text-accent); }
 
 
 /* ==========================================================================
@@ -968,7 +935,9 @@ html[data-style="sim"] .stats-wrap .stat-cell { box-shadow: inset 1px 0 0 rgba(2
 [data-style="sim"] .sidebar .side-nav a { color: #ffffff; font-weight: 700; border-radius: var(--r-md); }
 [data-style="sim"] .sidebar .side-nav a :is(.icon, .count) { color: var(--sim-on-dark-2); }
 [data-style="sim"] .sidebar .side-nav a:hover { background: rgba(255, 255, 255, 0.08); }
-[data-style="sim"] .sidebar .side-nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.16); color: #ffffff; box-shadow: inset 3px 0 0 #256ef4; }
+/* 현재 항목: 형광펜 노랑 면 + 남색 글자(15:1). 남색 사이드바에서 한눈에 보이게(v2.5 사용자 요청) */
+[data-style="sim"] .sidebar .side-nav a[aria-current="page"] { background: var(--sim-marker); color: #031f3f; box-shadow: none; font-weight: 700; }
+[data-style="sim"] .sidebar .side-nav a[aria-current="page"] :is(.count, .icon) { color: #031f3f; }
 [data-style="sim"] .sidebar .btn-primary { background: #256ef4; color: #ffffff; }
 [data-style="sim"] .sidebar .icon-box { background: rgba(255, 255, 255, 0.1); color: #ffffff; box-shadow: none; }
 [data-style="sim"] .sidebar .user { background: rgba(255, 255, 255, 0.08); border-radius: var(--r-md); color: #ffffff; }

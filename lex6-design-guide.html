@@ -54,7 +54,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 ## 디자인 고르기
 - 디자인마다 정해진 용도는 없다. 사용자가 고른 디자인을 어떤 화면에나 쓰고, 고르지 않았으면 결을 쓴다.
 - **결(기본)**: 차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕도 원색 `--accent-strong`(#0084bb, 글자 굵게)이고, 링크 같은 작은 강조 글자만 `--text-accent`(#0077a8).
-- **공**: 힘 있고 선명한 느낌. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리, 밝은 사이드바.
+- **공**: 힘 있고 선명한 느낌. 버튼·카드·모서리·그림자는 결과 같은 틀이고 색과 색 배치만 다르다: 주요 버튼·선택·진행은 로열 블루→바이올렛 그라데이션, 남색 표 머리, 하늘→연보라 히어로, 밝은 사이드바. 알약 버튼·동그란 아이콘을 쓰지 않는다.
 - **동**: 둥글고 부드러우면서 믿음직한 느낌. 하늘빛 바탕 위 흰 큰 판, 주요 버튼·사이드바·띠는 밝은 파랑(#1673e0) + 흰 글자, 테두리·안쪽 면은 하늘 계열, 현재·선택은 밝은 라임 하나, 진행 막대는 파랑→하늘→라임. 글꼴 나눔스퀘어라운드.
 - **브루**: 눈에 띄고 재미있는 느낌. 노랑 팝 메뉴판형 네오브루탈리즘. **메인 노랑, 서브 녹색.** 복숭아빛 크림 바탕(첫 화면·사이드바 포함), 아이보리 종이 카드 위 색 띠(노랑·녹색·분홍 차례), 2.5px 먹선과 딱딱한 그림자, 둥근 모서리(조작 8 · 카드 12 · 큰 판 16, 칩·배지는 알약). 노랑 = 주요 버튼·선택·창 제목 띠·낱말 강조 상자·띠 구역·모바일 탭바, 녹색(#3ccf6e 하나) = 보조 버튼·체크·스위치·끝난 단계·수치 줄, 분홍 = 지금 단계·쪽 번호·진행 막대에만. 녹색은 큰 면에 쓰지 않는다(단의 청록과 구별). 아이콘 버튼은 동그란 ⊕, 이름표는 검정 알약에 노랑 글자. 색 면 위 글자는 모두 먹색.
 - **심**: 격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.
@@ -1035,11 +1035,14 @@ html[data-style] :is(.display, .h1, .h2, .h3, .h4, .stat-value, .app-title) { fo
   src: url("fonts/GmarketSansBold.woff") format("woff"), url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff"); }
 
 /* ==========================================================================
-   공 — 힘 있고 선명한 블루→바이올렛
-   klocal 정책서랍·보안 게이트 포털(알약 버튼, 남색 표 머리, 왼쪽 색 띠 안내, 굵은 한글 제목)에
-   학습 앱 참고 이미지의 가벼움(밝은 사이드바, 하늘 그라데이션 히어로, 동그란 아이콘)을 더했다.
-   색은 공 팔레트(역할 토큰)만, 그것도 다른 디자인처럼 적게 쓴다: 흰 판·남색·하늘 + 상태색은 상태에만.
-   주요 버튼은 --accent-strong → --text-accent 그라데이션(두 끝 모두 흰 글자 6:1 이상), 글꼴은 제목 G마켓 산스(둥근 기하학, 지마켓 무료 글꼴) + 본문 Noto Sans KR(읽기 편한 굵기)
+   공 — 힘 있고 선명한 블루→바이올렛 (v2.5: 결과 같은 틀, 색과 색의 배치만 다르다)
+   v2.5(사용자 결정, 2026-12-08): 알약 버튼·동그란 아이콘·큰 모서리·푸른 그림자·굵은 800 라벨을 없애고
+   버튼·카드·입력·배지·아이콘·진행 막대의 모양과 크기·굵기는 결(tokens.css·components.css)을 그대로 쓴다.
+   공이 결과 다른 것은 색과 그 배치뿐이다:
+     주요 버튼·선택 표시·진행·점수 링·달력 선택 = 로열 블루 → 바이올렛 그라데이션(두 끝 흰 글자 7.0·5.6:1)
+     표 머리 = 남색 + 흰 글자 · 히어로 = 옅은 하늘→연보라 그라데이션 · 어두운 띠 = 남색→보라
+     바탕 = 푸른빛 도는 흰색 · 아이콘 상자 = 상태색 옅은 면
+   글꼴은 v2.2 결정대로 제목 G마켓 산스 + 본문 Noto Sans KR.
    ========================================================================== */
 html:root[data-style="gong"] {
   /* 공 팔레트: 결의 경기 색과 겹치지 않게 진하고 선명한 로열 블루 → 바이올렛(사용자 결정, 결의 '경기 색만' 규칙의 예외) */
@@ -1061,9 +1064,7 @@ html:root[data-style="gong"] {
   --warning: #9a4a00; --warning-soft: #fff0dc;
   --danger: #c4122f;  --danger-soft: #ffe6ea;
   --focus-ring: 0 0 0 3px rgba(47, 91, 234, 0.35);
-  --shadow-sm: 0 6px 18px rgba(36, 72, 232, 0.08); --shadow-md: 0 12px 30px rgba(36, 72, 232, 0.14); --shadow-lg: 0 18px 45px rgba(36, 72, 232, 0.18);
-  --btn-highlight: none; --control-off: #c6cbec;
-  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 26px; --r-2xl: 28px;
+  --control-off: #c6cbec;   /* 모서리·그림자·버튼 광택은 결 값을 그대로 쓴다(v2.5) */
   --font-sans: "Noto Sans KR", "Pretendard Variable", Pretendard, system-ui, sans-serif; /* 화면에서 오래 읽어도 편한 고딕 */
   --font-display: "Gong Gmarket", "Noto Sans KR", "Pretendard Variable", Pretendard, system-ui, sans-serif;
   --fw-display: 800; --fw-semibold: 700;
@@ -1108,68 +1109,38 @@ html:root[data-style="gong"][data-theme="dark"] {
 }
 [data-style="gong"] :is(.display, .h1, .h2) { font-weight: 800; letter-spacing: -0.02em; }
 [data-style="gong"] :is(.h3, .h4, .app-title, .card h3) { font-weight: 700; }
-[data-style="gong"] .label { font-weight: 700; }
-/* 카드: 흰 판 + 옅은 테두리 + 푸른 그림자 */
-[data-style="gong"] :is(.card, .result-card, .form-card, .list-card, .month, .file-item, .cal-card) { box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
-[data-style="gong"] .card--interactive:hover { box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-md); transform: translateY(-2px); }
-[data-style="gong"] :is(.site, .shell) { box-shadow: inset 0 0 0 1px var(--line), var(--shadow-md); }
-/* 카드는 흰 판 + 옅은 테두리 + 푸른 그림자 한 가지로(다른 디자인처럼 색을 늘리지 않는다) */
-html[data-style="gong"] .features { gap: 14px; padding: 14px; }
-html[data-style="gong"] .feature { border-radius: var(--r-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
-/* 버튼: 알약 + 굵게. 주요 버튼은 공정 파랑 → 혁신 하늘 그라데이션, 아주 큰 주요 버튼은 화살표 */
-[data-style="gong"] .btn { border-radius: 999px; font-weight: 800; padding-inline: 20px; }
-[data-style="gong"] .btn-sm { padding-inline: 14px; }
+/* 모양은 결 그대로 — 아래는 색과 색의 배치만 바꾼다 */
+/* 버튼: 주요 버튼만 그라데이션, 나머지는 결과 같다 */
 [data-style="gong"] .btn-primary { background: var(--gong-cta); }
 [data-style="gong"] .btn-primary:hover { background: var(--gong-cta); filter: brightness(1.1); }
-[data-style="gong"] .btn-xl { padding-inline: 34px; font-weight: 800; }
-[data-style="gong"] .btn-xl.btn-primary { box-shadow: var(--shadow-md); }
-[data-style="gong"] .btn-xl.btn-primary::after { content: "→"; font-size: 20px; line-height: 1; transition: transform var(--dur) var(--ease); }
-[data-style="gong"] .btn-xl.btn-primary:hover::after { transform: translateX(3px); }
-[data-style="gong"] .btn-secondary { background: var(--surface); color: var(--text-accent); box-shadow: inset 0 0 0 1px var(--line-strong); }
-[data-style="gong"] .btn-xl.btn-secondary { box-shadow: inset 0 0 0 1.5px var(--line-strong), var(--shadow-sm); }
-[data-style="gong"] .btn-secondary:hover { background: var(--accent-soft); }
 [data-style="gong"] .btn-outline, [data-style="gong"] .btn-ghost { color: var(--text-accent); }
-/* 배지·칩·태그: 옅은 파랑 알약, 굵은 글자 */
-[data-style="gong"] .badge { border-radius: 999px; height: 24px; padding-inline: 10px; font-weight: 800; }
+/* 배지·칩·태그: 결과 같은 모양, 옅은 파랑 면 */
 [data-style="gong"] .badge:not([class*="badge--"]) { background: var(--accent-soft); color: var(--accent-soft-fg); }
-[data-style="gong"] .chip { background: var(--surface); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); font-weight: 800; }
-[data-style="gong"] .chip:hover { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-1); }
-[data-style="gong"] .chip[aria-pressed="true"], [data-style="gong"] .chip.is-active { background: var(--gong-active); color: var(--gong-active-fg); box-shadow: none; }
+[data-style="gong"] .chip[aria-pressed="true"], [data-style="gong"] .chip.is-active { background: var(--gong-active); color: var(--gong-active-fg); }
 [data-style="gong"] .chip[aria-pressed="true"] .count { color: var(--gong-active-fg); }
-[data-style="gong"] .tag { border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-fg); font-weight: 700; }
-/* 선택 알약은 남색 판에 흰 글자 */
-[data-style="gong"] .segmented button { font-weight: 700; }
-[data-style="gong"] .segmented > .seg-ind { background: var(--accent-strong); box-shadow: var(--shadow-sm); }
+[data-style="gong"] .tag { background: var(--accent-soft); color: var(--accent-soft-fg); }
+/* 선택 표시: 그라데이션 판 + 흰 글자 */
 [data-style="gong"] .segmented button[aria-selected="true"] { color: var(--text-on-accent); }
-[data-style="gong"] .tabs button { font-weight: 700; }
-[data-style="gong"] .tabs > .seg-ind { height: 3px; background: var(--accent-strong); }
 html[data-style="gong"] .band-inverse .tabs > .seg-ind { background: var(--text-inverse); }
-/* 안내 상자: 결과 같은 원칙 — 바탕은 옅은 무채색 한 가지, 아이콘만 의미색, 실패만 옅은 빨강 바탕(2026-12-05 사용자 지적: 색이 많고 산만) */
-[data-style="gong"] .alert { border-radius: var(--r-md); }
-/* 표: 남색 머리 + 흰 굵은 글자(전자정부 표 느낌) */
-[data-style="gong"] .table th { background: var(--gong-th); color: var(--gong-th-fg); font-weight: 800; border-bottom: 0; }
+/* 표: 남색 머리 + 흰 글자(전자정부 표 느낌) */
+[data-style="gong"] .table th { background: var(--gong-th); color: var(--gong-th-fg); border-bottom: 0; }
 [data-style="gong"] .table th[aria-sort] button::after { color: var(--gong-th-fg); opacity: 0.6; }
-[data-style="gong"] .table-wrap { border-radius: var(--r-md); }
-[data-style="gong"] .search { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
-/* 아이콘: 동그란 색 원. 모서리 점 대신 원의 색으로 상태를 보인다 */
-[data-style="gong"] .icon-box { border-radius: 50%; background: var(--accent-soft); color: var(--accent-soft-fg); box-shadow: none; }
+/* 아이콘 상자: 결과 같은 모양, 상태를 옅은 면 색으로 */
+[data-style="gong"] .icon-box { background: var(--accent-soft); color: var(--accent-soft-fg); box-shadow: none; }
 [data-style="gong"] .icon-box[data-status]::after { display: none; }
 [data-style="gong"] .icon-box[data-status="danger"] { background: var(--danger-soft); color: var(--danger); }
 [data-style="gong"] .icon-box[data-status="warning"] { background: var(--warning-soft); color: var(--warning); }
 [data-style="gong"] .icon-box[data-status="success"] { background: var(--success-soft); color: var(--success); }
 [data-style="gong"] .icon-box[data-status="active"] { background: var(--surface-muted); color: var(--accent-strong); }
-/* 진행·단계·쪽 번호 */
-[data-style="gong"] .progress { height: 8px; border-radius: 999px; }
-[data-style="gong"] .progress > i { border-radius: 999px; background: var(--gong-cta); }
-[data-style="gong"] .wizard li::before { height: 6px; border-radius: 999px; }
-[data-style="gong"] .pagination button { border-radius: 999px; }
-[data-style="gong"] .pagination button[aria-current="page"] { background: var(--accent-strong); color: var(--text-on-accent); box-shadow: none; }
-[data-style="gong"] .stat-value { color: var(--accent-strong); font-weight: 800; }
+/* 쪽 번호·수치 */
+[data-style="gong"] .pagination button[aria-current="page"] { color: var(--text-on-accent); box-shadow: none; }
+[data-style="gong"] .stat-value { color: var(--accent-strong); }
 html[data-style="gong"][data-theme="dark"] .stat-value { color: var(--text-accent); }
 @media (prefers-color-scheme: dark) { html[data-style="gong"]:not([data-theme="light"]) .stat-value { color: var(--text-accent); } }
 
 /* 그라데이션: 선택 표시·진행·점수 링·그래프 강조 막대·띠 (결과 같은 단색 하늘을 쓰지 않는다) */
 [data-style="gong"] .segmented > .seg-ind, [data-style="gong"] .tabs > .seg-ind, [data-style="gong"] .pagination button[aria-current="page"] { background: var(--gong-grad); }
+[data-style="gong"] .progress > i { background: var(--gong-cta); }
 [data-style="gong"] .switch input:checked, [data-style="gong"] :is(.check, .radio) input:checked, [data-style="gong"] .check input:indeterminate { background: var(--gong-grad); }
 [data-style="gong"] .ring::before { background: conic-gradient(var(--gong-ring-a) 0%, var(--gong-ring-b) calc(var(--p) * 1%), var(--surface-muted) 0); }
 [data-style="gong"] :is(.cal-day.is-selected, .cal-day.range-start, .cal-day.range-end), [data-style="gong"] .month-cell.is-today .d { background: var(--gong-grad); }
@@ -1179,22 +1150,18 @@ html[data-style="gong"] .band-inverse { background: linear-gradient(120deg, #1b1
 html[data-style="gong"] .media-card:first-child .tile { background: linear-gradient(135deg, #1b1f6b 0%, #2d1b80 100%) !important; }
 html[data-style="gong"] .stat-value { background: var(--gong-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* 시안 화면 조각 — 그라데이션 히어로, 밝은 사이드바 */
+/* 시안 화면 조각 — 색 배치: 그라데이션 히어로, 밝은 사이드바, 그라데이션 요약 카드 */
 html[data-style="gong"] .hero { background: var(--gong-hero); }
 html[data-style="gong"] .two-tone > .tone-accent { color: var(--accent-strong); }
-html[data-style="gong"] .result-card { border-radius: var(--r-xl); }
 [data-style="gong"] .sidebar { background: var(--gong-side); border-right-color: var(--line); color: var(--gong-side-fg); }
 [data-style="gong"] .sidebar .side-label { color: var(--gong-side-2); }
-[data-style="gong"] .sidebar .side-nav a { color: var(--gong-side-fg); font-weight: 700; border-radius: var(--r-md); }
+[data-style="gong"] .sidebar .side-nav a { color: var(--gong-side-fg); }
 [data-style="gong"] .sidebar .side-nav a:hover { background: var(--surface-muted); }
 [data-style="gong"] .sidebar .side-nav a[aria-current="page"] { background: var(--gong-active); color: var(--gong-active-fg); }
 [data-style="gong"] .sidebar .side-nav a[aria-current="page"] .count { color: var(--gong-active-fg); }
-[data-style="gong"] .sidebar .user { background: var(--accent-soft); border-radius: var(--r-lg); }
-[data-style="gong"] .hero-card { border-radius: var(--r-xl); background: var(--gong-cta); }
-[data-style="gong"] .media-card .tile { border-radius: var(--r-lg); }
-[data-style="gong"] .finding { border-radius: var(--r-md); }
-[data-style="gong"] .app-search { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); }
-[data-style="gong"] .tabbar a[aria-current="page"] { color: var(--text-accent); font-weight: 800; }
+[data-style="gong"] .sidebar .user { background: var(--accent-soft); }
+[data-style="gong"] .hero-card { background: var(--gong-cta); }
+[data-style="gong"] .tabbar a[aria-current="page"] { color: var(--text-accent); }
 
 
 /* ==========================================================================
@@ -1987,7 +1954,9 @@ html[data-style="sim"] .stats-wrap .stat-cell { box-shadow: inset 1px 0 0 rgba(2
 [data-style="sim"] .sidebar .side-nav a { color: #ffffff; font-weight: 700; border-radius: var(--r-md); }
 [data-style="sim"] .sidebar .side-nav a :is(.icon, .count) { color: var(--sim-on-dark-2); }
 [data-style="sim"] .sidebar .side-nav a:hover { background: rgba(255, 255, 255, 0.08); }
-[data-style="sim"] .sidebar .side-nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.16); color: #ffffff; box-shadow: inset 3px 0 0 #256ef4; }
+/* 현재 항목: 형광펜 노랑 면 + 남색 글자(15:1). 남색 사이드바에서 한눈에 보이게(v2.5 사용자 요청) */
+[data-style="sim"] .sidebar .side-nav a[aria-current="page"] { background: var(--sim-marker); color: #031f3f; box-shadow: none; font-weight: 700; }
+[data-style="sim"] .sidebar .side-nav a[aria-current="page"] :is(.count, .icon) { color: #031f3f; }
 [data-style="sim"] .sidebar .btn-primary { background: #256ef4; color: #ffffff; }
 [data-style="sim"] .sidebar .icon-box { background: rgba(255, 255, 255, 0.1); color: #ffffff; box-shadow: none; }
 [data-style="sim"] .sidebar .user { background: rgba(255, 255, 255, 0.08); border-radius: var(--r-md); color: #ffffff; }
@@ -2775,14 +2744,15 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
     </div>
   </details>
   <details class="card vx-diff" data-for="gong" open hidden>
-    <summary>공 <small>힘 있고 선명한 · 블루→바이올렛 그라데이션, 굵은 제목</small></summary>
+    <summary>공 <small>힘 있고 선명한 · 결과 같은 틀, 블루→바이올렛 색</small></summary>
     <div class="vx-grid">
       <div><b>글꼴</b><span>제목 <em>G마켓 산스</em> + 본문 <em>Noto Sans KR</em>, 제목 800</span></div>
       <div><b>바탕</b><span>푸른 바탕 위 흰 판, 랜딩 히어로는 <em>하늘 그라데이션</em></span></div>
-      <div><b>주요 버튼</b><span><em>로열 블루 → 바이올렛 그라데이션 알약</em>, 아주 큰 버튼엔 화살표</span></div>
-      <div><b>카드</b><span><em>흰 판 + 옅은 테두리 + 푸른 그림자</em> 한 가지. 색은 남색·하늘만, 상태색은 상태에만</span></div>
-      <div><b>아이콘</b><span>옅은 하늘 동그라미 한 가지. <em>모서리 점 대신 상태가 있을 때만 원 색으로</em></span></div>
-      <div><b>공공 느낌</b><span><em>남색 표 머리</em>, 남색 선택 알약, 왼쪽 색 띠 안내</span></div>
+      <div><b>틀</b><span>버튼·카드·입력·모서리·그림자는 <em>결과 같다</em>(v2.5). 다른 것은 색과 그 배치뿐</span></div>
+      <div><b>주요 버튼</b><span>결 모양 그대로, 색만 <em>로열 블루 → 바이올렛 그라데이션</em></span></div>
+      <div><b>카드</b><span>결과 같은 흰 판. 색은 남색·하늘만, 상태색은 상태에만</span></div>
+      <div><b>아이콘</b><span>결과 같은 네모 상자, 바탕을 <em>옅은 하늘·상태색 면</em>으로</span></div>
+      <div><b>공공 느낌</b><span><em>남색 표 머리</em>, 그라데이션 선택 표시</span></div>
       <div><b>테마</b><span>라이트·다크 모두</span></div>
     </div>
   </details>
@@ -2880,7 +2850,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
       <p class="g-lead">부품 이름과 마크업은 같고 겉모양만 다릅니다. 버튼을 누르면 이 파일 전체가 그 디자인으로 바뀝니다. 여섯 디자인을 한 번에 보려면 위쪽 화면에서 '여섯 디자인 나란히'를 고릅니다.</p>
       <div class="g-cards4">
         <div class="card"><span class="badge badge--success"><i class="dot"></i>표준</span><h3 class="h4">결</h3><p>차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘 원색 하나, 1px 괘선.</p><p><code>&lt;html&gt;</code> 그대로</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gyeol">결로 보기</button></div>
-        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">공</h3><p>힘 있고 선명한 느낌. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리.</p><p><code>data-style="gong"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gong">공으로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">공</h3><p>힘 있고 선명한 느낌. 결과 같은 틀에 색만 다르다. 로열 블루→바이올렛 그라데이션 주요 버튼, 흰 판 카드, 남색 표 머리.</p><p><code>data-style="gong"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gong">공으로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">동</h3><p>둥글고 친근하면서 믿음직한 느낌. 흰 큰 판, 밝은 파랑 주요 버튼·사이드바, 하늘 계열 면, 라임 선택, 나눔스퀘어라운드.</p><p><code>data-style="dong"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="dong">동으로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">브루</h3><p>눈에 띄고 재미있는 느낌. 노랑 팝 메뉴판: 크림 바탕, 노랑 주요 버튼·창 띠·강조 상자, 녹색 보조 버튼, 굵은 먹선과 딱딱한 그림자, 둥근 모서리, 동그란 ⊕ 버튼.</p><p><code>data-style="bru"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="bru">브루로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">심</h3><p>격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.</p><p><code>data-style="sim"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="sim">심으로 보기</button></div>
@@ -3080,7 +3050,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 <h3>파일과 불러오는 순서</h3>
 <ul><li><code>tokens.css</code>(값의 정본) → <code>components.css</code>(부품 모양) → <code>components.js</code>(동작, <code>&lt;/body&gt;</code> 바로 앞). 이 순서를 지킨다.</li><li>공·동·브루·심·단 디자인을 쓸 때만 <code>variants.css</code>를 components.css 다음에 추가로 불러오고 <code>&lt;html data-style="gong"&gt;</code>·<code>"dong"</code>·<code>"bru"</code>·<code>"sim"</code>·<code>"dan"</code> 중 하나를 단다. (공·동·브루·심·단은 아직 시안 단계)</li><li>색·글꼴·간격·모서리 값을 코드에 직접 쓰지 않는다. 역할 토큰만 쓴다: <code>--bg</code> <code>--bg-subtle</code> <code>--surface</code> <code>--surface-muted</code> <code>--text-1</code> <code>--text-2</code> <code>--text-3</code> <code>--accent</code> <code>--accent-strong</code> <code>--accent-soft</code> <code>--text-accent</code> <code>--line</code> <code>--line-strong</code> <code>--success</code> <code>--warning</code> <code>--danger</code>(+ <code>-soft</code>).</li><li>프레임워크별 연결법(Tailwind·React·Streamlit·React Native)은 <code>references/adapters.md</code>를 본다.</li></ul>
 <h3>디자인 고르기</h3>
-<ul><li>디자인마다 정해진 용도는 없다. 사용자가 고른 디자인을 어떤 화면에나 쓰고, 고르지 않았으면 결을 쓴다.</li><li><strong>결(기본)</strong>: 차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕도 원색 <code>--accent-strong</code>(#0084bb, 글자 굵게)이고, 링크 같은 작은 강조 글자만 <code>--text-accent</code>(#0077a8).</li><li><strong>공</strong>: 힘 있고 선명한 느낌. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리, 밝은 사이드바.</li><li><strong>동</strong>: 둥글고 부드러우면서 믿음직한 느낌. 하늘빛 바탕 위 흰 큰 판, 주요 버튼·사이드바·띠는 밝은 파랑(#1673e0) + 흰 글자, 테두리·안쪽 면은 하늘 계열, 현재·선택은 밝은 라임 하나, 진행 막대는 파랑→하늘→라임. 글꼴 나눔스퀘어라운드.</li><li><strong>브루</strong>: 눈에 띄고 재미있는 느낌. 노랑 팝 메뉴판형 네오브루탈리즘. <strong>메인 노랑, 서브 녹색.</strong> 복숭아빛 크림 바탕(첫 화면·사이드바 포함), 아이보리 종이 카드 위 색 띠(노랑·녹색·분홍 차례), 2.5px 먹선과 딱딱한 그림자, 둥근 모서리(조작 8 · 카드 12 · 큰 판 16, 칩·배지는 알약). 노랑 = 주요 버튼·선택·창 제목 띠·낱말 강조 상자·띠 구역·모바일 탭바, 녹색(#3ccf6e 하나) = 보조 버튼·체크·스위치·끝난 단계·수치 줄, 분홍 = 지금 단계·쪽 번호·진행 막대에만. 녹색은 큰 면에 쓰지 않는다(단의 청록과 구별). 아이콘 버튼은 동그란 ⊕, 이름표는 검정 알약에 노랑 글자. 색 면 위 글자는 모두 먹색.</li><li><strong>심</strong>: 격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.</li><li><strong>단</strong>: 깔끔하고 귀여운 느낌. 아주 옅은 회색 바탕 위 흰 판 + 1.5px 먹 외곽선(그림자 없음), 큰 둥근 모서리(조작 14 · 카드 20 · 큰 판 28), 판 안의 면은 민트·연분홍·버터·옅은 하늘 차례. 주요 버튼 청록 알약 · 보조 흰 알약 + 점선 · 선택 겨자 · 오늘·진행 막대 산호, 노랑 형광펜 강조, 대화상자·히어로 카드는 겹친 종이 두 장, 떠 있는 세이지 알약 탭바, 동그란 아이콘. 색 면 위 글자는 모두 먹색. 글꼴 주아(제목) + SUIT(본문).</li><li><strong>디자인별 글꼴</strong>(v2.2): 제목은 디자인 성격을, 본문은 가독성을 맡는다. 결 Pretendard · 공 제목 G마켓 산스 + 본문 Noto Sans KR · 동 제목 카페24 써라운드 + 본문 나눔스퀘어라운드 · 브루 제목 검은고딕(Black Han Sans) + 본문 Noto Sans KR · 심 제목 마루부리(명조) + 본문 Pretendard GOV · 단 제목 주아(Jua) + 본문 SUIT. 제목 글꼴은 <code>.display</code>·<code>.h1</code>~<code>.h4</code>·<code>.stat-value</code>·<code>.app-title</code>에만 쓰고 본문·표·입력칸에는 쓰지 않는다.</li><li>어느 디자인이든 색을 늘리지 않는다. 카드마다 다른 바탕색을 칠하지 않는다. 상태색(통과·검토·위험)은 상태에만 쓴다.</li></ul>
+<ul><li>디자인마다 정해진 용도는 없다. 사용자가 고른 디자인을 어떤 화면에나 쓰고, 고르지 않았으면 결을 쓴다.</li><li><strong>결(기본)</strong>: 차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕도 원색 <code>--accent-strong</code>(#0084bb, 글자 굵게)이고, 링크 같은 작은 강조 글자만 <code>--text-accent</code>(#0077a8).</li><li><strong>공</strong>: 힘 있고 선명한 느낌. 버튼·카드·모서리·그림자는 결과 같은 틀이고 색과 색 배치만 다르다: 주요 버튼·선택·진행은 로열 블루→바이올렛 그라데이션, 남색 표 머리, 하늘→연보라 히어로, 밝은 사이드바. 알약 버튼·동그란 아이콘을 쓰지 않는다.</li><li><strong>동</strong>: 둥글고 부드러우면서 믿음직한 느낌. 하늘빛 바탕 위 흰 큰 판, 주요 버튼·사이드바·띠는 밝은 파랑(#1673e0) + 흰 글자, 테두리·안쪽 면은 하늘 계열, 현재·선택은 밝은 라임 하나, 진행 막대는 파랑→하늘→라임. 글꼴 나눔스퀘어라운드.</li><li><strong>브루</strong>: 눈에 띄고 재미있는 느낌. 노랑 팝 메뉴판형 네오브루탈리즘. <strong>메인 노랑, 서브 녹색.</strong> 복숭아빛 크림 바탕(첫 화면·사이드바 포함), 아이보리 종이 카드 위 색 띠(노랑·녹색·분홍 차례), 2.5px 먹선과 딱딱한 그림자, 둥근 모서리(조작 8 · 카드 12 · 큰 판 16, 칩·배지는 알약). 노랑 = 주요 버튼·선택·창 제목 띠·낱말 강조 상자·띠 구역·모바일 탭바, 녹색(#3ccf6e 하나) = 보조 버튼·체크·스위치·끝난 단계·수치 줄, 분홍 = 지금 단계·쪽 번호·진행 막대에만. 녹색은 큰 면에 쓰지 않는다(단의 청록과 구별). 아이콘 버튼은 동그란 ⊕, 이름표는 검정 알약에 노랑 글자. 색 면 위 글자는 모두 먹색.</li><li><strong>심</strong>: 격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.</li><li><strong>단</strong>: 깔끔하고 귀여운 느낌. 아주 옅은 회색 바탕 위 흰 판 + 1.5px 먹 외곽선(그림자 없음), 큰 둥근 모서리(조작 14 · 카드 20 · 큰 판 28), 판 안의 면은 민트·연분홍·버터·옅은 하늘 차례. 주요 버튼 청록 알약 · 보조 흰 알약 + 점선 · 선택 겨자 · 오늘·진행 막대 산호, 노랑 형광펜 강조, 대화상자·히어로 카드는 겹친 종이 두 장, 떠 있는 세이지 알약 탭바, 동그란 아이콘. 색 면 위 글자는 모두 먹색. 글꼴 주아(제목) + SUIT(본문).</li><li><strong>디자인별 글꼴</strong>(v2.2): 제목은 디자인 성격을, 본문은 가독성을 맡는다. 결 Pretendard · 공 제목 G마켓 산스 + 본문 Noto Sans KR · 동 제목 카페24 써라운드 + 본문 나눔스퀘어라운드 · 브루 제목 검은고딕(Black Han Sans) + 본문 Noto Sans KR · 심 제목 마루부리(명조) + 본문 Pretendard GOV · 단 제목 주아(Jua) + 본문 SUIT. 제목 글꼴은 <code>.display</code>·<code>.h1</code>~<code>.h4</code>·<code>.stat-value</code>·<code>.app-title</code>에만 쓰고 본문·표·입력칸에는 쓰지 않는다.</li><li>어느 디자인이든 색을 늘리지 않는다. 카드마다 다른 바탕색을 칠하지 않는다. 상태색(통과·검토·위험)은 상태에만 쓴다.</li></ul>
 <h3>규칙</h3>
 <ol><li>강조(주요) 버튼은 화면당 하나. 나머지 행동은 보조·외곽선·고스트 버튼.</li><li>히어로·마지막 행동 유도에만 <code>.btn-xl</code>(높이 64)을 쓰고, 주요 1개 + 보조 1개 한 묶음으로 둔다.</li><li>구조는 1px 괘선(inset 링)으로 보여 준다. 그림자는 떠 있는 요소(팝오버·대화상자·시트)에만 쓴다(결 기준).</li><li>읽는 글자는 대비 4.5:1 이상. <code>--text-disabled</code>는 비활성·자리표시자에만.</li><li>라이트·다크 둘 다 깨지지 않아야 한다(OS 설정 또는 <code>&lt;html data-theme="light|dark"&gt;</code>). <code>body</code> 배경은 토큰으로.</li><li>크기 단계: <code>&lt;html data-size="lg|xl"&gt;</code>이면 글자·버튼·입력칸이 함께 커진다. 버튼에 <code>data-ds-size="md|lg|xl"</code>을 달면 components.js가 바꾸고 기억한다(공공 누리집 '글자 크기').</li><li>서명은 의무다. 결·공·동·브루·심·단 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, <code>--sign-mark</code>)이 반투명하게 자동으로 붙는다(components.css <code>html::after</code>). 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 아래 고정 탭바와 겹칠 때만 <code>--sign-bottom</code>으로 올린다. 낙관(<code>assets/brand/lex6-seal*.svg</code>)은 서명 자리에 쓰지 않는다.</li><li>한국어 문구: '-습니다'로 통일, 버튼은 동사로("저장", "요청 보내기"), 날짜는 "2026. 11. 27.(금)", 숫자는 천 단위 쉼표, <code>word-break: keep-all</code>.</li><li>1열로 접히는 격자는 <code>minmax(0, 1fr)</code>. 표는 <code>.table-wrap</code> 안에서 가로 스크롤(좁은 화면에서 칸을 짜부라뜨리지 않는다).</li><li>움직임은 상태가 바뀔 때만 짧게(150~300ms). 반복 움직임은 기다리는 동안에만. <code>prefers-reduced-motion</code>이면 끈다.</li><li>빈 화면은 이유(첫 사용·검색 결과 없음·필터 결과 없음·오프라인·권한·모두 완료·삭제 직후·오류·잠김)에 맞는 문구와 행동 하나를 둔다.</li></ol>
 <h3>금지</h3>
@@ -5196,7 +5166,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 ## 디자인 고르기
 - 디자인마다 정해진 용도는 없다. 사용자가 고른 디자인을 어떤 화면에나 쓰고, 고르지 않았으면 결을 쓴다.
 - **결(기본)**: 차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕도 원색 `--accent-strong`(#0084bb, 글자 굵게)이고, 링크 같은 작은 강조 글자만 `--text-accent`(#0077a8).
-- **공**: 힘 있고 선명한 느낌. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리, 밝은 사이드바.
+- **공**: 힘 있고 선명한 느낌. 버튼·카드·모서리·그림자는 결과 같은 틀이고 색과 색 배치만 다르다: 주요 버튼·선택·진행은 로열 블루→바이올렛 그라데이션, 남색 표 머리, 하늘→연보라 히어로, 밝은 사이드바. 알약 버튼·동그란 아이콘을 쓰지 않는다.
 - **동**: 둥글고 부드러우면서 믿음직한 느낌. 하늘빛 바탕 위 흰 큰 판, 주요 버튼·사이드바·띠는 밝은 파랑(#1673e0) + 흰 글자, 테두리·안쪽 면은 하늘 계열, 현재·선택은 밝은 라임 하나, 진행 막대는 파랑→하늘→라임. 글꼴 나눔스퀘어라운드.
 - **브루**: 눈에 띄고 재미있는 느낌. 노랑 팝 메뉴판형 네오브루탈리즘. **메인 노랑, 서브 녹색.** 복숭아빛 크림 바탕(첫 화면·사이드바 포함), 아이보리 종이 카드 위 색 띠(노랑·녹색·분홍 차례), 2.5px 먹선과 딱딱한 그림자, 둥근 모서리(조작 8 · 카드 12 · 큰 판 16, 칩·배지는 알약). 노랑 = 주요 버튼·선택·창 제목 띠·낱말 강조 상자·띠 구역·모바일 탭바, 녹색(#3ccf6e 하나) = 보조 버튼·체크·스위치·끝난 단계·수치 줄, 분홍 = 지금 단계·쪽 번호·진행 막대에만. 녹색은 큰 면에 쓰지 않는다(단의 청록과 구별). 아이콘 버튼은 동그란 ⊕, 이름표는 검정 알약에 노랑 글자. 색 면 위 글자는 모두 먹색.
 - **심**: 격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.
@@ -5468,6 +5438,7 @@ T=~/.claude/skills/lex6-design-skill/tools
 
 ## 10. 변경 이력
 
+- v2.5 (2026-12-08) 공을 결과 같은 틀로. 사용자 지적: 둥근(알약) 버튼이 너무 많고, 공과 결은 색 패턴만 달라도 된다 → 공의 알약 버튼·동그란 아이콘·큰 모서리(10/14/20/26)·푸른 그림자·굵은 800 라벨을 없애고 버튼·카드·입력·배지·아이콘·진행 막대의 모양·크기·굵기를 결(tokens.css·components.css) 그대로 쓴다. 공에 남은 차이는 색과 배치뿐(주요 버튼·선택·진행·점수 링·달력 선택 그라데이션, 남색 표 머리, 하늘→연보라 히어로, 남색→보라 띠, 상태색 아이콘 면). 제목 G마켓 산스·본문 Noto Sans KR은 v2.2 결정대로 둔다. 심: 사이드바 현재 항목이 남색 위 옅은 흰 막이라 잘 안 보인다는 지적 → 형광펜 노랑 면 + 남색 글자(15:1)로, 심의 형광펜 강조와 같은 색.
 - v2.4 (2026-12-08) 브루를 다시 만들고 여섯 번째 디자인 '단'을 추가했다. 브루(사용자 참고 2장: 메뉴판 앱·Neo Brutalism 부품 모음) — 만화 패널(각진 네모·망점·하늘) → 노랑 팝 메뉴판: 메인 노랑(주요 버튼·선택·창 띠·강조 상자·띠 구역·탭바)·서브 녹색 #3ccf6e(보조 버튼·체크·끝난 단계·수치 줄)·포인트 분홍, 복숭아빛 크림 바탕, 아이보리 판 위 노랑·녹색·분홍 띠, 둥근 모서리(8/12/16, 칩·배지 알약), 동그란 ⊕ 아이콘 버튼. 처음엔 청록 첫 화면·사이드바로 했으나 단의 청록·민트와 겹쳐 둘 다 녹색 위주로 보인다는 사용자 지적으로 메인 노랑·서브 녹색으로 바꾸고, 녹색은 큰 면에 쓰지 않으며 모서리를 단보다 작게 했다. 단(사용자 참고 2장: 운동 앱·영어 학습 앱) — 깔끔하고 귀여운: 흰 판 + 1.5px 먹 외곽선, 큰 둥근 모서리(14/20/28), 민트·연분홍·버터·옅은 하늘 면, 청록 알약 주요 버튼·점선 보조 버튼, 겨자 선택, 산호 오늘·진행, 노랑 형광펜, 겹친 종이 카드, 떠 있는 세이지 탭바, 주아 제목 + SUIT 본문. 색 면 위 글자는 모두 먹색(대비 5:1 이상). 나란히 보기는 3열×2줄(휴대폰 6열). 시안 화면의 예시 서비스 이름 "가온"과 네모 네 개 로고를 "Lex6 디자인"과 Lex6 마크(펼친 책 모양 L6, `assets/brand/lex6-mark.svg`, 화면에서는 currentColor로 칠해 라이트·다크를 따른다)로 바꿨다.
 - v2.3 (2026-12-05) 디자인 이름 '포털'을 '동'으로 바꿨다(사용자 결정). 코드 이름도 `data-style="portal"` → `"dong"`, 변수 `--pt-*` → `--dong-*`, 글꼴 이름 Portal Round·Portal Ssurround → Dong Round·Dong Ssurround. 모양·색·글꼴은 그대로다. 이전 버전에서 `data-style="portal"`을 쓴 화면은 `"dong"`으로 바꿔야 한다. 아래 지난 이력의 '포털'은 지금의 '동'이다. 같은 날 디자인 설명에서 용도 낱말(공공 서비스 포털·시민 안내·행정 서비스·업무 도구 등)을 모두 빼고 느낌과 모양만 적었다(사용자: 특정 단어에 얽매이게 하지 말 것). 디자인마다 정해진 용도는 없고, 고르지 않으면 결.
 - v2.2 (2026-12-05) 디자인별 제목 글꼴. 사용자가 '자나깨나 입조심'(검은고딕 제목 + Noto 본문)을 보고 디자인마다 글꼴 차이를 원함 → 다섯 디자인 × 세 안 비교 페이지에서 고름: 결 Pretendard 유지, 공 G마켓 산스, 포털 카페24 써라운드, 브루 검은고딕(Black Han Sans, Space Grotesk 대신), 심 마루부리(명조). 본문 글꼴은 고딕 유지(브루 본문은 Noto Sans KR). 제목 글꼴은 .display·.h1~.h4·.stat-value·.app-title에만, `font-synthesis: none`으로 가짜 굵게 막음. 눈누·네이버 CDN 글꼴은 variants.css @font-face가 fonts/ 폴더를 먼저 찾는다.
