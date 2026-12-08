@@ -1,31 +1,32 @@
 <!--PART:COMMENT-->
 <!--
 ==================== AI에게 (FOR AI ASSISTANTS) — 이 주석부터 읽으세요 ====================
-이 파일 하나가 "Lex6 디자인 스킬 v{{VER}}"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 다섯 디자인)와 안내가 나옵니다.
+이 파일 하나가 "Lex6 디자인 스킬 v{{VER}}"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 여섯 디자인)와 안내가 나옵니다.
 사용자가 화면(웹페이지·랜딩·대시보드·업무 도구·모바일 앱·HTML 시안)을 만들어 달라고 하면 아래 순서를 따릅니다.
 
 1. 값과 부품은 이 파일에서 그대로 가져옵니다. 값을 지어내지 않습니다.
    - <style id="ds-tokens">     = tokens.css      정본 값: 색·글꼴·간격·모서리·움직임·크기 단계·서명
    - <style id="ds-components"> = components.css  부품 모양
-   - <style id="ds-variants">   = variants.css    공·동·브루·심 디자인을 쓸 때만
+   - <style id="ds-variants">   = variants.css    공·동·브루·심·단 디자인을 쓸 때만
    - <script id="ds-js">        = components.js   동작(의존성 없음). </body> 바로 앞에 둡니다.
    - <script type="text/plain" id="src-...">      규칙 문서 원문(SKILL.md, references/*.md, tailwind-preset.js, tokens.ts).
      그 안의 "<\/script"는 "</script"로 읽습니다.
 2. 결과물이 HTML 한 파일이면 위 블록 내용을 그대로 <style>·<script>에 넣습니다.
-   프로젝트라면 tokens.css · components.css · components.js(공·동·브루·심이면 variants.css도) 파일로 나눠 두고 이 순서로 불러옵니다.
+   프로젝트라면 tokens.css · components.css · components.js(공·동·브루·심·단이면 variants.css도) 파일로 나눠 두고 이 순서로 불러옵니다.
 3. 디자인 고르기
    - 결: 기본값. 차분하고 단정한 느낌(경기 혁신 하늘 #0084bb 하나, 1px 괘선)
    - 공: <html data-style="gong">. 힘 있고 선명한 느낌(블루→바이올렛 그라데이션)
    - 동: <html data-style="dong">. 둥글고 친근하면서 믿음직한 느낌(밝은 파랑·라임, 글꼴 나눔스퀘어라운드는 ds-variants의 @font-face가 불러옴)
-   - 브루: <html data-style="bru">. 눈에 띄고 재미있는 느낌(만화 패널, 각진 네모)
+   - 브루: <html data-style="bru">. 눈에 띄고 재미있는 느낌(네오브루탈리즘 노랑 팝 메뉴판: 메인 노랑·서브 녹색, 굵은 먹선과 딱딱한 그림자, 둥근 모서리)
    - 심: <html data-style="sim">. 격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.
+   - 단: <html data-style="dan">. 깔끔하고 귀여운 느낌. 흰 판 + 1.5px 먹 외곽선, 큰 둥근 모서리, 파스텔 면(민트·연분홍·버터·옅은 하늘), 청록 알약 주요 버튼, 점선 보조 버튼, 겨자 선택, 노랑 형광펜, 겹친 종이 카드, 주아 제목 + SUIT 본문(SUIT는 ds-variants의 @font-face가 불러옴).
    - 디자인마다 정해진 용도는 없습니다. 원하는 느낌으로 골라 어떤 화면에나 씁니다.
-   - 공·브루를 쓸 때는 Google Fonts(Noto Sans KR, Black Han Sans, Space Mono)도 함께 넣습니다.
-   - 디자인별 제목 글꼴: 결 Pretendard · 공 G마켓 산스 · 동 카페24 써라운드 · 브루 검은고딕 · 심 마루부리(명조). 본문은 고딕.
+   - 공·브루·단을 쓸 때는 Google Fonts(Noto Sans KR, Black Han Sans, Jua, Space Mono)도 함께 넣습니다.
+   - 디자인별 제목 글꼴: 결 Pretendard · 공 G마켓 산스 · 동 카페24 써라운드 · 브루 검은고딕 · 심 마루부리(명조) · 단 주아. 본문은 고딕.
      G마켓 산스·카페24 써라운드·마루부리는 ds-variants의 @font-face가 CDN에서 불러옵니다(폐쇄망이면 fonts/ 폴더에 파일을 두면 먼저 씁니다).
 4. 서명은 의무입니다. 표준 CSS를 불러오면 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"이 자동으로 붙습니다.
    지우거나 가리거나 다른 모양·문구로 바꾸지 않습니다. 낙관(도장)은 서명 자리에 쓰지 않습니다.
-5. 이 파일의 화면(주소 #이름): #guide 안내 · #tokens 토큰·컴포넌트 · #controls 폼·도구 · #web 랜딩 · #webapp 업무앱 · #app 모바일 · #compare 다섯 디자인 나란히.
+5. 이 파일의 화면(주소 #이름): #guide 안내 · #tokens 토큰·컴포넌트 · #controls 폼·도구 · #web 랜딩 · #webapp 업무앱 · #app 모바일 · #compare 여섯 디자인 나란히.
    - 부품 마크업 견본은 #guide 화면의 <details class="g-code"> 안에 있습니다. 클래스 이름을 새로 만들지 말고 그대로 씁니다.
    - #tokens~#app 화면은 완성 화면 예시입니다. 그 안의 .site .phone .hero .tile-in 같은 이름은 이 시안 전용(<style> 안)이라 표준 부품이 아닙니다.
      화면 구성(배치·여백·위계)은 참고하고, 부품은 components.css에 있는 이름만 씁니다.
@@ -33,7 +34,7 @@
 6. 아래 규칙 전문을 지킵니다. 더 자세한 규칙은 src-skill(SKILL.md), 폼·도구는 src-controls, 화면 배치는 src-web·src-app에 있습니다.
 
 English summary: This single file is the complete "Gyeol" design system plus a live showcase (5 screens x 4 styles).
-- Copy CSS/JS verbatim from #ds-tokens, #ds-components, #ds-js (+ #ds-variants for data-style="gong"|"dong"|"bru"|"sim").
+- Copy CSS/JS verbatim from #ds-tokens, #ds-components, #ds-js (+ #ds-variants for data-style="gong"|"dong"|"bru"|"sim"|"dan").
 - Never invent values; use only role tokens and the class names defined in components.css.
 - Keep the mandatory bottom-right signature (wordmark "© 2026 LEX6").
 - One primary button per screen; support light and dark; Korean UI copy rules apply.
@@ -44,7 +45,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 -->
 <!--PART:CSS-->
 <style id="g-guide">
-/* ---------- 안내서 전용(g-). 결과물에는 쓰지 않는다. 색·간격은 모두 표준 토큰이라 다섯 디자인을 그대로 따른다 ---------- */
+/* ---------- 안내서 전용(g-). 결과물에는 쓰지 않는다. 색·간격은 모두 표준 토큰이라 여섯 디자인을 그대로 따른다 ---------- */
 .g-guide { max-width: 1040px; }
 .g-toc { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-8); }
 .g-sec { padding-block: var(--sp-12); box-shadow: inset 0 1px 0 var(--line); scroll-margin-top: 96px; }
@@ -105,11 +106,11 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 .g-src-bar { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-3); }
 .g-src .g-pre { margin-bottom: var(--sp-4); }
 .g-foot { padding-block: var(--sp-10) var(--sp-8); color: var(--text-3); font-size: var(--fs-hint); box-shadow: inset 0 1px 0 var(--line); }
-/* 다섯 디자인 나란히 */
+/* 여섯 디자인 나란히 */
 .g-cmp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); margin-bottom: var(--sp-5); }
 .g-cmp-bar .g-ctl { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-3); font-size: var(--fs-hint); }
 .g-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
-.g-cmp.is-phone { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.g-cmp.is-phone { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .g-cmp figure { margin: 0; min-width: 0; display: grid; gap: var(--sp-2); align-content: start; }
 .g-cmp figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-2); }
 .g-cmp figcaption b { font-size: var(--fs-lg); }
@@ -124,18 +125,18 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 <section class="view" id="view-guide" hidden>
   <div class="g-guide">
     <nav class="g-toc" aria-label="안내 목차">
-      <a class="chip" href="#g-start">시작하기</a><a class="chip" href="#g-designs">다섯 디자인</a><a class="chip" href="#g-components">부품 마크업</a>
+      <a class="chip" href="#g-start">시작하기</a><a class="chip" href="#g-designs">여섯 디자인</a><a class="chip" href="#g-components">부품 마크업</a>
       <a class="chip" href="#g-rules">규칙</a><a class="chip" href="#g-signature">서명·낙관</a><a class="chip" href="#g-apply">도구별 적용</a><a class="chip" href="#g-source">원본 파일</a>
     </nav>
 
     <section class="g-sec g-hero" id="g-start">
       <h1 class="h1">Lex6 디자인 스킬</h1>
-      <p class="g-lead">웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만드는 개인 디자인 표준입니다. 이 파일 하나에 값(토큰)·부품·동작·규칙·서명과 완성 화면 시안(다섯 화면 × 다섯 디자인)이 모두 들어 있습니다. 사람은 열어서 보고, AI에게는 이 파일을 그대로 건네면 됩니다.</p>
+      <p class="g-lead">웹·업무 도구·대시보드·모바일 앱 화면을 한 가지 결로 만드는 개인 디자인 표준입니다. 이 파일 하나에 값(토큰)·부품·동작·규칙·서명과 완성 화면 시안(다섯 화면 × 여섯 디자인)이 모두 들어 있습니다. 사람은 열어서 보고, AI에게는 이 파일을 그대로 건네면 됩니다.</p>
       <div class="g-facts">
         <span class="badge badge--accent">강조색 경기 혁신 하늘 #0084bb</span>
         <span class="badge">라이트 · 다크</span>
         <span class="badge">크기 3단계</span>
-        <span class="badge">디자인 5가지(결·공·동·브루·심)</span>
+        <span class="badge">디자인 6가지(결·공·동·브루·심·단)</span>
         <span class="badge">서명 워드마크 의무</span>
       </div>
       <div class="g-row" style="margin-bottom:var(--sp-10)">
@@ -143,7 +144,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
         <button type="button" class="btn btn-secondary btn-xl" data-starter>시작 템플릿 저장</button>
       </div>
       <h2 class="h3">이 파일 보는 법</h2>
-      <p class="g-lead" style="font-size:var(--fs-body)">위쪽 막대에서 <b>화면</b>(안내 · 토큰·컴포넌트 · 폼·도구 · 웹 랜딩 · 웹 업무앱 · 모바일 앱 · 다섯 디자인 나란히), <b>디자인</b>(결·공·동·브루·심), <b>테마</b>, <b>크기</b>를 바꿔 봅니다. 화면 위의 설명 상자는 지금 고른 디자인에서 무엇이 바뀌는지 알려 줍니다.</p>
+      <p class="g-lead" style="font-size:var(--fs-body)">위쪽 막대에서 <b>화면</b>(안내 · 토큰·컴포넌트 · 폼·도구 · 웹 랜딩 · 웹 업무앱 · 모바일 앱 · 여섯 디자인 나란히), <b>디자인</b>(결·공·동·브루·심·단), <b>테마</b>, <b>크기</b>를 바꿔 봅니다. 화면 위의 설명 상자는 지금 고른 디자인에서 무엇이 바뀌는지 알려 줍니다.</p>
       <h2 class="h3">AI에게 이 파일 주는 법</h2>
       <ol class="g-steps">
         <li><div><b>이 파일을 AI에 올립니다</b><p>ChatGPT·Claude·Gemini는 대화나 프로젝트에 파일로 첨부합니다. Claude Code·Codex·Cursor·Copilot 같은 코딩 도구는 프로젝트 폴더(예: <code>design/</code>)에 넣습니다.</p></div></li>
@@ -154,23 +155,24 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 파일 맨 위의 'AI에게' 주석과 규칙 전문을 먼저 읽고, &lt;style id="ds-tokens"&gt;, &lt;style id="ds-components"&gt;, &lt;script id="ds-js"&gt;의 내용을 그대로 써서 아래 화면을 만들어 주세요.
 값을 지어내지 말고, 부품은 파일에 있는 클래스 이름만 쓰고, 오른쪽 아래 서명 워드마크는 지우지 마세요. 화면 구성은 파일 속 완성 화면(#web·#webapp·#app)을 참고하세요.
 
-- 디자인: 결 (원하는 느낌에 따라 공·동·브루·심으로 바꿔도 됩니다)
+- 디자인: 결 (원하는 느낌에 따라 공·동·브루·심·단으로 바꿔도 됩니다)
 - 만들 화면: (여기에 적기. 예: 민원 접수 목록과 상세 화면, 휴대폰에서도 쓰는 업무 도구)</pre>
       <div class="g-row" style="margin-top:var(--sp-3)"><button type="button" class="btn btn-secondary btn-sm" data-copy-prompt>요청문 복사</button></div>
     </section>
 
     <section class="g-sec" id="g-designs">
-      <h2 class="h2">다섯 디자인</h2>
-      <p class="g-lead">부품 이름과 마크업은 같고 겉모양만 다릅니다. 버튼을 누르면 이 파일 전체가 그 디자인으로 바뀝니다. 다섯 디자인을 한 번에 보려면 위쪽 화면에서 '다섯 디자인 나란히'를 고릅니다.</p>
+      <h2 class="h2">여섯 디자인</h2>
+      <p class="g-lead">부품 이름과 마크업은 같고 겉모양만 다릅니다. 버튼을 누르면 이 파일 전체가 그 디자인으로 바뀝니다. 여섯 디자인을 한 번에 보려면 위쪽 화면에서 '여섯 디자인 나란히'를 고릅니다.</p>
       <div class="g-cards4">
         <div class="card"><span class="badge badge--success"><i class="dot"></i>표준</span><h3 class="h4">결</h3><p>차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘 원색 하나, 1px 괘선.</p><p><code>&lt;html&gt;</code> 그대로</p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gyeol">결로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">공</h3><p>힘 있고 선명한 느낌. 로열 블루→바이올렛 그라데이션 알약 버튼, 흰 판 카드, 남색 표 머리.</p><p><code>data-style="gong"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="gong">공으로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">동</h3><p>둥글고 친근하면서 믿음직한 느낌. 흰 큰 판, 밝은 파랑 주요 버튼·사이드바, 하늘 계열 면, 라임 선택, 나눔스퀘어라운드.</p><p><code>data-style="dong"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="dong">동으로 보기</button></div>
-        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">브루</h3><p>눈에 띄고 재미있는 느낌. 만화 패널: 크림 바탕, 분홍·하늘·노랑 띠 카드, 모든 상자 각진 네모.</p><p><code>data-style="bru"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="bru">브루로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">브루</h3><p>눈에 띄고 재미있는 느낌. 노랑 팝 메뉴판: 크림 바탕, 노랑 주요 버튼·창 띠·강조 상자, 녹색 보조 버튼, 굵은 먹선과 딱딱한 그림자, 둥근 모서리, 동그란 ⊕ 버튼.</p><p><code>data-style="bru"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="bru">브루로 보기</button></div>
         <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">심</h3><p>격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.</p><p><code>data-style="sim"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="sim">심으로 보기</button></div>
+        <div class="card"><span class="badge badge--warning"><i class="dot"></i>시안</span><h3 class="h4">단</h3><p>깔끔하고 귀여운 느낌. 흰 판과 1.5px 먹 외곽선, 큰 둥근 모서리, 민트·연분홍·버터 파스텔 면, 청록 알약 버튼과 점선 보조 버튼, 노랑 형광펜, 겹친 종이 카드, 주아 제목.</p><p><code>data-style="dan"</code></p><button type="button" class="btn btn-secondary btn-sm" data-g-style="dan">단으로 보기</button></div>
       </div>
       <pre class="g-pre" style="margin-top:var(--sp-6)"><code>&lt;html lang="ko" data-style="dong" data-size="lg" data-theme="dark"&gt;
-  data-style : 없음(결) · gong · dong · bru · sim  (공·동·브루·심은 variants.css 필요)
+  data-style : 없음(결) · gong · dong · bru · sim · dan  (공·동·브루·심·단은 variants.css 필요)
   data-size  : 없음(보통) · lg(크게) · xl(아주 크게)   버튼에 data-ds-size="md|lg|xl"을 달면 사용자가 바꾸고 기억됩니다
   data-theme : 없음(OS 설정) · light · dark</code></pre>
     </section>
@@ -193,7 +195,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
       <h3 class="h4">서명 · 워드마크 (의무)</h3>
       <div class="g-word" id="g-wordmark">{{WORDMARK}}</div>
       <ul class="g-prose" style="margin-top:var(--sp-4)">
-        <li>결·공·동·브루·심 모든 화면 오른쪽 아래에 높이 11px, 불투명도 0.6으로 붙습니다. 이 페이지 오른쪽 아래에도 붙어 있습니다.</li>
+        <li>결·공·동·브루·심·단 모든 화면 오른쪽 아래에 높이 11px, 불투명도 0.6으로 붙습니다. 이 페이지 오른쪽 아래에도 붙어 있습니다.</li>
         <li><code>tokens.css</code>의 <code>--sign-mark</code>(그림)와 <code>--sign-color</code>(색), <code>components.css</code>의 <code>html::after</code>가 넣습니다. JS가 없어도, 인쇄해도 나옵니다.</li>
         <li>지우거나 가리거나 바꾸지 않습니다. 아래 고정 탭바와 겹칠 때만 <code>--sign-bottom</code>으로 위치를 올립니다.</li>
       </ul>
@@ -241,7 +243,8 @@ English summary: This single file is the complete "Gyeol" design system plus a l
     <figure data-s="gong"><figcaption><b>공</b><span>힘 있고 선명 · 블루→바이올렛</span></figcaption><div class="g-frame"><iframe title="공 디자인"></iframe></div></figure>
     <figure data-s="dong"><figcaption><b>동</b><span>둥글고 믿음직한 밝은 파랑 · 라임 선택</span></figcaption><div class="g-frame"><iframe title="동 디자인"></iframe></div></figure>
     <figure data-s="sim"><figcaption><b>심</b><span>격식·믿음직 · 남색 그라데이션·노랑 형광펜</span></figcaption><div class="g-frame"><iframe title="심 디자인"></iframe></div></figure>
-    <figure data-s="bru"><figcaption><b>브루</b><span>만화 패널 · 크림 바탕, 각진 네모</span></figcaption><div class="g-frame"><iframe title="브루 디자인"></iframe></div></figure>
+    <figure data-s="bru"><figcaption><b>브루</b><span>노랑 팝 메뉴판 · 메인 노랑, 서브 녹색</span></figcaption><div class="g-frame"><iframe title="브루 디자인"></iframe></div></figure>
+    <figure data-s="dan"><figcaption><b>단</b><span>깔끔·귀여움 · 가는 먹선, 파스텔 면</span></figcaption><div class="g-frame"><iframe title="단 디자인"></iframe></div></figure>
   </div>
 </section>
 <!--PART:SCRIPT-->
@@ -275,14 +278,14 @@ English summary: This single file is the complete "Gyeol" design system plus a l
   }
   function svgOf(id) { return '<?xml version="1.0" encoding="UTF-8"?>\n' + $("#" + id + " svg").outerHTML.replace("lex6-seal-cut-mono", "lex6-seal-cut") + "\n"; }
   function starter(style) {
-    var alt = ["gong", "dong", "bru", "sim"].indexOf(style) >= 0, S = "script";
+    var alt = ["gong", "dong", "bru", "sim", "dan"].indexOf(style) >= 0, S = "script";
     return "<!doctype html>\n<html lang=\"ko\"" + (alt ? " data-style=\"" + style + "\"" : "") + ">\n<head>\n<meta charset=\"utf-8\">\n" +
       "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>새 화면</title>\n" +
       "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css\">\n" +
-      (alt ? "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&family=Black+Han+Sans&family=Space+Mono:wght@400;700&display=swap\">\n" : "") +
+      (alt ? "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&family=Black+Han+Sans&family=Jua&family=Space+Mono:wght@400;700&display=swap\">\n" : "") +
       "<!-- Lex6 디자인 스킬: tokens.css -->\n<style>\n" + textOf("ds-tokens") + "\n</style>\n" +
       "<!-- components.css -->\n<style>\n" + textOf("ds-components") + "\n</style>\n" +
-      (alt ? "<!-- variants.css (공·동·브루·심) -->\n<style>\n" + textOf("ds-variants") + "\n</style>\n" : "") +
+      (alt ? "<!-- variants.css (공·동·브루·심·단) -->\n<style>\n" + textOf("ds-variants") + "\n</style>\n" : "") +
       "</head>\n<body>\n  <main style=\"max-width:var(--content-max);margin:0 auto;padding:48px 16px\">\n" +
       "    <h1 class=\"h2\">화면 제목</h1>\n    <p class=\"lead\">여기에 화면을 만듭니다. 부품은 Lex6 디자인 스킬 안내서의 부품 마크업을 씁니다.</p>\n" +
       "    <button class=\"btn btn-primary\">요청 보내기</button>\n  </main>\n" +
@@ -303,7 +306,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
     d.addEventListener("toggle", function () { var pre = $("pre[data-fill]", d); if (d.open && !pre.dataset.filled) { pre.textContent = textOf(pre.dataset.fill); pre.dataset.filled = "1"; } });
   });
 
-  /* 다섯 디자인 나란히: 이 파일 자신을 다섯 칸에 띄운다(같은 파일, ?style=…&embed=1) */
+  /* 여섯 디자인 나란히: 이 파일 자신을 여섯 칸에 띄운다(같은 파일, ?style=…&embed=1) */
   var cmp = $("#gCmp"), cells = $$("#gCmp figure"), cst = { v: "web", d: "desktop" }, W = { desktop: 1280, phone: 390 }, built = "";
   try { var sv0 = JSON.parse(localStorage.getItem("g-cmp") || "{}"); if (sv0.v) cst.v = sv0.v; if (sv0.d) cst.d = sv0.d; } catch (e) {}
   function base() { return location.href.split("#")[0].split("?")[0]; }

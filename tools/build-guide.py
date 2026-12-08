@@ -2,7 +2,7 @@
 """Lex6 디자인 스킬 '한 파일 안내서' 만들기 — 비교 시안(variants.html) 전체 + 안내.
 
 lex6-design-guide.html 하나에 표준 전체를 담는다.
-- 사람: 열면 디자인(결·공·브루)·테마·크기를 바꿔 보며 토큰·부품·규칙·서명·적용법을 본다.
+- 사람: 열면 디자인(결·공·동·브루·심·단)·테마·크기를 바꿔 보며 토큰·부품·규칙·서명·적용법을 본다.
 - AI: 파일 맨 위 주석(규칙 전문)과 <style id="ds-tokens|ds-components|ds-variants">, <script id="ds-js">,
   <script type="text/plain" id="src-...">(문서 원문)만 읽으면 그대로 적용할 수 있다.
 페이지 자체가 표준 CSS·JS로 그려지므로 살아 있는 견본이다.
@@ -274,7 +274,7 @@ def main():
         % (f, d, i, i, pathlib.PurePosixPath(f).name, i)
         for i, f, d in [("ds-tokens", "tokens.css", "정본 값: 색·글꼴·간격·모서리·움직임·크기 단계·서명"),
                         ("ds-components", "components.css", "부품 모양"),
-                        ("ds-variants", "variants.css", "공·동·브루·심 값(시안)"),
+                        ("ds-variants", "variants.css", "공·동·브루·심·단 값(시안)"),
                         ("ds-js", "components.js", "동작(의존성 없음)")]
         + [(i, f, d) for i, f, _l, d in SOURCES])
 
@@ -288,7 +288,7 @@ def main():
                  .replace("{{WORDMARK}}", wordmark)
                  .replace("{{SOURCE_LIST}}", src_list))
 
-    # 바탕: 게시본과 같은 비교 시안(다섯 화면 × 다섯 디자인)
+    # 바탕: 게시본과 같은 비교 시안(다섯 화면 × 여섯 디자인)
     s = rd("variants.html")
     s = must(s, "<!doctype html>\n", "<!doctype html>\n" + fill(part(tpl, "COMMENT")))
     s = must(s, "<title>결 변주 시안</title>", "<title>Lex6 디자인 스킬 안내서</title>")
@@ -297,14 +297,14 @@ def main():
     s = must(s, '<link rel="stylesheet" href="components.css">', '<style id="ds-components">\n' + rd("components.css") + "</style>")
     s = must(s, '<link rel="stylesheet" href="variants.css">', '<style id="ds-variants">\n' + rd("variants.css") + "</style>\n" + part(tpl, "CSS"))
     s = must(s, '<script src="components.js"></script>', '<script id="ds-js">\n' + rd("components.js") + "</script>")
-    # 화면 탭: 맨 앞 '안내', 맨 뒤 '다섯 디자인 나란히'. 주소에 화면이 없으면 '안내'부터
+    # 화면 탭: 맨 앞 '안내', 맨 뒤 '여섯 디자인 나란히'. 주소에 화면이 없으면 '안내'부터
     s = must(s, '<button role="tab" data-view="tokens">토큰·컴포넌트</button>',
              '<button role="tab" data-view="guide">안내</button>\n        <button role="tab" data-view="tokens">토큰·컴포넌트</button>')
     s = must(s, '<button role="tab" data-view="app">모바일 앱</button>',
-             '<button role="tab" data-view="app">모바일 앱</button>\n        <button role="tab" data-view="compare">다섯 디자인 나란히</button>')
+             '<button role="tab" data-view="app">모바일 앱</button>\n        <button role="tab" data-view="compare">여섯 디자인 나란히</button>')
     s = must(s, 'var views = ["tokens", "controls", "web", "webapp", "app"];', 'var views = ["guide", "tokens", "controls", "web", "webapp", "app", "compare"];')
     s = must(s, 'if (views.indexOf(v) < 0) v = "tokens";', 'if (views.indexOf(v) < 0) v = "guide";')
-    s = must(s, 'href="compare.html">다섯 디자인 나란히 보기</a>', 'href="#compare">다섯 디자인 나란히 보기</a>')
+    s = must(s, 'href="compare.html">여섯 디자인 나란히 보기</a>', 'href="#compare">여섯 디자인 나란히 보기</a>')
     s = must(s, '<section class="view" id="view-tokens" hidden>', fill(part(tpl, "SECTIONS")) + '<section class="view" id="view-tokens" hidden>')
     s = s.rstrip() + "\n" + "\n".join(sources) + "\n" + part(tpl, "SCRIPT")
     left = re.findall(r"\{\{[A-Z_]+\}\}", s)

@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+KR:wght@400..900&family=Black+Han+Sans&family=Space+Mono:wght@400;700&family=Noto+Serif+KR:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+KR:wght@400..900&family=Black+Han+Sans&family=Jua&family=Space+Mono:wght@400;700&family=Noto+Serif+KR:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">
@@ -14,7 +14,7 @@
 <script>
 /* 첫 화면을 그리기 전에 디자인·테마·크기를 정한다. 늦게 바꾸면 결 모양이 잠깐 보였다가 바뀐다 */
 (function () {
-  var r = document.documentElement, S = ["gyeol", "gong", "dong", "bru", "sim"], q = null, s = null, t = null, z = null;
+  var r = document.documentElement, S = ["gyeol", "gong", "dong", "bru", "sim", "dan"], q = null, s = null, t = null, z = null;
   try { q = new URLSearchParams(location.search); } catch (e) {}
   try {
     s = q && q.get("style"); if (S.indexOf(s) < 0) s = localStorage.getItem("vx-style");
@@ -352,13 +352,13 @@
     <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 4-2.6M10 5.1A15 15 0 0 1 21.5 9M5.5 12.5a10 10 0 0 1 3.2-2M15.3 10.4a10 10 0 0 1 3.2 2.1M8.8 16a4.6 4.6 0 0 1 6.4 0M12 19.5h.01M3.5 3.5l17 17"/></symbol>
     <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6.2 7.6V19l-3.6 1.6v-8z"/></symbol>
     <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v5M9.5 13h5"/></symbol>
-    <symbol id="logo" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2.5" fill="currentColor" stroke="none"/><rect x="13" y="2" width="9" height="9" rx="2.5" fill="var(--accent)" stroke="none"/><rect x="2" y="13" width="9" height="9" rx="2.5" fill="currentColor" stroke="none" opacity=".35"/><rect x="13" y="13" width="9" height="9" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="logo" viewBox="0 -3 25 25"><path fill="currentColor" stroke="none" d="M0 0H4V12.6Q8.2 12.9 12.4 15.4V17.1L11.8 18.6Q9 16.6 5 16.4Q2.2 16.4 0 17Z"/><g fill="none" stroke="currentColor" stroke-linecap="butt"><path d="M4 .7Q9.2 1.7 12.7 6.2" stroke-width="1.1"/><path d="M24.4 1.5C19 1.6 15.3 3.9 13.7 8.2V16.4" stroke-width="2.9"/><ellipse cx="18.7" cy="11.7" rx="4.6" ry="3.6" stroke-width="2.6"/><path d="M11.9 18.2Q16.2 16.2 22.6 16.3" stroke-width="1"/></g></symbol>
   </defs>
 </svg>
 
 <header class="toolbar glass wrap" data-ds="sticky">
   <div class="toolbar-in">
-    <div class="brandmark"><svg class="icon" style="width:22px;height:22px"><use href="#logo"/></svg>결 · 공 · 동 · 브루 · 심 <small>같은 화면을 다섯 디자인으로</small></div>
+    <div class="brandmark"><svg class="icon" style="width:22px;height:22px"><use href="#logo"/></svg>결 · 공 · 동 · 브루 · 심 · 단 <small>같은 화면을 여섯 디자인으로</small></div>
     <div class="views">
       <div class="segmented" role="tablist" id="viewTabs">
         <button role="tab" data-view="tokens">토큰·컴포넌트</button>
@@ -375,6 +375,7 @@
         <button role="tab" data-style-set="dong">동</button>
         <button role="tab" data-style-set="bru">브루</button>
         <button role="tab" data-style-set="sim">심</button>
+        <button role="tab" data-style-set="dan">단</button>
       </div>
     </div>
     <div class="tool-group"><span>테마</span>
@@ -402,7 +403,7 @@
 
 <main class="wrap">
 <div class="vx-diffs">
-  <p class="vx-cmp"><a class="btn btn-secondary btn-sm" href="compare.html">다섯 디자인 나란히 보기</a></p>
+  <p class="vx-cmp"><a class="btn btn-secondary btn-sm" href="compare.html">여섯 디자인 나란히 보기</a></p>
   <details class="card vx-diff" data-for="gyeol" open>
     <summary>결 <small>비교 기준(결 표준 그대로) · 차분하고 단정한</small></summary>
     <div class="vx-grid">
@@ -410,7 +411,7 @@
       <div><b>강조</b><span><em>혁신 하늘 원색 #0084bb 하나</em>(주요 버튼도 원색, 링크 글자만 #0077a8)</span></div>
       <div><b>구조</b><span>1px 옅은 괘선, 그림자는 떠 있는 것만, 상태는 아이콘 모서리 점</span></div>
       <div><b>글자</b><span>Pretendard(없으면 Inter + Noto Sans KR), 본문 17px</span></div>
-      <div><b>크기</b><span>위 '크기'로 <em>보통·크게·아주 크게</em> — 글자와 버튼·입력칸이 함께 커짐(다섯 디자인 공통)</span></div>
+      <div><b>크기</b><span>위 '크기'로 <em>보통·크게·아주 크게</em> — 글자와 버튼·입력칸이 함께 커짐(여섯 디자인 공통)</span></div>
       <div><b>테마</b><span>라이트·다크</span></div>
     </div>
   </details>
@@ -439,15 +440,14 @@
     </div>
   </details>
   <details class="card vx-diff" data-for="bru" open hidden>
-    <summary>브루 <small>눈에 띄고 재미있는 · 네오브루탈리즘 만화 패널</small></summary>
+    <summary>브루 <small>눈에 띄고 재미있는 · 네오브루탈리즘 노랑 팝 메뉴판</small></summary>
     <div class="vx-grid">
-      <div><b>바탕</b><span><em>크림 + 옅은 망점</em>(노랑은 띠 구역·선택에만)</span></div>
-      <div><b>카드</b><span>흰 종이 + 굵은 먹선 + 위 색 띠가 <em>분홍 → 하늘 → 노랑</em> 차례로</span></div>
-      <div><b>창</b><span>랜딩 결과 카드·히어로 카드·대화상자는 <em>노랑 제목 띠 + 빨강·초록·보라 점</em></span></div>
-      <div><b>버튼</b><span>주요 <em>하늘</em> · 보조 <em>분홍</em> · 외곽선 <em>노랑</em>, 모두 먹 글자</span></div>
-      <div><b>강조</b><span>낱말 뒤 <em>분홍 상자</em>, 검은 이름표에 노랑 글자, 먹 표 머리, 빗금 진행 막대, 반짝이 별 둘</span></div>
-      <div><b>모양</b><span><em>모든 상자 각진 네모</em>(점·라디오·스위치까지). 점수 링·로딩 원만 둥글게</span></div>
-      <div><b>글꼴</b><span>제목·큰 숫자 <em>검은고딕</em>(포스터·표어) + 본문 Noto Sans KR, 쪽 번호 Space Mono</span></div>
+      <div><b>메인 노랑</b><span><em>주요 버튼</em>·고른 것(칩·탭·세그먼트·현재 메뉴)·창 제목 띠·낱말 강조 상자·띠 구역·모바일 탭바</span></div>
+      <div><b>서브 녹색</b><span>쨍한 잔디 녹색 하나 — <em>보조 버튼</em>·체크·스위치·끝난 단계·수치 줄(큰 면에는 쓰지 않음)</span></div>
+      <div><b>포인트</b><span>분홍은 지금 단계·쪽 번호·진행 막대·점수 링에만, 보라는 아바타·창 점</span></div>
+      <div><b>바탕·카드</b><span><em>복숭아빛 크림</em>(첫 화면·사이드바도), 아이보리 종이 + 굵은 먹선 + 딱딱한 그림자, 위 색 띠 <em>노랑 → 녹색 → 분홍</em></span></div>
+      <div><b>모양</b><span><em>둥근 모서리</em>(조작 8 · 카드 12 · 큰 판 16, 단보다 작게), 칩·배지·태그는 알약, 동그란 ⊕ 아이콘 버튼</span></div>
+      <div><b>글꼴</b><span>제목·큰 숫자 <em>검은고딕</em> + 본문 Noto Sans KR, 쪽 번호 Space Mono</span></div>
       <div><b>테마</b><span>라이트·다크 모두</span></div>
     </div>
   </details>
@@ -461,6 +461,18 @@
       <div><b>부품</b><span><em>아이콘 타일</em>(흰 반투명 둥근 네모, 고르면 파랑 채움), <em>4px 파랑 진행 밑줄</em> 탭, 보라→파랑 진행 막대</span></div>
       <div><b>모서리·글꼴</b><span>입력 10 · 카드 20 · 큰 판 32 · 버튼 알약, 제목 <em>마루부리(명조)</em> + 본문 Pretendard GOV</span></div>
       <div><b>업무앱</b><span>남색 사이드바(현재 메뉴 파랑 왼쪽 띠), 진한 회색 테두리 입력칸(KRDS)</span></div>
+    </div>
+  <details class="card vx-diff" data-for="dan" open hidden>
+    <summary>단 <small>깔끔하고 귀여운 · 가는 먹선, 파스텔 면, 알약</small></summary>
+    <div class="vx-grid">
+      <div><b>바탕</b><span>아주 옅은 회색 위 <em>흰 판 + 1.5px 먹 외곽선</em>, 그림자 없음, 큰 둥근 모서리(조작 14 · 카드 20 · 큰 판 28)</span></div>
+      <div><b>면</b><span>판 안의 상자는 <em>민트 → 연분홍 → 버터 → 옅은 하늘</em> 차례로</span></div>
+      <div><b>버튼</b><span>주요 <em>청록 알약</em> · 보조 <em>흰 알약 + 점선</em> · 외곽선 흰 알약 · 위험 산호, 모두 먹 글자</span></div>
+      <div><b>고른 것</b><span>칩·세그먼트·현재 메뉴·쪽 번호·스위치는 <em>겨자</em>, 체크·라디오는 청록, 오늘·고른 날·진행 막대는 <em>산호</em></span></div>
+      <div><b>귀여운 장치</b><span><em>노랑 형광펜</em> 강조, 대화상자·히어로 카드는 <em>겹친 종이 두 장</em>, 첫 화면 점선 궤도와 색 점, 떠 있는 세이지 알약 탭바</span></div>
+      <div><b>아이콘</b><span>동그라미 + 먹선, 상태는 파스텔 면 색으로</span></div>
+      <div><b>글꼴</b><span>제목 <em>주아</em>(동글동글한 제목체) + 본문 <em>SUIT</em></span></div>
+      <div><b>테마</b><span>라이트·다크 모두</span></div>
     </div>
   </details>
 </div>
@@ -1100,11 +1112,11 @@
 <section class="view" id="view-web" hidden>
   <div class="view-head">
     <div><h1 class="h3">웹 · 랜딩 페이지</h1><p class="meta">레일 + 괘선 구조, 어두운 띠 1회. 수치와 기관 수는 예시 데이터입니다.</p></div>
-    <span class="badge">예시 서비스 · 가온 점검</span>
+    <span class="badge">예시 서비스 · Lex6 디자인</span>
   </div>
   <div class="site">
     <header class="site-header">
-      <a class="logo" href="#web"><svg><use href="#logo"/></svg>가온</a>
+      <a class="logo" href="#web"><svg><use href="#logo"/></svg>Lex6 디자인</a>
       <nav><a href="#web">기능</a><a href="#web">요금</a><a href="#web">문서</a><a href="#web">소개</a></nav>
       <div class="right"><a class="btn btn-ghost hide-sm" href="#web">로그인</a><a class="btn btn-primary" href="#web">시작하기</a></div>
     </header>
@@ -1209,7 +1221,7 @@
     </div>
 
     <footer class="footer">
-      <div class="copy" style="display:grid;align-content:space-between;gap:16px"><a class="logo" href="#web"><svg><use href="#logo"/></svg>가온</a><span>© 가온 2026 · 예시 서비스</span></div>
+      <div class="copy" style="display:grid;align-content:space-between;gap:16px"><a class="logo" href="#web"><svg><use href="#logo"/></svg>Lex6 디자인</a><span>© 2026 Lex6 디자인 · 예시 서비스</span></div>
       <div><h4>제품</h4><ul><li><a href="#web">기능</a></li><li><a href="#web">요금</a></li><li><a href="#web">변경 이력</a></li></ul></div>
       <div><h4>개발자</h4><ul><li><a href="#web">문서</a></li><li><a href="#web">점검 항목</a></li><li><a href="#web">API</a></li></ul></div>
       <div><h4>기관</h4><ul><li><a href="#web">도입 사례</a></li><li><a href="#web">보안 인증</a></li><li><a href="#web">문의</a></li></ul></div>
@@ -1224,7 +1236,7 @@
   </div>
   <div class="shell">
     <aside class="sidebar">
-      <a class="logo" href="#webapp"><svg><use href="#logo"/></svg>가온</a>
+      <a class="logo" href="#webapp"><svg><use href="#logo"/></svg>Lex6 디자인</a>
       <button class="btn btn-primary btn-block"><svg class="icon icon-sm"><use href="#i-plus"/></svg>새 점검</button>
       <nav class="side-nav">
         <a href="#webapp" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>홈</a>
@@ -1244,7 +1256,7 @@
 
     <div class="main">
       <div class="main-top">
-        <div class="mobile-top"><a class="logo" href="#webapp"><svg><use href="#logo"/></svg>가온</a><button class="btn btn-primary btn-sm"><svg class="icon icon-sm"><use href="#i-plus"/></svg>새 점검</button></div>
+        <div class="mobile-top"><a class="logo" href="#webapp"><svg><use href="#logo"/></svg>Lex6 디자인</a><button class="btn btn-primary btn-sm"><svg class="icon icon-sm"><use href="#i-plus"/></svg>새 점검</button></div>
         <label class="search glass"><svg class="icon"><use href="#i-search"/></svg><input id="app-search" placeholder="프로젝트 이름이나 취약점으로 검색"><kbd>/</kbd></label>
         <div class="chips" data-single>
           <button class="chip" aria-pressed="true">전체 <span class="count">24</span></button>
@@ -1669,9 +1681,9 @@
 </script>
 
 <script>
-/* 비교 시안 전용: 디자인 전환. 테마(시스템·라이트·다크)는 다섯 디자인 모두 같은 '테마' 버튼을 따른다 */
+/* 비교 시안 전용: 디자인 전환. 테마(시스템·라이트·다크)는 여섯 디자인 모두 같은 '테마' 버튼을 따른다 */
 (function () {
-  var root = document.documentElement, KEY = "vx-style", STYLES = ["gyeol", "gong", "dong", "bru", "sim"], EMBED = root.classList.contains("vx-embed");
+  var root = document.documentElement, KEY = "vx-style", STYLES = ["gyeol", "gong", "dong", "bru", "sim", "dan"], EMBED = root.classList.contains("vx-embed");
   function store(k, v) { if (EMBED) return null; try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function repaint() {
     var cs = getComputedStyle(root);

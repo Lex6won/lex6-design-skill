@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Lex6">
-<title>다섯 디자인 비교</title>
+<title>여섯 디자인 비교</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <style>
-  /* 다섯 디자인 비교: 같은 화면을 결·공·동·브루·심로 나란히. 각 칸은 variants.html을 줄여 띄운 것 */
+  /* 여섯 디자인 비교: 같은 화면을 결·공·동·브루·심·단으로 나란히. 각 칸은 variants.html을 줄여 띄운 것 */
   body { background: var(--bg); color: var(--text-1); }
   .cmp-bar { position: sticky; top: 0; z-index: var(--z-header); background: var(--glass); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: inset 0 -1px 0 var(--line); }
   .cmp-bar-in { padding-block: var(--sp-3); padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px));
@@ -19,7 +19,7 @@
   .cmp-ctl { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-3); font-size: var(--fs-hint); }
   .cmp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5);
     padding-block: var(--sp-5) var(--sp-16); padding-left: max(var(--sp-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-4), env(safe-area-inset-right, 0px)); }
-  .cmp-grid.is-phone { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cmp-grid.is-phone { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .cmp-cell { margin: 0; min-width: 0; display: grid; gap: var(--sp-2); align-content: start; }
   .cmp-cell figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-2); }
   .cmp-cell figcaption b { font-size: var(--fs-lg); }
@@ -33,7 +33,7 @@
 </head>
 <body>
 <header class="cmp-bar"><div class="cmp-bar-in">
-  <div class="cmp-title">다섯 디자인 비교 <small>결 · 공 · 동 · 브루 · 심</small></div>
+  <div class="cmp-title">여섯 디자인 비교 <small>결 · 공 · 동 · 브루 · 심 · 단</small></div>
   <div class="cmp-ctl"><span>화면</span><div class="segmented" role="tablist" id="cmpView" aria-label="화면">
     <button role="tab" data-v="tokens">토큰·부품</button><button role="tab" data-v="controls">폼·도구</button><button role="tab" data-v="web">랜딩</button><button role="tab" data-v="webapp">업무앱</button><button role="tab" data-v="app">모바일</button></div></div>
   <div class="cmp-ctl"><span>보기</span><div class="segmented" role="tablist" id="cmpDevice" aria-label="보기 폭">
@@ -50,7 +50,8 @@
   <figure class="cmp-cell" data-style="gong"><figcaption><b>공</b><span>힘 있고 선명 · 블루→바이올렛 그라데이션</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="공 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="dong"><figcaption><b>동</b><span>둥글고 믿음직한 밝은 파랑 · 흰 판, 라임 선택</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="동 디자인" loading="eager"></iframe></div></figure>
   <figure class="cmp-cell" data-style="sim"><figcaption><b>심</b><span>격식·믿음직 · 남색 그라데이션·노랑 형광펜</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="심 디자인" loading="eager"></iframe></div></figure>
-  <figure class="cmp-cell" data-style="bru"><figcaption><b>브루</b><span>만화 패널 · 크림 바탕, 분홍·하늘·노랑, 각진 네모</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="브루 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="bru"><figcaption><b>브루</b><span>노랑 팝 메뉴판 · 메인 노랑, 서브 녹색, 굵은 먹선</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="브루 디자인" loading="eager"></iframe></div></figure>
+  <figure class="cmp-cell" data-style="dan"><figcaption><b>단</b><span>깔끔·귀여움 · 가는 먹선, 파스텔 면, 알약</span><a data-open>크게 보기</a></figcaption><div class="cmp-frame"><iframe title="단 디자인" loading="eager"></iframe></div></figure>
 </main>
 <script src="components.js"></script>
 <script>
