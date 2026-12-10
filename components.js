@@ -727,33 +727,83 @@
     calendar: (el) => Calendar(el, { mode: el.getAttribute("data-mode") || "single", value: parse(el.getAttribute("data-value")) }),
     ring: initRing, stagger: initStagger, sticky: initSticky,
   };
-  // Tables may also be static, preclassified documents. Keep author intent
-  // separate from the computed data-ds-cell so edited values can be classified again.
+  // Compare painted fragments rather than string length. Text nodes yield a
+  // rectangle per rendered line, even when a single word wraps at a cell edge.
+  function fitsOnOneLine(cell) {
+    const range = doc.createRange();
+    const walker = doc.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+    const rects = [];
+    while (walker.nextNode()) {
+      if (!walker.currentNode.textContent.trim()) continue;
+      range.selectNodeContents(walker.currentNode);
+      for (const rect of range.getClientRects()) {
+        if (rect.width && rect.height) rects.push(rect);
+      }
+    }
+    for (const item of cell.querySelectorAll("img, svg, input, select, textarea, canvas, video")) {
+      const rect = item.getBoundingClientRect();
+      if (rect.width && rect.height) rects.push(rect);
+    }
+    if (!rects.length) return true;
+    const style = getComputedStyle(cell);
+    const available = cell.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    let top = -Infinity, bottom = Infinity, left = Infinity, right = -Infinity;
+    for (const rect of rects) {
+      top = Math.max(top, rect.top);
+      bottom = Math.min(bottom, rect.bottom);
+      left = Math.min(left, rect.left);
+      right = Math.max(right, rect.right);
+      if (bottom <= top || right - left > available + 1) return false;
+    }
+    return true;
+  }
+
+  const readingTables = "table.table, [data-ds-document] table";
+  const cellResize = typeof ResizeObserver === "function" ? new ResizeObserver(entries => {
+    const affected = new Set(entries.map(e => e.target.closest("table")));
+    for (const table of affected) if (table && table.isConnected) alignTable(table);
+  }) : null;
+
   function alignTable(table) {
+    if (!table.getClientRects().length) {
+      if (cellResize) cellResize.observe(table);
+      return;
+    }
     let spans = [], group = null;
+    const changes = [];
     for (const row of table.rows) {
       if (row.parentElement !== group) { group = row.parentElement; spans = []; }
       let col = 0;
       for (const cell of row.cells) {
         while (spans[col] > 0) col++;
-        const text = cell.textContent.trim().replace(/\s+/gu, " ");
         const header = group.tagName === "THEAD" || (cell.tagName === "TH" && cell.scope !== "row" && cell.scope !== "rowgroup");
         let kind = header ? "header" : col === 0 ? "first" : "long";
         if (kind === "long") {
-          const override = cell.getAttribute("data-align");
-          const prose = cell.querySelector("br, p, ul, ol, pre, blockquote") || /[!?。！？]$|[가-힣]\.$|(?:습니다|합니다|이에요|입니다|하세요)$/.test(text);
-          if (override === "center" || (override !== "left" && !prose && Array.from(text).length <= 16)) kind = "short";
+          if (cellResize) cellResize.observe(cell);
+          if (fitsOnOneLine(cell)) kind = "short";
         }
-        cell.dataset.dsCell = kind;
+        if (cell.dataset.dsCell !== kind) changes.push([cell, kind]);
         for (let n = 0; n < cell.colSpan; n++) spans[col + n] = cell.rowSpan || Infinity;
         col += cell.colSpan;
       }
       spans = spans.map(v => v - 1);
     }
+    for (const [cell, kind] of changes) cell.dataset.dsCell = kind;
   }
 
+  function refreshTableLines() { doc.querySelectorAll(readingTables).forEach(alignTable); }
+  doc.addEventListener("ds:size", refreshTableLines);
+  if (!cellResize) window.addEventListener("resize", refreshTableLines);
+  if (doc.fonts) {
+    doc.fonts.ready.then(refreshTableLines);
+    doc.fonts.addEventListener("loadingdone", refreshTableLines);
+  }
+  window.addEventListener("beforeprint", refreshTableLines);
+  window.addEventListener("afterprint", refreshTableLines);
+
+
   function initReadingLayout(root) {
-    within(root || doc, "table.table, [data-ds-document] table").forEach(alignTable);
+    within(root || doc, readingTables).forEach(alignTable);
     within(root || doc, "[data-ds-figure]").forEach(el => {
       if (el.dataset.dsFigure === "diagram") {
         el.querySelectorAll("[data-ds-part]").forEach((part, i) => {

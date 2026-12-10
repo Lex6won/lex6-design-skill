@@ -125,7 +125,7 @@
 - 필터 바: 검색 + 상태 선택(`data-prefix`) + 기간 + "+ 조건 추가"(점선 칩) + 오른쪽 끝에 "필터 초기화".
 - 표 선택: `table#id[data-ds="table"]`의 첫 열에 `.check-cell`을 둔다. 일괄 바는 `data-ds-bulk-for="id"`이고, 고른 건수는 `[data-ds-count]`. 고른 행은 옅은 하늘색이 된다.
 - 정렬: 머리글 `th[aria-sort] > button`. 숫자·날짜 칸은 `data-sort="2026-11-18"`처럼 정렬용 값을 단다.
-- 짧은 금액·수량은 가운데 정렬(`.num`)과 `tabular-nums`. 문서번호·경로는 `.mono`.
+- 금액·수량도 다른 본문 칸과 같은 한 줄 판정으로 정렬(`.num`)과 `tabular-nums`. 문서번호·경로는 `.mono`.
 - 표는 반드시 `.table-wrap` 안에 둔다. 좁은 화면에서는 표가 최소 640px를 유지하고 상자 안에서 가로로 스크롤한다. 칸을 줄여 글자가 세로로 꺾이게 두지 않는다. 휴대폰이 주 사용 환경이면 표 대신 카드 목록(`.list-card`)으로 바꾼다.
 - 상세 화면의 이름–값은 `.desc-list`, 자주 묻는 질문은 `details.accordion`(첫 항목만 펼쳐 둔다), 참여자는 `.avatar-group`(4명 넘으면 "+n").
 

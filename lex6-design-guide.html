@@ -87,11 +87,11 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 
 ## 표 정렬과 문서 모션
 
-표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열의 짧은 값은 가운데, 문장·긴 설명은 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 상태·날짜·수량·짧은 용어는 가운데, 풀이·조건·예외·여러 줄 목록은 왼쪽으로 읽습니다. 자동 분류는 공백을 정리한 뒤 16자 이하의 한 줄 값을 짧게 봅니다. 문장과 목록은 왼쪽이 우선이며, 둘째 열부터 의미상 예외는 셀의 `data-align="center|left"`로 지정합니다.
+표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 너비·글자 크기·글꼴이 바뀌면 다시 측정합니다. 같은 문장도 넓은 칸에서는 가운데, 좁은 칸에서는 왼쪽이 될 수 있습니다. 강제 줄바꿈과 인라인 강조가 섞여 있어도 화면에 표시되는 줄을 기준으로 합니다.
 
 웹·모바일과 같은 규칙을 HTML 교재·보고서·책자에도 적용합니다. 문서의 `body`에 `data-ds-document`를 붙이고, 도식 컨테이너에는 `data-ds-figure="diagram"`과 자식 `data-ds-part`, 그래프에는 `data-ds-figure="chart"`와 막대·그림 영역 `data-ds-plot`을 붙입니다. 도식은 단계 순서대로, 그래프는 처음 화면에 들어올 때 한 번만 나타납니다. 버튼과 펼치기 제목은 누를 때만 짧게 반응합니다. 본문은 처음부터 읽을 수 있어야 하며 인쇄·움직임 줄이기·스크립트 비활성 환경에서는 최종 상태로 제공합니다.
 
-동적으로 표를 바꾼 뒤에는 `ds.init(표 요소)`로 갱신합니다. 단일 HTML을 배포할 때는 표준 CSS·JS를 내장하고, 스크립트 없이 읽을 수 있도록 자동 분류한 셀의 `data-ds-cell`도 HTML에 저장합니다.
+동적으로 표를 바꾼 뒤에는 `ds.init(표 요소)`로 갱신합니다. 단일 HTML을 배포할 때는 표준 CSS·JS를 내장하고, 스크립트 없이 읽을 수 있도록 자동 분류한 셀의 `data-ds-cell`도 HTML에 저장합니다. 문서의 일반 텍스트 본문 칸은 내용을 `<span class="ds-static-lines">`로 감싸면 스크립트가 꺼져도 한 줄은 가운데에 놓이고 자동으로 감긴 줄은 왼쪽에서 시작합니다.
 
 ## 완료 전 확인
 - 390·768·1440px 폭, 라이트·다크, 크기 단계(보통·크게·아주 크게)에서 넘침·잘림이 없는지 본다.
@@ -1034,7 +1034,6 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
   text-align: center;
 }
 :is(table.table, [data-ds-document] table) tr > :is(td, th)[data-ds-cell="long"] { text-align: left; }
-:is(table.table, [data-ds-document] table) tr > td:not(:first-child):not([data-ds-cell])[data-align="center"] { text-align: center; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-ds-figure="diagram"][data-ds-seen] [data-ds-part] {
@@ -1054,6 +1053,11 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
 @media print, (prefers-reduced-motion: reduce) {
   [data-ds-figure] :is([data-ds-plot], [data-ds-part]),
   [data-ds-document] :is(button, summary) { animation: none !important; transition: none !important; }
+}
+
+@media (scripting: none) {
+  :is(table.table, [data-ds-document] table) tr > [data-ds-cell]:has(> .ds-static-lines) { text-align: center; }
+  .ds-static-lines { display: inline-block; max-width: 100%; text-align: left; vertical-align: middle; }
 }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">
@@ -3115,9 +3119,9 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 <h3>부품 이름(새로 만들지 말고 그대로 쓴다)</h3>
 <p><code>.btn</code> (<code>.btn-primary</code> <code>.btn-secondary</code> <code>.btn-outline</code> <code>.btn-ghost</code> <code>.btn-danger</code>, 크기 <code>.btn-sm</code> <code>.btn-lg</code> <code>.btn-xl</code>) · <code>.field</code> <code>.label</code> <code>.hint</code> <code>.input</code> <code>.select</code> <code>.textarea</code> <code>.input-group</code> · <code>.card</code> <code>.media-card</code> · <code>.badge</code>(<code>--accent</code> <code>--success</code> <code>--warning</code> <code>--danger</code>) · <code>.chip</code> <code>.segmented</code> <code>.tabs</code>(role="tablist") · <code>.table-wrap &gt; .table</code> · <code>.alert</code>(<code>--info</code> <code>--success</code> <code>--warning</code> <code>--danger</code>) · <code>ds.toast()</code> · <code>dialog.dialog</code> <code>dialog.drawer</code> <code>dialog.palette</code> · <code>.progress</code> <code>.progress-steps</code> <code>.timeline</code> <code>.empty</code> · 동작: <code>data-ds="select|multiselect|datepicker|calendar|menu|dropzone|table|stagger|ring|sticky"</code>, <code>data-ds-open</code>, <code>data-ds-countup</code>.</p>
 <h3>표 정렬과 문서 모션</h3>
-<p>표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열의 짧은 값은 가운데, 문장·긴 설명은 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 상태·날짜·수량·짧은 용어는 가운데, 풀이·조건·예외·여러 줄 목록은 왼쪽으로 읽습니다. 자동 분류는 공백을 정리한 뒤 16자 이하의 한 줄 값을 짧게 봅니다. 문장과 목록은 왼쪽이 우선이며, 둘째 열부터 의미상 예외는 셀의 <code>data-align="center|left"</code>로 지정합니다.</p>
+<p>표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 너비·글자 크기·글꼴이 바뀌면 다시 측정합니다. 같은 문장도 넓은 칸에서는 가운데, 좁은 칸에서는 왼쪽이 될 수 있습니다. 강제 줄바꿈과 인라인 강조가 섞여 있어도 화면에 표시되는 줄을 기준으로 합니다.</p>
 <p>웹·모바일과 같은 규칙을 HTML 교재·보고서·책자에도 적용합니다. 문서의 <code>body</code>에 <code>data-ds-document</code>를 붙이고, 도식 컨테이너에는 <code>data-ds-figure="diagram"</code>과 자식 <code>data-ds-part</code>, 그래프에는 <code>data-ds-figure="chart"</code>와 막대·그림 영역 <code>data-ds-plot</code>을 붙입니다. 도식은 단계 순서대로, 그래프는 처음 화면에 들어올 때 한 번만 나타납니다. 버튼과 펼치기 제목은 누를 때만 짧게 반응합니다. 본문은 처음부터 읽을 수 있어야 하며 인쇄·움직임 줄이기·스크립트 비활성 환경에서는 최종 상태로 제공합니다.</p>
-<p>동적으로 표를 바꾼 뒤에는 <code>ds.init(표 요소)</code>로 갱신합니다. 단일 HTML을 배포할 때는 표준 CSS·JS를 내장하고, 스크립트 없이 읽을 수 있도록 자동 분류한 셀의 <code>data-ds-cell</code>도 HTML에 저장합니다.</p>
+<p>동적으로 표를 바꾼 뒤에는 <code>ds.init(표 요소)</code>로 갱신합니다. 단일 HTML을 배포할 때는 표준 CSS·JS를 내장하고, 스크립트 없이 읽을 수 있도록 자동 분류한 셀의 <code>data-ds-cell</code>도 HTML에 저장합니다. 문서의 일반 텍스트 본문 칸은 내용을 <code>&lt;span class="ds-static-lines"&gt;</code>로 감싸면 스크립트가 꺼져도 한 줄은 가운데에 놓이고 자동으로 감긴 줄은 왼쪽에서 시작합니다.</p>
 <h3>완료 전 확인</h3>
 <ul><li>390·768·1440px 폭, 라이트·다크, 크기 단계(보통·크게·아주 크게)에서 넘침·잘림이 없는지 본다.</li><li>이 표준의 <code>tools/layout-audit.html?src=&lt;내 페이지&gt;&amp;views=&lt;해시 화면들&gt;</code>로 자동 점검할 수 있다(결과 끝의 '점검 범위' 줄까지 확인).</li></ul>
     </section>
@@ -4968,33 +4972,83 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
     calendar: (el) => Calendar(el, { mode: el.getAttribute("data-mode") || "single", value: parse(el.getAttribute("data-value")) }),
     ring: initRing, stagger: initStagger, sticky: initSticky,
   };
-  // Tables may also be static, preclassified documents. Keep author intent
-  // separate from the computed data-ds-cell so edited values can be classified again.
+  // Compare painted fragments rather than string length. Text nodes yield a
+  // rectangle per rendered line, even when a single word wraps at a cell edge.
+  function fitsOnOneLine(cell) {
+    const range = doc.createRange();
+    const walker = doc.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+    const rects = [];
+    while (walker.nextNode()) {
+      if (!walker.currentNode.textContent.trim()) continue;
+      range.selectNodeContents(walker.currentNode);
+      for (const rect of range.getClientRects()) {
+        if (rect.width && rect.height) rects.push(rect);
+      }
+    }
+    for (const item of cell.querySelectorAll("img, svg, input, select, textarea, canvas, video")) {
+      const rect = item.getBoundingClientRect();
+      if (rect.width && rect.height) rects.push(rect);
+    }
+    if (!rects.length) return true;
+    const style = getComputedStyle(cell);
+    const available = cell.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    let top = -Infinity, bottom = Infinity, left = Infinity, right = -Infinity;
+    for (const rect of rects) {
+      top = Math.max(top, rect.top);
+      bottom = Math.min(bottom, rect.bottom);
+      left = Math.min(left, rect.left);
+      right = Math.max(right, rect.right);
+      if (bottom <= top || right - left > available + 1) return false;
+    }
+    return true;
+  }
+
+  const readingTables = "table.table, [data-ds-document] table";
+  const cellResize = typeof ResizeObserver === "function" ? new ResizeObserver(entries => {
+    const affected = new Set(entries.map(e => e.target.closest("table")));
+    for (const table of affected) if (table && table.isConnected) alignTable(table);
+  }) : null;
+
   function alignTable(table) {
+    if (!table.getClientRects().length) {
+      if (cellResize) cellResize.observe(table);
+      return;
+    }
     let spans = [], group = null;
+    const changes = [];
     for (const row of table.rows) {
       if (row.parentElement !== group) { group = row.parentElement; spans = []; }
       let col = 0;
       for (const cell of row.cells) {
         while (spans[col] > 0) col++;
-        const text = cell.textContent.trim().replace(/\s+/gu, " ");
         const header = group.tagName === "THEAD" || (cell.tagName === "TH" && cell.scope !== "row" && cell.scope !== "rowgroup");
         let kind = header ? "header" : col === 0 ? "first" : "long";
         if (kind === "long") {
-          const override = cell.getAttribute("data-align");
-          const prose = cell.querySelector("br, p, ul, ol, pre, blockquote") || /[!?。！？]$|[가-힣]\.$|(?:습니다|합니다|이에요|입니다|하세요)$/.test(text);
-          if (override === "center" || (override !== "left" && !prose && Array.from(text).length <= 16)) kind = "short";
+          if (cellResize) cellResize.observe(cell);
+          if (fitsOnOneLine(cell)) kind = "short";
         }
-        cell.dataset.dsCell = kind;
+        if (cell.dataset.dsCell !== kind) changes.push([cell, kind]);
         for (let n = 0; n < cell.colSpan; n++) spans[col + n] = cell.rowSpan || Infinity;
         col += cell.colSpan;
       }
       spans = spans.map(v => v - 1);
     }
+    for (const [cell, kind] of changes) cell.dataset.dsCell = kind;
   }
 
+  function refreshTableLines() { doc.querySelectorAll(readingTables).forEach(alignTable); }
+  doc.addEventListener("ds:size", refreshTableLines);
+  if (!cellResize) window.addEventListener("resize", refreshTableLines);
+  if (doc.fonts) {
+    doc.fonts.ready.then(refreshTableLines);
+    doc.fonts.addEventListener("loadingdone", refreshTableLines);
+  }
+  window.addEventListener("beforeprint", refreshTableLines);
+  window.addEventListener("afterprint", refreshTableLines);
+
+
   function initReadingLayout(root) {
-    within(root || doc, "table.table, [data-ds-document] table").forEach(alignTable);
+    within(root || doc, readingTables).forEach(alignTable);
     within(root || doc, "[data-ds-figure]").forEach(el => {
       if (el.dataset.dsFigure === "diagram") {
         el.querySelectorAll("[data-ds-part]").forEach((part, i) => {
@@ -5300,11 +5354,11 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 
 ## 표 정렬과 문서 모션
 
-표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열의 짧은 값은 가운데, 문장·긴 설명은 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 상태·날짜·수량·짧은 용어는 가운데, 풀이·조건·예외·여러 줄 목록은 왼쪽으로 읽습니다. 자동 분류는 공백을 정리한 뒤 16자 이하의 한 줄 값을 짧게 봅니다. 문장과 목록은 왼쪽이 우선이며, 둘째 열부터 의미상 예외는 셀의 `data-align="center|left"`로 지정합니다.
+표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 너비·글자 크기·글꼴이 바뀌면 다시 측정합니다. 같은 문장도 넓은 칸에서는 가운데, 좁은 칸에서는 왼쪽이 될 수 있습니다. 강제 줄바꿈과 인라인 강조가 섞여 있어도 화면에 표시되는 줄을 기준으로 합니다.
 
 웹·모바일과 같은 규칙을 HTML 교재·보고서·책자에도 적용합니다. 문서의 `body`에 `data-ds-document`를 붙이고, 도식 컨테이너에는 `data-ds-figure="diagram"`과 자식 `data-ds-part`, 그래프에는 `data-ds-figure="chart"`와 막대·그림 영역 `data-ds-plot`을 붙입니다. 도식은 단계 순서대로, 그래프는 처음 화면에 들어올 때 한 번만 나타납니다. 버튼과 펼치기 제목은 누를 때만 짧게 반응합니다. 본문은 처음부터 읽을 수 있어야 하며 인쇄·움직임 줄이기·스크립트 비활성 환경에서는 최종 상태로 제공합니다.
 
-동적으로 표를 바꾼 뒤에는 `ds.init(표 요소)`로 갱신합니다. 단일 HTML을 배포할 때는 표준 CSS·JS를 내장하고, 스크립트 없이 읽을 수 있도록 자동 분류한 셀의 `data-ds-cell`도 HTML에 저장합니다.
+동적으로 표를 바꾼 뒤에는 `ds.init(표 요소)`로 갱신합니다. 단일 HTML을 배포할 때는 표준 CSS·JS를 내장하고, 스크립트 없이 읽을 수 있도록 자동 분류한 셀의 `data-ds-cell`도 HTML에 저장합니다. 문서의 일반 텍스트 본문 칸은 내용을 `<span class="ds-static-lines">`로 감싸면 스크립트가 꺼져도 한 줄은 가운데에 놓이고 자동으로 감긴 줄은 왼쪽에서 시작합니다.
 
 ## 완료 전 확인
 - 390·768·1440px 폭, 라이트·다크, 크기 단계(보통·크게·아주 크게)에서 넘침·잘림이 없는지 본다.
@@ -5412,7 +5466,7 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 | 미디어 카드 | 타일(모서리 24) 아래에 제목·설명을 타일 **밖에** 둔다(Refero 방식) |
 | 아이콘 상자 | **무채색**: 흰 바탕 + 1px 링 + 잉크색 선 아이콘(36px, 작은 것 28px). 무엇인지는 아이콘 모양(챗봇=말풍선, 대시보드=차트, 회의록=문서)이 알려 준다. 상태는 오른쪽 위 10px 점(`data-status="danger·warning·success·active"`) 하나로만 표시한다. 색 바탕 이니셜·파스텔 의미색 상자는 쓰지 않는다 |
 | 배지 | 높이 22, 모서리 6, 옅은 의미색 바탕 + 진한 같은 색 글자, 필요하면 점(`.dot`) |
-| 표 | 가로 괘선만 쓰고, 머리글은 13px `--text-3`. 표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열의 짧은 값은 가운데, 문장·긴 설명은 왼쪽 정렬합니다. 숫자는 `tabular-nums`. 행 hover 때 `--bg-subtle` |
+| 표 | 가로 괘선만 쓰고, 머리글은 13px `--text-3`. 표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자는 `tabular-nums`. 행 hover 때 `--bg-subtle` |
 | 수치 줄 | 4칸, 칸 사이 세로 괘선, 숫자 32px 굵기 500 |
 | 타임라인 | 처리 단계·변경 이력. 현재 단계만 하늘색 점. 누군가의 처리를 기다리는 단계는 `.is-waiting`으로 점이 은은하게 퍼진다(변경 이력·안내용 단계에는 쓰지 않는다) |
 | 유리 | 고정 상단바·모바일 탭바에만. `saturate(180%) blur(20px)` |
@@ -5462,11 +5516,11 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 
 ## 표 정렬과 문서 모션
 
-표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열의 짧은 값은 가운데, 문장·긴 설명은 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 상태·날짜·수량·짧은 용어는 가운데, 풀이·조건·예외·여러 줄 목록은 왼쪽으로 읽습니다. 자동 분류는 공백을 정리한 뒤 16자 이하의 한 줄 값을 짧게 봅니다. 문장과 목록은 왼쪽이 우선이며, 둘째 열부터 의미상 예외는 셀의 `data-align="center|left"`로 지정합니다.
+표 제목(caption)·열 제목·첫 열은 항상 가운데 정렬합니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 너비·글자 크기·글꼴이 바뀌면 다시 측정합니다. 같은 문장도 넓은 칸에서는 가운데, 좁은 칸에서는 왼쪽이 될 수 있습니다. 강제 줄바꿈과 인라인 강조가 섞여 있어도 화면에 표시되는 줄을 기준으로 합니다.
 
 웹·모바일과 같은 규칙을 HTML 교재·보고서·책자에도 적용합니다. 문서의 `body`에 `data-ds-document`를 붙이고, 도식 컨테이너에는 `data-ds-figure="diagram"`과 자식 `data-ds-part`, 그래프에는 `data-ds-figure="chart"`와 막대·그림 영역 `data-ds-plot`을 붙입니다. 도식은 단계 순서대로, 그래프는 처음 화면에 들어올 때 한 번만 나타납니다. 버튼과 펼치기 제목은 누를 때만 짧게 반응합니다. 본문은 처음부터 읽을 수 있어야 하며 인쇄·움직임 줄이기·스크립트 비활성 환경에서는 최종 상태로 제공합니다.
 
-동적으로 표를 바꾼 뒤에는 `ds.init(표 요소)`로 갱신합니다. 단일 HTML을 배포할 때는 표준 CSS·JS를 내장하고, 스크립트 없이 읽을 수 있도록 자동 분류한 셀의 `data-ds-cell`도 HTML에 저장합니다.
+동적으로 표를 바꾼 뒤에는 `ds.init(표 요소)`로 갱신합니다. 단일 HTML을 배포할 때는 표준 CSS·JS를 내장하고, 스크립트 없이 읽을 수 있도록 자동 분류한 셀의 `data-ds-cell`도 HTML에 저장합니다. 문서의 일반 텍스트 본문 칸은 내용을 `<span class="ds-static-lines">`로 감싸면 스크립트가 꺼져도 한 줄은 가운데에 놓이고 자동으로 감긴 줄은 왼쪽에서 시작합니다.
 
 ## 6. 문구 규칙 (한국어)
 
@@ -5711,7 +5765,7 @@ T=~/.claude/skills/lex6-design-skill/tools
 - 필터 바: 검색 + 상태 선택(`data-prefix`) + 기간 + "+ 조건 추가"(점선 칩) + 오른쪽 끝에 "필터 초기화".
 - 표 선택: `table#id[data-ds="table"]`의 첫 열에 `.check-cell`을 둔다. 일괄 바는 `data-ds-bulk-for="id"`이고, 고른 건수는 `[data-ds-count]`. 고른 행은 옅은 하늘색이 된다.
 - 정렬: 머리글 `th[aria-sort] > button`. 숫자·날짜 칸은 `data-sort="2026-11-18"`처럼 정렬용 값을 단다.
-- 짧은 금액·수량은 가운데 정렬(`.num`)과 `tabular-nums`. 문서번호·경로는 `.mono`.
+- 금액·수량도 다른 본문 칸과 같은 한 줄 판정으로 정렬(`.num`)과 `tabular-nums`. 문서번호·경로는 `.mono`.
 - 표는 반드시 `.table-wrap` 안에 둔다. 좁은 화면에서는 표가 최소 640px를 유지하고 상자 안에서 가로로 스크롤한다. 칸을 줄여 글자가 세로로 꺾이게 두지 않는다. 휴대폰이 주 사용 환경이면 표 대신 카드 목록(`.list-card`)으로 바꾼다.
 - 상세 화면의 이름–값은 `.desc-list`, 자주 묻는 질문은 `details.accordion`(첫 항목만 펼쳐 둔다), 참여자는 `.avatar-group`(4명 넘으면 "+n").
 

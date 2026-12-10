@@ -660,7 +660,6 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
   text-align: center;
 }
 :is(table.table, [data-ds-document] table) tr > :is(td, th)[data-ds-cell="long"] { text-align: left; }
-:is(table.table, [data-ds-document] table) tr > td:not(:first-child):not([data-ds-cell])[data-align="center"] { text-align: center; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-ds-figure="diagram"][data-ds-seen] [data-ds-part] {
@@ -680,4 +679,9 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
 @media print, (prefers-reduced-motion: reduce) {
   [data-ds-figure] :is([data-ds-plot], [data-ds-part]),
   [data-ds-document] :is(button, summary) { animation: none !important; transition: none !important; }
+}
+
+@media (scripting: none) {
+  :is(table.table, [data-ds-document] table) tr > [data-ds-cell]:has(> .ds-static-lines) { text-align: center; }
+  .ds-static-lines { display: inline-block; max-width: 100%; text-align: left; vertical-align: middle; }
 }

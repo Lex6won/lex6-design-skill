@@ -270,14 +270,23 @@ document.getElementById("f").addEventListener("load", async () => {
     const book = d.createElement("article");
     book.setAttribute("data-ds-document", "");
     book.innerHTML = '<table><caption>업무 유형</caption><thead><tr><th>용어</th><th>상태</th></tr></thead><tbody><tr><td rowspan="2">여러 줄이 되어도 가운데 읽는 첫 열</td><td>검토 중</td></tr><tr><td>담당 부서가 자료의 권한을 확인하고 승인합니다.</td></tr></tbody></table>';
-    d.body.appendChild(book); w.ds.init(book);
+    d.body.appendChild(book);
     const table = book.querySelector("table");
+    table.style.cssText = "width:220px;table-layout:fixed;font-size:16px";
+    const longCell = table.rows[2].cells[0];
     const aligned = el => w.getComputedStyle(el).textAlign;
-    ok("문서 표 제목·머리글·첫 열·짧은 값 가운데", [table.caption, ...table.rows[0].cells, ...table.rows[1].cells].every(el => aligned(el) === "center"));
-    ok("병합된 첫 열 옆의 긴 설명은 왼쪽", aligned(table.rows[2].cells[0]) === "left");
-    table.rows[1].cells[1].textContent = "검토 일정을 확인하고 조정합니다.";
+    w.ds.init(book);
+    ok("문서 표 제목·머리글·첫 열·한 줄 가운데", [table.caption, ...table.rows[0].cells, ...table.rows[1].cells].every(el => aligned(el) === "center"));
+    ok("병합된 첫 열 옆 여러 줄은 왼쪽", aligned(longCell) === "left");
+    table.style.width = "1100px";
+    await until(() => aligned(longCell) === "center");
+    ok("같은 긴 문장이 넓은 칸에 한 줄이면 자동으로 가운데", aligned(longCell) === "center");
+    longCell.innerHTML = "한 줄<br>두 줄";
     w.ds.init(table);
-    ok("바뀐 값도 재분류", aligned(table.rows[1].cells[1]) === "left");
+    ok("짧아도 두 줄이면 왼쪽", aligned(longCell) === "left");
+    longCell.innerHTML = "가운데 <strong>강조</strong> 문장입니다.";
+    w.ds.init(table);
+    ok("강조가 섞인 한 줄 문장은 가운데", aligned(longCell) === "center");
     book.remove();
 
     ok("스크립트 오류 없음", errs.length === 0, errs.join(" | "));
