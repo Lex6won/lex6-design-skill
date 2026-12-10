@@ -160,10 +160,10 @@ html::after {
 
 /* ---------- 데이터: 표·목록·수치 ---------- */
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); }
-.table th { text-align: left; font-weight: var(--fw-medium); color: var(--text-3); font-size: var(--fs-hint); padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table th { text-align: center; font-weight: var(--fw-medium); color: var(--text-3); font-size: var(--fs-hint); padding: 10px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .table td { padding: 14px 16px; border-bottom: 1px solid var(--line); color: var(--text-1); vertical-align: middle; overflow-wrap: normal; }
 .table tr:hover td { background: var(--bg-subtle); }
-.table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } /* 숫자·날짜는 한 줄 */
+.table .num { font-variant-numeric: tabular-nums; white-space: nowrap; } /* 숫자·날짜는 한 줄 */
 .table-wrap > .table { min-width: max(640px, calc(var(--fs-ui) * 44)); } /* 글자 크기 단계가 커지면 표도 넓어진다 */ /* 좁은 화면에서는 칸을 짜부라뜨리지 않고 가로로 스크롤한다 */
 .table-wrap { position: relative; /* 안의 절대 위치 요소(화면 읽기 전용 글자 등)가 스크롤 상자 밖으로 새어 페이지를 넓히지 않게 */ overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); background: var(--surface); }
 
@@ -647,4 +647,37 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
 }
 @media print {
   .stagger > *, .mask-reveal .line > span { opacity: 1 !important; animation: none !important; }
+}
+
+/* Reading tables: the same order applies on screen, on paper and in a single-file book. */
+:is(table.table, [data-ds-document] table) caption,
+:is(table.table, [data-ds-document] table) tr > :is(th, td):first-child,
+:is(table.table, [data-ds-document] table) tr > th:not([scope="row"]):not([scope="rowgroup"]),
+:is(table.table, [data-ds-document] table) thead > tr > *,
+:is(table.table, [data-ds-document] table) tr > [data-ds-cell="first"],
+:is(table.table, [data-ds-document] table) tr > [data-ds-cell="short"],
+:is(table.table, [data-ds-document] table) tr > [data-ds-cell="header"] {
+  text-align: center;
+}
+:is(table.table, [data-ds-document] table) tr > :is(td, th)[data-ds-cell="long"] { text-align: left; }
+:is(table.table, [data-ds-document] table) tr > td:not(:first-child):not([data-ds-cell])[data-align="center"] { text-align: center; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-ds-figure="diagram"][data-ds-seen] [data-ds-part] {
+    animation: ds-document-step var(--dur, 200ms) var(--ease-out) backwards;
+    animation-delay: calc(var(--ds-part-index, 0) * var(--stagger, 40ms));
+  }
+  [data-ds-figure="chart"][data-ds-seen] [data-ds-plot] {
+    animation: ds-document-plot var(--dur-slow, 300ms) var(--ease-out) backwards;
+  }
+  [data-ds-document] :is(button:not(:disabled), summary) {
+    transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  [data-ds-document] :is(button:not(:disabled), summary):active { transform: translateY(1px); }
+}
+@keyframes ds-document-step { from { opacity: .6; } to { opacity: 1; } }
+@keyframes ds-document-plot { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media print, (prefers-reduced-motion: reduce) {
+  [data-ds-figure] :is([data-ds-plot], [data-ds-part]),
+  [data-ds-document] :is(button, summary) { animation: none !important; transition: none !important; }
 }

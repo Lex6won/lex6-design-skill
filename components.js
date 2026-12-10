@@ -727,7 +727,47 @@
     calendar: (el) => Calendar(el, { mode: el.getAttribute("data-mode") || "single", value: parse(el.getAttribute("data-value")) }),
     ring: initRing, stagger: initStagger, sticky: initSticky,
   };
+  // Tables may also be static, preclassified documents. Keep author intent
+  // separate from the computed data-ds-cell so edited values can be classified again.
+  function alignTable(table) {
+    let spans = [], group = null;
+    for (const row of table.rows) {
+      if (row.parentElement !== group) { group = row.parentElement; spans = []; }
+      let col = 0;
+      for (const cell of row.cells) {
+        while (spans[col] > 0) col++;
+        const text = cell.textContent.trim().replace(/\s+/gu, " ");
+        const header = group.tagName === "THEAD" || (cell.tagName === "TH" && cell.scope !== "row" && cell.scope !== "rowgroup");
+        let kind = header ? "header" : col === 0 ? "first" : "long";
+        if (kind === "long") {
+          const override = cell.getAttribute("data-align");
+          const prose = cell.querySelector("br, p, ul, ol, pre, blockquote") || /[!?。！？]$|[가-힣]\.$|(?:습니다|합니다|이에요|입니다|하세요)$/.test(text);
+          if (override === "center" || (override !== "left" && !prose && Array.from(text).length <= 16)) kind = "short";
+        }
+        cell.dataset.dsCell = kind;
+        for (let n = 0; n < cell.colSpan; n++) spans[col + n] = cell.rowSpan || Infinity;
+        col += cell.colSpan;
+      }
+      spans = spans.map(v => v - 1);
+    }
+  }
+
+  function initReadingLayout(root) {
+    within(root || doc, "table.table, [data-ds-document] table").forEach(alignTable);
+    within(root || doc, "[data-ds-figure]").forEach(el => {
+      if (el.dataset.dsFigure === "diagram") {
+        el.querySelectorAll("[data-ds-part]").forEach((part, i) => {
+          part.style.setProperty("--ds-part-index", Math.min(i, 8));
+        });
+      }
+      if (el.hasAttribute("data-ds-seen") || el.__dsFigureArmed || reduced()) return;
+      el.__dsFigureArmed = true;
+      whenVisible(el, () => el.setAttribute("data-ds-seen", ""));
+    });
+  }
+
   function init(root) {
+    initReadingLayout(root);
     $$("[data-ds]", root).forEach((el) => {
       if (el.__ds) return;
       const fn = INIT[el.getAttribute("data-ds")];

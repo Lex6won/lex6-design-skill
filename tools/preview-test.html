@@ -267,6 +267,19 @@ document.getElementById("f").addEventListener("load", async () => {
     const want = w.getComputedStyle(probe).backgroundColor; probe.remove();
     ok("다크: 선택 날짜 배경 = --accent-strong", w.getComputedStyle(sel).backgroundColor === want && want !== "rgba(0, 0, 0, 0)", w.getComputedStyle(sel).backgroundColor + " / 기대 " + want);
 
+    const book = d.createElement("article");
+    book.setAttribute("data-ds-document", "");
+    book.innerHTML = '<table><caption>업무 유형</caption><thead><tr><th>용어</th><th>상태</th></tr></thead><tbody><tr><td rowspan="2">여러 줄이 되어도 가운데 읽는 첫 열</td><td>검토 중</td></tr><tr><td>담당 부서가 자료의 권한을 확인하고 승인합니다.</td></tr></tbody></table>';
+    d.body.appendChild(book); w.ds.init(book);
+    const table = book.querySelector("table");
+    const aligned = el => w.getComputedStyle(el).textAlign;
+    ok("문서 표 제목·머리글·첫 열·짧은 값 가운데", [table.caption, ...table.rows[0].cells, ...table.rows[1].cells].every(el => aligned(el) === "center"));
+    ok("병합된 첫 열 옆의 긴 설명은 왼쪽", aligned(table.rows[2].cells[0]) === "left");
+    table.rows[1].cells[1].textContent = "검토 일정을 확인하고 조정합니다.";
+    w.ds.init(table);
+    ok("바뀐 값도 재분류", aligned(table.rows[1].cells[1]) === "left");
+    book.remove();
+
     ok("스크립트 오류 없음", errs.length === 0, errs.join(" | "));
   } catch (e) { res.push("ERROR " + e.message + " " + e.stack); }
   out.textContent = res.join("\n");
