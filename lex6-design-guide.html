@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
 ==================== AI에게 (FOR AI ASSISTANTS) — 이 주석부터 읽으세요 ====================
-이 파일 하나가 "Lex6 디자인 스킬 v2.6"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 여섯 디자인)와 안내가 나옵니다.
+이 파일 하나가 "Lex6 디자인 스킬 v2.7"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 여섯 디자인)와 안내가 나옵니다.
 사용자가 화면(웹페이지·랜딩·대시보드·업무 도구·모바일 앱·HTML 시안)을 만들어 달라고 하면 아래 순서를 따릅니다.
 
 1. 값과 부품은 이 파일에서 그대로 가져옵니다. 값을 지어내지 않습니다.
@@ -92,6 +92,14 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 표마다 `.report-table`로 감싸고 `caption`, `thead`, `th scope="col"`을 쓴다. 표 제목과 열·행 제목은 가운데 정렬한다. 긴 설명이 첫 열에 있으면 `td`를 사용한다. 본문은 실제 한 줄이면 가운데, 여러 줄이면 왼쪽으로 정렬한다. 좁은 화면의 표에는 키보드로 접근 가능한 스크롤 영역을 준다.
 
 인쇄는 A4 세로, 좌우 16mm를 기준으로 표 너비와 글꼴을 다시 측정한다. 머리행을 반복하고 쪽번호를 표시하며 화면 도구를 숨긴다. 페이지보다 긴 행은 의미 단위로 나눈다. 한 파일 배포 시 tokens.css, components.css, variants.css 및 components.js를 함께 담는다. PDF를 만들 때 글꼴 로드가 끝날 때까지 기다리고 모바일·데스크톱·인쇄 결과에서 표 정렬과 장 제목이 홀로 남는지 확인한다.
+
+### 웹에서 탐색하고 종이에서 비교하는 보고서
+
+- `data-ds-report="dashboard"`와 `data-ds-document`를 함께 둔다. 첫 화면에는 독자의 핵심 질문, 같은 기준으로 비교하는 차트, 시간이나 조건을 바꿔 보는 선택지를 둔다. 장마다 큰 테두리를 두르지 않는다. 본문은 한 흐름으로 읽게 하고 표에는 옅은 머리행과 교차 배경을 쓴다.
+- `.report-cover`에 고유 id와 `data-toc`를 주면 첫 목차가 된다. 장 제목과 표지의 `data-icon`은 문서 안 SVG symbol의 id다. 현재 위치, 읽은 비율과 모바일 목차는 자동으로 갱신된다. 색만으로 선택 상태를 표현하지 않는다.
+- `[data-report-choices]` 바로 아래에 `.report-options`와 `.report-panel`들을 둔다. 각 버튼의 `aria-controls`는 해당 패널 id로 연결한다. 시작값 하나만 `aria-pressed="true"`로 표시한다. 방향키·Home·End로 전환한다. 패널에 `data-print-label`을 주면 인쇄 시 모든 선택지에 제목이 붙는다.
+- 인쇄에서는 컨트롤을 숨기고 모든 선택지를 펼친다. 별도 인쇄 도표가 있으면 화면용 영역에 `.report-screen`, 대체 도표에 `.report-print`를 붙인다. 인쇄 결과가 현재 선택에 따라 바뀌지 않아야 한다. 단위, 기준일, 관측과 가정의 구분, 근거로 가는 링크를 남긴다.
+- 검수 시 좁은 화면에서 목차와 키보드 선택, PDF에서 모든 경로와 주석, 쪽 번호, 표 행과 머리글을 확인한다. 인쇄 전에 글꼴을 불러오고 최종 PDF의 실제 장 시작 쪽과 차례를 대조한다.
 
 ## 표 정렬과 문서 모션
 
@@ -1237,6 +1245,66 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
   [data-ds-report] .report-table:has(tbody > tr:nth-child(-n+4):last-child) { break-inside: avoid; }
   [data-ds-report] :is(th,td) { border-color: var(--gray-400); }
   [data-ds-report] article a { text-decoration: none; }
+}
+
+/* A report with an interactive overview still prints as one continuous publication. */
+[data-ds-report] .report-options { display: none; }
+[data-ds-report] .report-progress { width: 100%; height: 7px; accent-color: var(--accent); }
+[data-ds-report] .report-print { display: none; }
+[data-ds-report] .report-panel { min-width: 0; }
+[data-ds-report] .report-toc a svg { flex: none; width: 19px; height: 19px; }
+@media screen {
+  [data-ds-report] [data-report-choices][data-ds-ready] > .report-panel:not(.is-selected) { display: none; }
+  [data-ds-report] [data-report-choices][data-ds-ready] > .report-options {
+    display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: var(--surface-muted);
+  }
+  [data-ds-report] .report-options button {
+    flex: 1; border-radius: var(--r-md); padding: 6px 10px; min-height: 38px;
+    font: inherit; font-size: var(--fs-ui); font-weight: 650; color: var(--text-2);
+    background: transparent; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  }
+  [data-ds-report] .report-options button:hover { background: var(--surface); }
+  [data-ds-report] .report-options button[aria-pressed="true"] {
+    color: var(--dan-on-fill, var(--accent-soft-fg)); background: var(--dan-mustard, var(--accent-soft)); border-color: var(--line-strong);
+  }
+  [data-ds-report="dashboard"] { padding: 0 32px 0 0; max-width: 1500px; width: 100%; gap: 36px; }
+  [data-ds-report="dashboard"] .report-toc {
+    top: 0; height: 100dvh; max-height: 100dvh; border: 0; border-right: 1px solid var(--line);
+    border-radius: 0; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px;
+  }
+  [data-ds-report="dashboard"] .report-toc > * { flex-shrink: 0; }
+  [data-ds-report="dashboard"] .report-toc a { min-height: 45px; margin: 2px 0; gap: 10px; }
+  [data-ds-report="dashboard"] .report-toc a[aria-current] { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  [data-ds-report="dashboard"] .report-toc a span { font-size: 13px; }
+  [data-ds-report="dashboard"] .report-toc summary { color: var(--text-3); font-size: 14px; }
+  [data-ds-report="dashboard"] .report-toc .report-status { margin-top: auto; padding: 12px; font-size: 13px; }
+  [data-ds-report="dashboard"] .report-status output { float: right; font-variant-numeric: tabular-nums; }
+  [data-ds-report="dashboard"] .report-cover { border: 0; padding: 0; background: none; }
+  [data-ds-report="dashboard"] > article > section {
+    border: 0; border-radius: 0; margin: 0; border-top: 1px solid var(--line);
+    padding: 48px max(20px, (100% - 810px) / 2);
+  }
+  [data-ds-report="dashboard"] > article > section:first-of-type { border-radius: var(--r-xl) var(--r-xl) 0 0; border-top: 0; }
+  [data-ds-report="dashboard"]:not([data-ds-printing]) .report-table table { border-collapse: separate; border-spacing: 0; }
+  [data-ds-report="dashboard"]:not([data-ds-printing]) .report-table :is(th,td) { border: 0; border-bottom: 1px solid var(--line); padding: .95em .75em; }
+  [data-ds-report="dashboard"] thead th:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+  [data-ds-report="dashboard"] thead th:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+  [data-ds-report="dashboard"] tbody tr:nth-child(even) { background: var(--bg-subtle); }
+  [data-ds-report="dashboard"] tbody tr:hover { background: var(--dan-butter, var(--accent-soft)); }
+}
+@media screen and (max-width: 880px) {
+  [data-ds-report="dashboard"] { padding: 0 12px; }
+  [data-ds-report="dashboard"] .report-toc { height: auto; max-height: 72dvh; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 5px 10px; gap: 0; }
+  [data-ds-report="dashboard"] .report-toc .report-status { padding: 0; font-size: 0; line-height: 0; }
+  [data-ds-report="dashboard"] .report-progress { display: block; height: 4px; }
+  [data-ds-report="dashboard"] .report-toc summary { color: var(--text-1); }
+  [data-ds-report="dashboard"] > article > section { padding: 26px 18px; }
+}
+@media print {
+  [data-ds-report] .report-screen { display: none !important; }
+  [data-ds-report] .report-print { display: block; }
+  [data-ds-report] .report-panel { break-inside: avoid; }
+  [data-ds-report] .report-panel[data-print-label]::before { content: attr(data-print-label); display: block; font-weight: bold; }
 }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css">
@@ -3076,7 +3144,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
         <li><div><b>아래 요청문을 붙이고, 만들 화면만 바꿔 적습니다</b><p>파일 맨 위에 AI용 안내 주석과 규칙 전문이 있어서, AI가 그 내용을 먼저 읽고 CSS·JS를 그대로 가져다 씁니다.</p></div></li>
         <li><div><b>결과를 확인합니다</b><p>오른쪽 아래 서명 워드마크가 있는지, 주요 버튼이 하나인지, 다크에서도 읽히는지, 휴대폰 폭에서 넘치지 않는지 봅니다. 점검 목록은 <a href="#g-rules">규칙</a> 끝의 '완료 전 확인'에 있습니다.</p></div></li>
       </ol>
-      <pre class="g-pre wrap" id="g-prompt">첨부한 lex6-design-guide.html은 제 디자인 표준(Lex6 디자인 스킬 v2.6)의 전부입니다.
+      <pre class="g-pre wrap" id="g-prompt">첨부한 lex6-design-guide.html은 제 디자인 표준(Lex6 디자인 스킬 v2.7)의 전부입니다.
 파일 맨 위의 'AI에게' 주석과 규칙 전문을 먼저 읽고, &lt;style id="ds-tokens"&gt;, &lt;style id="ds-components"&gt;, &lt;script id="ds-js"&gt;의 내용을 그대로 써서 아래 화면을 만들어 주세요.
 값을 지어내지 말고, 부품은 파일에 있는 클래스 이름만 쓰고, 오른쪽 아래 서명 워드마크는 지우지 마세요. 화면 구성은 파일 속 완성 화면(#web·#webapp·#app)을 참고하세요.
 
@@ -3301,6 +3369,8 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 <p>긴 문서는 <a href="../examples/report.html">보고서 예시</a>처럼 <code>&lt;main data-ds-report data-ds-document&gt;</code> 안에 <code>nav.report-toc</code>와 <code>article</code>을 나란히 둔다. 각 장은 <code>article &gt; section &gt; h2</code>, 절은 <code>h3</code>, 하위 항목은 <code>h4</code>로 쓴다. 장·절·표 번호와 하위 기호는 자동으로 붙는다. <code>h2</code>에 고유 id와 짧은 <code>data-toc</code>를 주면 화면 목차에서 현재 장을 찾기 쉽다. 상단 탭은 짧은 화면 전환에 쓴다.</p>
 <p>표마다 <code>.report-table</code>로 감싸고 <code>caption</code>, <code>thead</code>, <code>th scope="col"</code>을 쓴다. 표 제목과 열·행 제목은 가운데 정렬한다. 긴 설명이 첫 열에 있으면 <code>td</code>를 사용한다. 본문은 실제 한 줄이면 가운데, 여러 줄이면 왼쪽으로 정렬한다. 좁은 화면의 표에는 키보드로 접근 가능한 스크롤 영역을 준다.</p>
 <p>인쇄는 A4 세로, 좌우 16mm를 기준으로 표 너비와 글꼴을 다시 측정한다. 머리행을 반복하고 쪽번호를 표시하며 화면 도구를 숨긴다. 페이지보다 긴 행은 의미 단위로 나눈다. 한 파일 배포 시 tokens.css, components.css, variants.css 및 components.js를 함께 담는다. PDF를 만들 때 글꼴 로드가 끝날 때까지 기다리고 모바일·데스크톱·인쇄 결과에서 표 정렬과 장 제목이 홀로 남는지 확인한다.</p>
+<h4>웹에서 탐색하고 종이에서 비교하는 보고서</h4>
+<ul><li><code>data-ds-report="dashboard"</code>와 <code>data-ds-document</code>를 함께 둔다. 첫 화면에는 독자의 핵심 질문, 같은 기준으로 비교하는 차트, 시간이나 조건을 바꿔 보는 선택지를 둔다. 장마다 큰 테두리를 두르지 않는다. 본문은 한 흐름으로 읽게 하고 표에는 옅은 머리행과 교차 배경을 쓴다.</li><li><code>.report-cover</code>에 고유 id와 <code>data-toc</code>를 주면 첫 목차가 된다. 장 제목과 표지의 <code>data-icon</code>은 문서 안 SVG symbol의 id다. 현재 위치, 읽은 비율과 모바일 목차는 자동으로 갱신된다. 색만으로 선택 상태를 표현하지 않는다.</li><li><code>[data-report-choices]</code> 바로 아래에 <code>.report-options</code>와 <code>.report-panel</code>들을 둔다. 각 버튼의 <code>aria-controls</code>는 해당 패널 id로 연결한다. 시작값 하나만 <code>aria-pressed="true"</code>로 표시한다. 방향키·Home·End로 전환한다. 패널에 <code>data-print-label</code>을 주면 인쇄 시 모든 선택지에 제목이 붙는다.</li><li>인쇄에서는 컨트롤을 숨기고 모든 선택지를 펼친다. 별도 인쇄 도표가 있으면 화면용 영역에 <code>.report-screen</code>, 대체 도표에 <code>.report-print</code>를 붙인다. 인쇄 결과가 현재 선택에 따라 바뀌지 않아야 한다. 단위, 기준일, 관측과 가정의 구분, 근거로 가는 링크를 남긴다.</li><li>검수 시 좁은 화면에서 목차와 키보드 선택, PDF에서 모든 경로와 주석, 쪽 번호, 표 행과 머리글을 확인한다. 인쇄 전에 글꼴을 불러오고 최종 PDF의 실제 장 시작 쪽과 차례를 대조한다.</li></ul>
 <h3>표 정렬과 문서 모션</h3>
 <p>일반 표에서는 표 제목(caption)·열 제목·첫 열을 가운데 정렬합니다. 보고서에서는 첫 열의 본문도 줄 수를 따릅니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 너비·글자 크기·글꼴이 바뀌면 다시 측정합니다. 같은 문장도 넓은 칸에서는 가운데, 좁은 칸에서는 왼쪽이 될 수 있습니다. 강제 줄바꿈과 인라인 강조가 섞여 있어도 화면에 표시되는 줄을 기준으로 합니다.</p>
 <p>웹·모바일과 같은 규칙을 HTML 교재·보고서·책자에도 적용합니다. 문서의 <code>body</code>에 <code>data-ds-document</code>를 붙이고, 도식 컨테이너에는 <code>data-ds-figure="diagram"</code>과 자식 <code>data-ds-part</code>, 그래프에는 <code>data-ds-figure="chart"</code>와 막대·그림 영역 <code>data-ds-plot</code>을 붙입니다. 도식은 단계 순서대로, 그래프는 처음 화면에 들어올 때 한 번만 나타납니다. 버튼과 펼치기 제목은 누를 때만 짧게 반응합니다. 본문은 처음부터 읽을 수 있어야 하며 인쇄·움직임 줄이기·스크립트 비활성 환경에서는 최종 상태로 제공합니다.</p>
@@ -3403,7 +3473,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
       <details class="g-src"><summary><code>tokens.css</code><span>정본 값: 색·글꼴·간격·모서리·움직임·크기 단계·서명</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-tokens">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-tokens" data-name="tokens.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-tokens"></pre></details><details class="g-src"><summary><code>components.css</code><span>부품 모양</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-components">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-components" data-name="components.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-components"></pre></details><details class="g-src"><summary><code>variants.css</code><span>공·동·브루·심·단 값(시안)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-variants">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-variants" data-name="variants.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-variants"></pre></details><details class="g-src"><summary><code>components.js</code><span>동작(의존성 없음)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-js">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-js" data-name="components.js">파일로 저장</button></div><pre class="g-pre" data-fill="ds-js"></pre></details><details class="g-src"><summary><code>integrations/core-rules.md</code><span>AI 도구용 규칙 정본(어떤 AI에든 그대로 붙여 넣는 글)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-core-rules">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-core-rules" data-name="core-rules.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-core-rules"></pre></details><details class="g-src"><summary><code>SKILL.md</code><span>규칙 전체(토큰 표·부품 규칙·문구·금지·체크리스트·변경 이력)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-skill">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-skill" data-name="SKILL.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-skill"></pre></details><details class="g-src"><summary><code>references/controls.md</code><span>폼·도구(선택 상자·날짜·메뉴·대화상자·표 도구) 고르는 기준과 마크업</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-controls">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-controls" data-name="controls.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-controls"></pre></details><details class="g-src"><summary><code>references/web.md</code><span>웹 랜딩·업무앱 레이아웃</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-web">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-web" data-name="web.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-web"></pre></details><details class="g-src"><summary><code>references/app.md</code><span>모바일 앱 레이아웃</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-app">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-app" data-name="app.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-app"></pre></details><details class="g-src"><summary><code>references/adapters.md</code><span>Tailwind·React·FastAPI·Streamlit·React Native 연결법</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-adapters">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-adapters" data-name="adapters.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-adapters"></pre></details><details class="g-src"><summary><code>tailwind-preset.js</code><span>Tailwind v3 프리셋</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-tailwind">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-tailwind" data-name="tailwind-preset.js">파일로 저장</button></div><pre class="g-pre" data-fill="src-tailwind"></pre></details><details class="g-src"><summary><code>tokens.ts</code><span>React Native·Expo용 토큰</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-tokens-ts">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-tokens-ts" data-name="tokens.ts">파일로 저장</button></div><pre class="g-pre" data-fill="src-tokens-ts"></pre></details>
     </section>
 
-    <footer class="g-foot">© 2026 Lex6 · Lex6 디자인 스킬 v2.6 · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>가 비교 시안(variants.html)에 안내를 더해 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
+    <footer class="g-foot">© 2026 Lex6 · Lex6 디자인 스킬 v2.7 · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>가 비교 시안(variants.html)에 안내를 더해 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
   </div>
 </section>
 
@@ -5229,10 +5299,46 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
     doc.fonts.addEventListener("loadingdone", refreshTableLines);
   }
   // The report index follows the actual chapter headings, including changed titles.
+  // Keep every option readable in print and when scripting is disabled.
+  function initReportChoices(group) {
+    const options = [...group.querySelectorAll(":scope > .report-options > button[aria-controls]")];
+    const panels = options.map(option => doc.getElementById(option.getAttribute("aria-controls")));
+    if (!options.length || panels.some(p => !p || p.parentElement !== group)) return;
+    const select = index => {
+      options.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === index));
+        panels[i].classList.toggle("is-selected", i === index);
+      });
+    };
+    if (!group.hasAttribute("data-ds-ready")) {
+      options.forEach((button, index) => {
+        button.addEventListener("click", () => select(index));
+        button.addEventListener("keydown", event => {
+          let next;
+          if (event.key === "ArrowRight") next = (index + 1) % options.length;
+          else if (event.key === "ArrowLeft") next = (index + options.length - 1) % options.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = options.length - 1;
+          else return;
+          event.preventDefault();
+          select(next);
+          options[next].focus();
+        });
+      });
+    }
+    select(Math.max(0, options.findIndex(o => o.getAttribute("aria-pressed") === "true")));
+    group.setAttribute("data-ds-ready", "");
+  }
+
+
   function initReport(report) {
+    report.querySelectorAll("[data-report-choices]").forEach(initReportChoices);
     const toc = report.querySelector(".report-toc");
     if (!toc) return;
     const chapters = [...report.querySelectorAll(":scope > article > section > h2")];
+    const dashboard = report.dataset.dsReport === "dashboard";
+    const overview = report.querySelector(":scope > article > .report-cover[data-toc]");
+    if (dashboard && overview) chapters.unshift(overview);
     const compact = window.matchMedia("(max-width: 880px)");
     const details = doc.createElement("details");
     const summary = doc.createElement("summary");
@@ -5247,16 +5353,52 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
       const link = doc.createElement("a");
       link.href = "#" + encodeURIComponent(heading.id);
       const number = doc.createElement("span");
-      number.textContent = String(index + 1).padStart(2, "0") + " ";
-      link.append(number, heading.dataset.toc || heading.textContent);
+      if (dashboard && heading.dataset.icon) {
+        const icon = doc.getElementById(heading.dataset.icon);
+        if (icon && icon.localName === "symbol") {
+          const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+          const use = doc.createElementNS(svg.namespaceURI, "use");
+          use.setAttribute("href", "#" + icon.id);
+          svg.setAttribute("aria-hidden", "true");
+          svg.append(use);
+          link.append(svg);
+        }
+      }
+      if (heading !== overview) {
+        number.textContent = String(index + (dashboard && overview ? 0 : 1)).padStart(2, "0") + " ";
+        link.append(number);
+      }
+      link.append(heading.dataset.toc || heading.textContent);
       details.append(link);
       return link;
     });
+    const status = doc.createElement("div");
+    const progress = doc.createElement("progress");
+    const percent = doc.createElement("output");
+    const brand = toc.querySelector(":scope > .report-brand");
     toc.replaceChildren(details);
+    if (dashboard) {
+      if (brand) toc.prepend(brand);
+      status.className = "report-status";
+      progress.className = "report-progress";
+      progress.max = 100;
+      progress.setAttribute("aria-label", "읽은 위치");
+      percent.setAttribute("aria-hidden", "true");
+      status.append("읽은 위치", percent, progress);
+      toc.append(status);
+    }
     const sizeMenu = () => { details.open = !compact.matches; };
     sizeMenu();
     const highlight = () => {
       if (!report.isConnected) { report.__dsCleanup(); return; }
+      if (dashboard) {
+        const rect = report.getBoundingClientRect();
+        const value = Math.round(100 * Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight))));
+        if (percent.textContent !== value + "%") {
+          progress.value = value;
+          percent.textContent = value + "%";
+        }
+      }
       const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= doc.documentElement.scrollHeight - 1;
       const current = atEnd ? chapters.length - 1 : Math.max(0, chapters.findLastIndex(h => h.getBoundingClientRect().top <= 110));
       links.forEach((link, i) => {
@@ -5272,9 +5414,11 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
     const onSize = () => { sizeMenu(); highlight(); };
     compact.addEventListener("change", onSize);
     window.addEventListener("scroll", highlight, { passive: true });
+    window.addEventListener("resize", highlight);
     report.__dsCleanup = () => {
       compact.removeEventListener("change", onSize);
       window.removeEventListener("scroll", highlight);
+      window.removeEventListener("resize", highlight);
     };
     highlight();
   }
@@ -5614,6 +5758,14 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 
 인쇄는 A4 세로, 좌우 16mm를 기준으로 표 너비와 글꼴을 다시 측정한다. 머리행을 반복하고 쪽번호를 표시하며 화면 도구를 숨긴다. 페이지보다 긴 행은 의미 단위로 나눈다. 한 파일 배포 시 tokens.css, components.css, variants.css 및 components.js를 함께 담는다. PDF를 만들 때 글꼴 로드가 끝날 때까지 기다리고 모바일·데스크톱·인쇄 결과에서 표 정렬과 장 제목이 홀로 남는지 확인한다.
 
+### 웹에서 탐색하고 종이에서 비교하는 보고서
+
+- `data-ds-report="dashboard"`와 `data-ds-document`를 함께 둔다. 첫 화면에는 독자의 핵심 질문, 같은 기준으로 비교하는 차트, 시간이나 조건을 바꿔 보는 선택지를 둔다. 장마다 큰 테두리를 두르지 않는다. 본문은 한 흐름으로 읽게 하고 표에는 옅은 머리행과 교차 배경을 쓴다.
+- `.report-cover`에 고유 id와 `data-toc`를 주면 첫 목차가 된다. 장 제목과 표지의 `data-icon`은 문서 안 SVG symbol의 id다. 현재 위치, 읽은 비율과 모바일 목차는 자동으로 갱신된다. 색만으로 선택 상태를 표현하지 않는다.
+- `[data-report-choices]` 바로 아래에 `.report-options`와 `.report-panel`들을 둔다. 각 버튼의 `aria-controls`는 해당 패널 id로 연결한다. 시작값 하나만 `aria-pressed="true"`로 표시한다. 방향키·Home·End로 전환한다. 패널에 `data-print-label`을 주면 인쇄 시 모든 선택지에 제목이 붙는다.
+- 인쇄에서는 컨트롤을 숨기고 모든 선택지를 펼친다. 별도 인쇄 도표가 있으면 화면용 영역에 `.report-screen`, 대체 도표에 `.report-print`를 붙인다. 인쇄 결과가 현재 선택에 따라 바뀌지 않아야 한다. 단위, 기준일, 관측과 가정의 구분, 근거로 가는 링크를 남긴다.
+- 검수 시 좁은 화면에서 목차와 키보드 선택, PDF에서 모든 경로와 주석, 쪽 번호, 표 행과 머리글을 확인한다. 인쇄 전에 글꼴을 불러오고 최종 PDF의 실제 장 시작 쪽과 차례를 대조한다.
+
 ## 표 정렬과 문서 모션
 
 일반 표에서는 표 제목(caption)·열 제목·첫 열을 가운데 정렬합니다. 보고서에서는 첫 열의 본문도 줄 수를 따릅니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 너비·글자 크기·글꼴이 바뀌면 다시 측정합니다. 같은 문장도 넓은 칸에서는 가운데, 좁은 칸에서는 왼쪽이 될 수 있습니다. 강제 줄바꿈과 인라인 강조가 섞여 있어도 화면에 표시되는 줄을 기준으로 합니다.
@@ -5633,7 +5785,7 @@ name: lex6-design-skill
 description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 맞춘 개인 디자인 표준(웹·앱 공통). 디자인 여섯 가지 결(기본, 차분·단정)·공(힘 있고 선명)·동(둥글고 친근)·브루(노랑 팝 메뉴판, 눈에 띄게)·심(격식·믿음직)·단(깔끔·귀여움)을 같은 부품으로 제공하고, 용도와 관계없이 골라 쓴다. 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)과 책자형 문서·카드뉴스(HTML)에서 UI를 만들거나 고칠 때 먼저 읽고 그대로 적용한다. 토큰·컴포넌트·레이아웃 규칙과 의무 서명 워드마크 포함. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "Lex6 디자인", "결 디자인", "공 디자인", "동 디자인", "브루 디자인", "심 디자인", "단 디자인", "카드뉴스", "책자", "공공기관", "지자체". 발표 덱·영상은 대상이 아니다(deck-forge·hyperframes 소관).
 ---
 
-# Lex6 디자인 스킬 v2.6
+# Lex6 디자인 스킬 v2.7
 
 > 정본 파일: [tokens.css](tokens.css) · [components.css](components.css) · [components.js](components.js) · 시안: [preview.html](preview.html)
 > 제정 2026-11-21. 근거 분석은 [references/sources.md](references/sources.md).
@@ -5784,6 +5936,14 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 
 인쇄는 A4 세로, 좌우 16mm를 기준으로 표 너비와 글꼴을 다시 측정한다. 머리행을 반복하고 쪽번호를 표시하며 화면 도구를 숨긴다. 페이지보다 긴 행은 의미 단위로 나눈다. 한 파일 배포 시 tokens.css, components.css, variants.css 및 components.js를 함께 담는다. PDF를 만들 때 글꼴 로드가 끝날 때까지 기다리고 모바일·데스크톱·인쇄 결과에서 표 정렬과 장 제목이 홀로 남는지 확인한다.
 
+### 웹에서 탐색하고 종이에서 비교하는 보고서
+
+- `data-ds-report="dashboard"`와 `data-ds-document`를 함께 둔다. 첫 화면에는 독자의 핵심 질문, 같은 기준으로 비교하는 차트, 시간이나 조건을 바꿔 보는 선택지를 둔다. 장마다 큰 테두리를 두르지 않는다. 본문은 한 흐름으로 읽게 하고 표에는 옅은 머리행과 교차 배경을 쓴다.
+- `.report-cover`에 고유 id와 `data-toc`를 주면 첫 목차가 된다. 장 제목과 표지의 `data-icon`은 문서 안 SVG symbol의 id다. 현재 위치, 읽은 비율과 모바일 목차는 자동으로 갱신된다. 색만으로 선택 상태를 표현하지 않는다.
+- `[data-report-choices]` 바로 아래에 `.report-options`와 `.report-panel`들을 둔다. 각 버튼의 `aria-controls`는 해당 패널 id로 연결한다. 시작값 하나만 `aria-pressed="true"`로 표시한다. 방향키·Home·End로 전환한다. 패널에 `data-print-label`을 주면 인쇄 시 모든 선택지에 제목이 붙는다.
+- 인쇄에서는 컨트롤을 숨기고 모든 선택지를 펼친다. 별도 인쇄 도표가 있으면 화면용 영역에 `.report-screen`, 대체 도표에 `.report-print`를 붙인다. 인쇄 결과가 현재 선택에 따라 바뀌지 않아야 한다. 단위, 기준일, 관측과 가정의 구분, 근거로 가는 링크를 남긴다.
+- 검수 시 좁은 화면에서 목차와 키보드 선택, PDF에서 모든 경로와 주석, 쪽 번호, 표 행과 머리글을 확인한다. 인쇄 전에 글꼴을 불러오고 최종 PDF의 실제 장 시작 쪽과 차례를 대조한다.
+
 ## 표 정렬과 문서 모션
 
 표 제목과 머리글은 가운데로 맞춥니다. 일반 표의 첫 열도 가운데로 맞추고, 보고서의 첫 열 본문은 줄 수에 맞춥니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 너비·글자 크기·글꼴이 바뀌면 다시 측정합니다. 같은 문장도 넓은 칸에서는 가운데, 좁은 칸에서는 왼쪽이 될 수 있습니다. 강제 줄바꿈과 인라인 강조가 섞여 있어도 화면에 표시되는 줄을 기준으로 합니다.
@@ -5878,6 +6038,8 @@ T=~/.claude/skills/lex6-design-skill/tools
 **값을 바꿀 때**: tokens.css를 먼저 고친다. 그다음 tailwind-preset.js·tokens.ts의 같은 값과 이 문서 4절 표를 맞추고, 아래 변경 이력에 한 줄 남긴다.
 
 ## 10. 변경 이력
+
+- v2.7 (2026-12-28) 탐색형 보고서의 화면과 인쇄 방식을 분리했다. 아이콘 목차, 읽은 위치, 키보드로 전환하는 비교 패널과 인쇄용 전체 비교를 추가했다.
 
 - v2.6 (2026-12-28) A4 예측 보고서에 쓸 수 있는 문서 구조와 예시를 추가했다. 장·절·표 번호, 현재 장을 표시하는 목차, 인쇄 쪽 번호를 지원한다. 보고서의 본문 칸은 첫 열까지 실제 줄 수에 따라 정렬한다.
 

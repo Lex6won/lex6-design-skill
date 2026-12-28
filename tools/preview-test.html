@@ -304,6 +304,17 @@ document.getElementById("f").addEventListener("load", async () => {
     ok("인쇄용 본문 너비 적용", Math.abs(report.querySelector("table").getBoundingClientRect().width - 178 * 96 / 25.4) < 2);
     w.dispatchEvent(new w.Event("afterprint"));
     ok("인쇄 후 테마와 화면 너비 복구", !report.hasAttribute("data-ds-printing") && themeBefore === d.documentElement.getAttribute("data-theme"));
+    report.dataset.dsReport = "dashboard";
+    report.querySelector("article").insertAdjacentHTML("afterbegin", '<header class="report-cover" data-toc="개요" id="report-start"><div data-report-choices><div class="report-options"><button aria-controls="choice-a" aria-pressed="true">가</button><button aria-controls="choice-b">나</button></div><div id="choice-a" class="report-panel">첫째</div><div id="choice-b" class="report-panel">둘째</div></div></header>');
+    w.ds.init(report);
+    w.ds.init(report);
+    ok("보고서 첫 화면과 읽은 위치", report.querySelectorAll("nav a").length === 2 && report.querySelectorAll("nav progress").length === 1 && report.querySelector("nav a").hash === "#report-start");
+    const choices = report.querySelectorAll(".report-options button");
+    ok("보고서 기본 선택지", vis(report.querySelector("#choice-a")) && !vis(report.querySelector("#choice-b")));
+    choices[0].dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    ok("보고서 선택지를 키보드로 바꾸기", choices[1].getAttribute("aria-pressed") === "true" && vis(report.querySelector("#choice-b")) && !vis(report.querySelector("#choice-a")));
+    choices[0].click();
+    ok("보고서 선택지 클릭", choices[0].getAttribute("aria-pressed") === "true" && vis(report.querySelector("#choice-a")));
     report.remove();
 
     ok("스크립트 오류 없음", errs.length === 0, errs.join(" | "));

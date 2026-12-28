@@ -801,10 +801,46 @@
     doc.fonts.addEventListener("loadingdone", refreshTableLines);
   }
   // The report index follows the actual chapter headings, including changed titles.
+  // Keep every option readable in print and when scripting is disabled.
+  function initReportChoices(group) {
+    const options = [...group.querySelectorAll(":scope > .report-options > button[aria-controls]")];
+    const panels = options.map(option => doc.getElementById(option.getAttribute("aria-controls")));
+    if (!options.length || panels.some(p => !p || p.parentElement !== group)) return;
+    const select = index => {
+      options.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === index));
+        panels[i].classList.toggle("is-selected", i === index);
+      });
+    };
+    if (!group.hasAttribute("data-ds-ready")) {
+      options.forEach((button, index) => {
+        button.addEventListener("click", () => select(index));
+        button.addEventListener("keydown", event => {
+          let next;
+          if (event.key === "ArrowRight") next = (index + 1) % options.length;
+          else if (event.key === "ArrowLeft") next = (index + options.length - 1) % options.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = options.length - 1;
+          else return;
+          event.preventDefault();
+          select(next);
+          options[next].focus();
+        });
+      });
+    }
+    select(Math.max(0, options.findIndex(o => o.getAttribute("aria-pressed") === "true")));
+    group.setAttribute("data-ds-ready", "");
+  }
+
+
   function initReport(report) {
+    report.querySelectorAll("[data-report-choices]").forEach(initReportChoices);
     const toc = report.querySelector(".report-toc");
     if (!toc) return;
     const chapters = [...report.querySelectorAll(":scope > article > section > h2")];
+    const dashboard = report.dataset.dsReport === "dashboard";
+    const overview = report.querySelector(":scope > article > .report-cover[data-toc]");
+    if (dashboard && overview) chapters.unshift(overview);
     const compact = window.matchMedia("(max-width: 880px)");
     const details = doc.createElement("details");
     const summary = doc.createElement("summary");
@@ -819,16 +855,52 @@
       const link = doc.createElement("a");
       link.href = "#" + encodeURIComponent(heading.id);
       const number = doc.createElement("span");
-      number.textContent = String(index + 1).padStart(2, "0") + " ";
-      link.append(number, heading.dataset.toc || heading.textContent);
+      if (dashboard && heading.dataset.icon) {
+        const icon = doc.getElementById(heading.dataset.icon);
+        if (icon && icon.localName === "symbol") {
+          const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+          const use = doc.createElementNS(svg.namespaceURI, "use");
+          use.setAttribute("href", "#" + icon.id);
+          svg.setAttribute("aria-hidden", "true");
+          svg.append(use);
+          link.append(svg);
+        }
+      }
+      if (heading !== overview) {
+        number.textContent = String(index + (dashboard && overview ? 0 : 1)).padStart(2, "0") + " ";
+        link.append(number);
+      }
+      link.append(heading.dataset.toc || heading.textContent);
       details.append(link);
       return link;
     });
+    const status = doc.createElement("div");
+    const progress = doc.createElement("progress");
+    const percent = doc.createElement("output");
+    const brand = toc.querySelector(":scope > .report-brand");
     toc.replaceChildren(details);
+    if (dashboard) {
+      if (brand) toc.prepend(brand);
+      status.className = "report-status";
+      progress.className = "report-progress";
+      progress.max = 100;
+      progress.setAttribute("aria-label", "읽은 위치");
+      percent.setAttribute("aria-hidden", "true");
+      status.append("읽은 위치", percent, progress);
+      toc.append(status);
+    }
     const sizeMenu = () => { details.open = !compact.matches; };
     sizeMenu();
     const highlight = () => {
       if (!report.isConnected) { report.__dsCleanup(); return; }
+      if (dashboard) {
+        const rect = report.getBoundingClientRect();
+        const value = Math.round(100 * Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight))));
+        if (percent.textContent !== value + "%") {
+          progress.value = value;
+          percent.textContent = value + "%";
+        }
+      }
       const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= doc.documentElement.scrollHeight - 1;
       const current = atEnd ? chapters.length - 1 : Math.max(0, chapters.findLastIndex(h => h.getBoundingClientRect().top <= 110));
       links.forEach((link, i) => {
@@ -844,9 +916,11 @@
     const onSize = () => { sizeMenu(); highlight(); };
     compact.addEventListener("change", onSize);
     window.addEventListener("scroll", highlight, { passive: true });
+    window.addEventListener("resize", highlight);
     report.__dsCleanup = () => {
       compact.removeEventListener("change", onSize);
       window.removeEventListener("scroll", highlight);
+      window.removeEventListener("resize", highlight);
     };
     highlight();
   }
