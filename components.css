@@ -685,3 +685,174 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
   :is(table.table, [data-ds-document] table) tr > [data-ds-cell]:has(> .ds-static-lines) { text-align: center; }
   .ds-static-lines { display: inline-block; max-width: 100%; text-align: left; vertical-align: middle; }
 }
+
+/* Long reports opt in. Ordinary screens and data grids keep their existing layout. */
+[data-ds-report] {
+  --report-border: var(--dan-bw, 1px) solid var(--line-strong);
+  --report-paper: 178mm;
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  gap: var(--sp-8);
+  width: min(100%, 1216px);
+  margin: auto;
+  padding: var(--sp-8);
+  align-items: start;
+  counter-reset: chapter figure-table;
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+[data-ds-report] > article { min-width: 0; }
+[data-ds-report] > article:only-child { grid-column: 1 / -1; }
+[data-ds-report] .report-cover, [data-ds-report] > article > section,
+[data-ds-report] .report-toc {
+  background: var(--surface);
+  border: var(--report-border);
+  border-radius: var(--r-xl);
+  padding: clamp(24px, 4vw, 52px);
+}
+[data-ds-report] > article > section { margin-top: var(--sp-6); counter-increment: chapter; counter-reset: subsection; }
+[data-ds-report] .report-cover { background: var(--dan-mint, var(--accent-soft)); }
+[data-ds-report] .report-toc {
+  padding: var(--sp-3);
+  position: sticky;
+  top: var(--sp-5);
+  max-height: calc(100dvh - 52px);
+  overflow: auto;
+  font-size: var(--fs-ui);
+  z-index: 2;
+}
+[data-ds-report] .report-toc summary { font-weight: 700; padding: 10px; cursor: pointer; }
+[data-ds-report] .report-toc a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: var(--r-md);
+  color: var(--text-1);
+  text-decoration: none;
+  line-height: 1.4;
+}
+[data-ds-report] .report-toc a:hover { background: var(--surface-muted); }
+[data-ds-report] .report-toc a[aria-current] {
+  font-weight: 700;
+  color: var(--dan-on-fill, var(--accent-soft-fg));
+  background: var(--dan-mustard, var(--accent-soft));
+}
+[data-ds-report] .report-toc a span { font-variant-numeric: tabular-nums; font-weight: 700; }
+[data-ds-report] :is(h2,h3,h4,li[id]) { scroll-margin-top: 92px; }
+[data-ds-report] h2, [data-ds-report] h3 {
+  display: flex;
+  gap: .5em;
+  line-height: 1.34;
+  letter-spacing: var(--tracking-heading);
+  text-wrap: pretty;
+  align-items: baseline;
+  margin: 0 0 .7em;
+}
+[data-ds-report] h2 {
+  font: var(--fw-display) clamp(28px, 2.5vw, 38px)/1.28 var(--font-display);
+}
+[data-ds-report] h3 {
+  counter-increment: subsection;
+  margin-top: 1.5em;
+  font-size: var(--fs-h3);
+}
+[data-ds-report] h2::before, [data-ds-report] h3::before {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-accent);
+}
+[data-ds-report] h2::before {
+  content: counter(chapter, decimal-leading-zero);
+  font-size: .8em;
+  padding: .11em .38em;
+  background: var(--dan-butter, var(--accent-soft));
+  border-radius: var(--r-md);
+  color: var(--text-1);
+  border: var(--report-border);
+}
+[data-ds-report] h3::before { content: counter(chapter) "." counter(subsection); }
+[data-ds-report] h4::before { content: "◆ "; color: var(--text-accent); }
+[data-ds-report] li::marker { color: var(--text-accent); font-weight: 700; }
+[data-ds-report] p { margin: .85em 0; font-size: var(--fs-body); line-height: 1.85; }
+[data-ds-report] p:last-child { margin-bottom: 0; }
+[data-ds-report] article a { color: var(--text-accent); text-underline-offset: .18em; }
+[data-ds-report] sup { line-height: 0; font-size: .74em; }
+[data-ds-report] .report-table { overflow: auto; margin: 1.5em 0; counter-increment: figure-table; }
+[data-ds-report] table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: var(--fs-ui);
+  border-collapse: collapse;
+  line-height: 1.6;
+}
+[data-ds-report] caption { font-weight: 700; padding: 0 0 .6em; text-align: center; }
+[data-ds-report] caption::before { content: "표 " counter(figure-table) "　"; color: var(--text-accent); }
+[data-ds-report] :is(th,td) {
+  padding: .7em;
+  border: 1px solid var(--line);
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-ds-report] thead th {
+  text-align: center;
+  background: var(--dan-mint, var(--accent-soft));
+  border-block: 1px solid var(--line-strong);
+}
+[data-ds-report] tbody th { background: var(--bg-subtle); font-weight: 600; }
+[data-ds-report] tbody th[scope] { text-align: center; }
+[data-ds-report] [data-ds-cell="short"] { text-align: center; }
+[data-ds-report] [data-ds-cell="long"] { text-align: left; }
+@media screen and (max-width: 1040px) {
+  [data-ds-report] .report-table table { min-width: 580px; }
+}
+@media screen and (max-width: 880px) {
+  [data-ds-report] { display: block; padding: 12px; }
+  [data-ds-report] .report-toc { top: 6px; padding: 4px 10px; margin-bottom: 12px; max-height: 70dvh; }
+  [data-ds-report] .report-cover, [data-ds-report] > article > section { padding: 20px; }
+  [data-ds-report] h3 { font-size: 20px; }
+}
+/* Use the same content width and table metrics before the browser switches media. */
+[data-ds-report][data-ds-printing] table { width: var(--report-paper); min-width: 0; font-size: 10pt; }
+@page lex6-report {
+  size: A4 portrait;
+  margin: 17mm 16mm 19mm;
+  @bottom-right { content: "© 2026 Lex6"; font: bold 8pt sans-serif; color: #666; }
+  @bottom-center { content: counter(page) "  /  " counter(pages); font: 9pt sans-serif; }
+}
+@media print {
+  /* A page-margin wordmark avoids clipping masked fixed elements in PDF viewers. */
+  html:has([data-ds-report])::after { content: none; }
+  body:has([data-ds-report]) { margin: 0; background: var(--gray-0); }
+  [data-ds-report] {
+    page: lex6-report;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    display: block;
+    width: auto;
+    padding: 0;
+    color: var(--gray-900);
+  }
+  [data-ds-report] .report-toc, [data-ds-report] .report-actions { display: none; }
+  [data-ds-report] .report-cover, [data-ds-report] > article > section {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    margin: 0;
+  }
+  [data-ds-report] h2 { font-size: 19pt; margin-top: 1em; }
+  [data-ds-report] h3 { font-size: 13pt; margin-top: 1.1em; }
+  [data-ds-report] :is(h2,h3,h4,caption,thead) { break-after: avoid; break-inside: avoid; }
+  [data-ds-report] p { font-size: 11pt; line-height: 1.66; orphans: 2; widows: 2; }
+  [data-ds-report] .report-table { overflow: visible; margin: 1em 0; }
+  [data-ds-report] table { font-size: 10pt; min-width: 0; }
+  [data-ds-report] thead { display: table-header-group; }
+  [data-ds-report] :is(tr,li) { break-inside: avoid; }
+  [data-ds-report] .report-table:has(tbody > tr:nth-child(-n+4):last-child) { break-inside: avoid; }
+  [data-ds-report] :is(th,td) { border-color: var(--gray-400); }
+  [data-ds-report] article a { text-decoration: none; }
+}

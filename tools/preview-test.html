@@ -288,6 +288,23 @@ document.getElementById("f").addEventListener("load", async () => {
     w.ds.init(table);
     ok("강조가 섞인 한 줄 문장은 가운데", aligned(longCell) === "center");
     book.remove();
+    const report = d.createElement("main");
+    report.setAttribute("data-ds-document", "");
+    report.setAttribute("data-ds-report", "");
+    report.innerHTML = '<nav class="report-toc"></nav><article><section><h2 data-toc="전망">올해의 전망</h2><h3>근거</h3><div class="report-table"><table><caption>전망 비교</caption><thead><tr><th>첫째</th><th>둘째</th></tr></thead><tbody><tr><td>첫 줄<br>둘째 줄</td><td>한 줄</td></tr></tbody></table></div></section></article>';
+    d.body.append(report);
+    w.ds.init(report);
+    w.ds.init(report);
+    const cells = report.querySelectorAll("td");
+    ok("보고서 첫 열도 줄 수에 따라 정렬", aligned(cells[0]) === "left" && aligned(cells[1]) === "center");
+    const chapterLink = report.querySelector("nav a[aria-current]");
+    ok("보고서 장 번호와 목차 연결", report.querySelectorAll("nav a").length === 1 && chapterLink.textContent === "01 전망" && chapterLink.hash === "#" + report.querySelector("h2").id);
+    const themeBefore = d.documentElement.getAttribute("data-theme");
+    w.dispatchEvent(new w.Event("beforeprint"));
+    ok("인쇄용 본문 너비 적용", Math.abs(report.querySelector("table").getBoundingClientRect().width - 178 * 96 / 25.4) < 2);
+    w.dispatchEvent(new w.Event("afterprint"));
+    ok("인쇄 후 테마와 화면 너비 복구", !report.hasAttribute("data-ds-printing") && themeBefore === d.documentElement.getAttribute("data-theme"));
+    report.remove();
 
     ok("스크립트 오류 없음", errs.length === 0, errs.join(" | "));
   } catch (e) { res.push("ERROR " + e.message + " " + e.stack); }

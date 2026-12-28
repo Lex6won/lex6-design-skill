@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" data-style="dan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>공공서비스 이용 현황 · 예시 보고서</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../components.css">
+  <link rel="stylesheet" href="../variants.css">
+  <script defer src="../components.js"></script>
+</head>
+<body>
+  <main data-ds-report data-ds-document>
+    <nav class="report-toc" aria-label="보고서 목차"></nav>
+    <article>
+      <header class="report-cover">
+        <h1 class="display">공공서비스 이용 현황</h1>
+        <p>서류 안내부터 방문 상담까지의 과정을 살펴보는 가상 사례입니다.</p>
+        <div class="report-actions"><button class="btn btn-primary" onclick="window.print()">인쇄 · PDF 저장</button></div>
+      </header>
+      <section>
+        <h2 id="use" data-toc="이용 현황">주민은 어디에서 기다리는가</h2>
+        <h3>접수와 상담</h3>
+        <div class="report-table" role="region" tabindex="0" aria-label="신청 절차">
+          <table>
+            <caption>신청 절차별 처리 현황</caption>
+            <thead><tr><th scope="col">업무</th><th scope="col">처리 상태</th><th scope="col">담당자 의견</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">서류 접수</th><td>완료</td><td>추가 제출 없음</td></tr>
+              <tr><td>실제 거주지와 신청서의 주소가 다른 가구에 대한 방문 상담</td><td>확인 중</td><td>가족에게 연락해 방문할 수 있는 날짜와 시간을 확인하고 있습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2 id="review" data-toc="상담 결과">상담이 끝난 뒤</h2>
+        <h3>방문 일정 조율</h3>
+        <h4>주민과 연락할 방법</h4>
+        <p>신청자가 선택한 방식에 따라 방문 일정을 문자 또는 전화로 알려 줍니다.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

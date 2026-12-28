@@ -771,13 +771,15 @@
     }
     let spans = [], group = null;
     const changes = [];
+    const reportTable = !!table.closest("[data-ds-report]");
     for (const row of table.rows) {
       if (row.parentElement !== group) { group = row.parentElement; spans = []; }
       let col = 0;
       for (const cell of row.cells) {
         while (spans[col] > 0) col++;
         const header = group.tagName === "THEAD" || (cell.tagName === "TH" && cell.scope !== "row" && cell.scope !== "rowgroup");
-        let kind = header ? "header" : col === 0 ? "first" : "long";
+        const fixedLabel = reportTable ? cell.tagName === "TH" : col === 0;
+        let kind = header ? "header" : fixedLabel ? "first" : "long";
         if (kind === "long") {
           if (cellResize) cellResize.observe(cell);
           if (fitsOnOneLine(cell)) kind = "short";
@@ -798,11 +800,80 @@
     doc.fonts.ready.then(refreshTableLines);
     doc.fonts.addEventListener("loadingdone", refreshTableLines);
   }
-  window.addEventListener("beforeprint", refreshTableLines);
-  window.addEventListener("afterprint", refreshTableLines);
+  // The report index follows the actual chapter headings, including changed titles.
+  function initReport(report) {
+    const toc = report.querySelector(".report-toc");
+    if (!toc) return;
+    const chapters = [...report.querySelectorAll(":scope > article > section > h2")];
+    const compact = window.matchMedia("(max-width: 880px)");
+    const details = doc.createElement("details");
+    const summary = doc.createElement("summary");
+    summary.textContent = "목차";
+    details.append(summary);
+    const links = chapters.map((heading, index) => {
+      if (!heading.id) {
+        let id = "ds-chapter-" + (index + 1);
+        while (doc.getElementById(id)) id += "-1";
+        heading.id = id;
+      }
+      const link = doc.createElement("a");
+      link.href = "#" + encodeURIComponent(heading.id);
+      const number = doc.createElement("span");
+      number.textContent = String(index + 1).padStart(2, "0") + " ";
+      link.append(number, heading.dataset.toc || heading.textContent);
+      details.append(link);
+      return link;
+    });
+    toc.replaceChildren(details);
+    const sizeMenu = () => { details.open = !compact.matches; };
+    sizeMenu();
+    const highlight = () => {
+      if (!report.isConnected) { report.__dsCleanup(); return; }
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= doc.documentElement.scrollHeight - 1;
+      const current = atEnd ? chapters.length - 1 : Math.max(0, chapters.findLastIndex(h => h.getBoundingClientRect().top <= 110));
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      if (links.length) summary.textContent = compact.matches ? "목차　" + links[current].textContent : "목차";
+    };
+    details.addEventListener("click", event => {
+      if (compact.matches && event.target.closest("a")) details.open = false;
+    });
+    if (report.__dsCleanup) report.__dsCleanup();
+    const onSize = () => { sizeMenu(); highlight(); };
+    compact.addEventListener("change", onSize);
+    window.addEventListener("scroll", highlight, { passive: true });
+    report.__dsCleanup = () => {
+      compact.removeEventListener("change", onSize);
+      window.removeEventListener("scroll", highlight);
+    };
+    highlight();
+  }
+
+  let printTheme;
+  window.addEventListener("beforeprint", () => {
+    const reports = doc.querySelectorAll("[data-ds-report]");
+    if (reports.length && printTheme === undefined) {
+      printTheme = doc.documentElement.getAttribute("data-theme");
+      doc.documentElement.setAttribute("data-theme", "light");
+      reports.forEach(report => report.setAttribute("data-ds-printing", ""));
+    }
+    refreshTableLines();
+  });
+  window.addEventListener("afterprint", () => {
+    if (printTheme !== undefined) {
+      if (printTheme === null) doc.documentElement.removeAttribute("data-theme");
+      else doc.documentElement.setAttribute("data-theme", printTheme);
+      printTheme = undefined;
+      doc.querySelectorAll("[data-ds-printing]").forEach(report => report.removeAttribute("data-ds-printing"));
+    }
+    refreshTableLines();
+  });
 
 
   function initReadingLayout(root) {
+    within(root || doc, "[data-ds-report]").forEach(initReport);
     within(root || doc, readingTables).forEach(alignTable);
     within(root || doc, "[data-ds-figure]").forEach(el => {
       if (el.dataset.dsFigure === "diagram") {
