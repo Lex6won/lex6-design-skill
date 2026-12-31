@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
 ==================== AI에게 (FOR AI ASSISTANTS) — 이 주석부터 읽으세요 ====================
-이 파일 하나가 "Lex6 디자인 스킬 v2.8"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 여섯 디자인)와 안내가 나옵니다.
+이 파일 하나가 "Lex6 디자인 스킬 v2.9"의 전부입니다. 브라우저로 열면 디자인 시안 전체(다섯 화면 × 여섯 디자인)와 안내가 나옵니다.
 사용자가 화면(웹페이지·랜딩·대시보드·업무 도구·모바일 앱·HTML 시안)을 만들어 달라고 하면 아래 순서를 따릅니다.
 
 1. 값과 부품은 이 파일에서 그대로 가져옵니다. 값을 지어내지 않습니다.
@@ -40,7 +40,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 - One primary button per screen; support light and dark; Korean UI copy rules apply.
 
 -------------------- 규칙 전문 (integrations/core-rules.md) --------------------
-# Lex6 디자인 스킬 — AI 도구용 규칙 (v2.8)
+# Lex6 디자인 스킬 — AI 도구용 규칙 (v2.9)
 
 화면이 있는 개발(웹페이지, 랜딩, 대시보드, 업무 도구, 모바일 앱, HTML 시안)과 책자형 문서·카드뉴스(HTML)를 만들 때 이 규칙을 따른다.
 이 내용은 ChatGPT·Claude 프로젝트 지침, AGENTS.md, Cursor 규칙, Copilot 지침에 그대로 붙여 쓴다.
@@ -53,7 +53,7 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 
 ## 디자인 고르기
 - 디자인마다 정해진 용도는 없다. 고른 디자인을 어떤 화면에나 쓴다.
-- **새로 만들기 전에 먼저 묻는다**: 결 · 공 · 동 · 브루 · 심 · 단 · **적용 안 함** 중 무엇으로 할지. 읽는 문서면 구분 기호(숫자 / 공문서 □○- / 없음)도 함께 묻는다. 결을 기본값으로 삼지 않는다. 이미 디자인을 말했거나 기존 화면을 고치는 중이면 묻지 않는다. "알아서"라고 하면 내용에 맞게 골라 한 줄로 알린다.
+- **새로 만들기 전에 먼저 묻는다**: 결 · 공 · 동 · 브루 · 심 · 단 · **적용 안 함** 중 무엇으로 할지. 읽는 문서면 구분 기호(공문서형 Ⅰ. 1 ○ - / 숫자형 01 1.1 / 없음)도 함께 묻는다. 결을 기본값으로 삼지 않는다. 이미 디자인을 말했거나 기존 화면을 고치는 중이면 묻지 않는다. "알아서"라고 하면 내용에 맞게 골라 한 줄로 알린다.
 - "적용 안 함"이면 이 규칙의 토큰·부품·서명을 모두 쓰지 않는다. 그 작업에만 해당한다.
 - **결(기본)**: 차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕도 원색 `--accent-strong`(#0084bb, 글자 굵게)이고, 링크 같은 작은 강조 글자만 `--text-accent`(#0077a8).
 - **공**: 힘 있고 선명한 느낌. 버튼·카드·모서리·그림자는 결과 같은 틀이고 색과 색 배치만 다르다: 주요 버튼·선택·진행은 로열 블루→바이올렛 그라데이션, 남색 표 머리, 하늘→연보라 히어로, 밝은 사이드바. 알약 버튼·동그란 아이콘을 쓰지 않는다.
@@ -105,16 +105,65 @@ English summary: This single file is the complete "Gyeol" design system plus a l
 
 ## 구분 기호 (번호·글머리)
 
-읽는 문서는 제목과 목록의 위계를 기호로 보여 준다. 본문을 감싸는 요소에 `data-ds-outline`을 붙이면 components.css가 자동으로 넣는다. 기호를 글자로 직접 쓰지 않는다(이중으로 나온다).
+읽는 문서는 제목과 목록의 위계를 기호로 보여 준다. 본문을 감싸는 요소에 `data-ds-outline`을 붙이면 components.css가 자동으로 넣는다. 기호를 글자로 직접 쓰지 않는다(이중으로 나온다). **기본은 공문서형 `official`이다.**
 
-| 값 | h2 | h3 | h4 | 목록 1단계 → 2단계 | 표 제목 |
-|---|---|---|---|---|---|
-| `data-ds-outline="number"` | 01 | 1.1 | ◆ | ○ → - | 표 1 |
-| `data-ds-outline="official"` | □ | ○ | - | - → · | 표 1 |
+### 공문서형 `data-ds-outline="official"`
 
-- `data-ds-report` 문서는 숫자 기호가 이미 켜져 있으므로 `data-ds-outline`을 함께 쓰지 않는다. 공문서 기호가 필요하면 `data-ds-report` 대신 `data-ds-outline="official"`을 쓴다.
+도청 추진계획 보고서의 체계를 따른다. 위에서 아래로 내려가며, 단계를 건너뛰지 않는다.
+
+| 단계 | 기호 | 쓰는 곳 | HTML |
+|---|---|---|---|
+| 1 장 | Ⅰ. Ⅱ. Ⅲ. | 추진배경, 추진방향, 세부계획, 일정, 예산, 기대효과 | `h2` |
+| (과제) | 색 채운 네모 숫자 | 세부계획 장에서 과제가 여럿일 때만. 장 안에서 이어 센다 | `h3 data-ds-mark="task"` |
+| 2 절 | 네모 숫자 1 2 3 | 장(과제) 안의 절이 둘 이상일 때. 장이나 과제가 바뀌면 1부터 | `h3` |
+| 2 절 | □ | 절이 하나뿐인 장, 그리고 붙임 문서의 모든 절 | `h3 data-ds-mark="square"` |
+| 3 항목 | ○ | 현황·문제점·효과처럼 **설명하는** 항목 | `ul > li` |
+| 3 항목 | ① ② ③ | 추진할 일처럼 **차례나 개수가 있는** 세부과제. 절마다 1부터 | `h4` |
+| 4 내용 | - | ○·①의 내용 | ○ 아래 `ul`, 또는 `h4` 바로 다음 `ul` |
+| 5 상세 | · | -의 상세 | 한 단계 더 안쪽 `ul` |
+
+- 같은 절 안에서 ○와 ①을 형제로 섞지 않는다. 설명이면 ○, 실행 과제면 ①로 통일한다. ①을 더 풀어 쓸 때만 그 아래에 ○를 둘 수 있다.
+- 절이 하나뿐인 짧은 장은 □도 생략하고 바로 ○로 시작해도 된다.
+- ○와 -의 첫머리에는 괄호 핵심어를 붙이면 좋다: "(채용일정) 공고 → 선발 → 개발착수". 같은 묶음 안에서는 모두 붙이거나 모두 뺀다.
+- 4단계의 - 가 하나뿐이면 가능한 한 윗줄에 합친다.
+
+보조 기호:
+
+| 기호 | 쓰는 곳 | HTML |
+|---|---|---|
+| ※ | 근거·예외·출처 같은 덧붙임. 본문보다 작게. 짧으면 같은 줄 끝에 직접 쓴다 | `p.ds-note` |
+| * | 표나 특정 낱말에 딸린 설명 | `p.ds-star` |
+| ⇒ | 문제점 뒤의 개선방향·결론. 한 항목에 하나 | `p.ds-result` |
+| ☞ | 과제 머리의 목표·연차별 단계 요약 | `p.ds-goal` |
+| → | 절차·연차의 흐름 | 글자로 쓴다 |
+| ❶ ❷ ❸ | 도식·표·문장 안에서 나란히 드는 것 | `ol`, 문장 안에서는 글자로 |
+| 《 》 | 표·도식 제목. 가운데 정렬, "표 1" 번호는 붙이지 않는다 | `caption` |
+| (단위 : 억원) | 표 오른쪽 위 | `p.ds-unit` |
+| 「 」 | 사업·법령·조직의 고유 이름 | 글자로 쓴다 |
+| 1) 2) | 용어 풀이 각주. 문서 전체에서 이어 센다 | `sup`과 각주 목록 |
+| 붙임1 | 본문 뒤 붙임 문서. 장 번호를 잇지 않는다 | `section[data-ds-attach] > h2` |
+
+```html
+<main data-ds-outline="official" data-ds-document>
+  <section><h2>추진배경</h2>
+    <h3>대내외 여건</h3>
+    <ul><li>(도정여건) 일하는 방식 전환 필요
+      <ul><li>업무 전반으로 확산 미흡 <ul><li>부서별 활용 편차</li></ul></li></ul></li></ul>
+    <p class="ds-result">현업부서와 함께 개발하는 체계 도입</p>
+    <h3>추진과제</h3>
+    <h4>신속개발체계 도입</h4><ul><li>(개발주기) 분석 → 개발 → 실증</li></ul>
+  </section>
+  <section data-ds-attach><h2>채용 계획</h2><h3 data-ds-mark="square">채용 개요</h3></section>
+</main>
+```
+
+### 숫자형 `data-ds-outline="number"`
+
+`h2` 01 · `h3` 1.1 · `h4` ◆ · 목록 ○ → - · 표 제목 "표 1". 대외용 설명자료나 교재에서 고른다.
+
+- `data-ds-report` 문서는 숫자형이 이미 켜져 있다. 공문서형으로 하려면 같은 요소에 `data-ds-outline="official"`을 함께 붙인다(목차 번호도 Ⅰ.로 바뀐다). `"number"`는 함께 쓰지 않는다.
 - 카드·대화상자 안의 제목에는 붙지 않는다. 빼고 싶은 제목·목록·표에는 `data-ds-nomark`를 붙인다.
-- 업무 도구·대시보드·앱 화면·랜딩에는 쓰지 않는다. 아래 금지의 "의미 없는 01/02/03 번호" 금지는 이런 화면과 장식용 번호를 말하며, 읽는 문서의 장·절 번호는 해당하지 않는다.
+- 업무 도구·대시보드·앱 화면·랜딩에는 쓰지 않는다. "의미 없는 01/02/03 번호" 금지는 이런 화면과 장식용 번호를 말하며, 읽는 문서의 장·절 번호는 해당하지 않는다.
 
 ## 표 정렬과 문서 모션
 
@@ -1092,25 +1141,64 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
 }
 
 /* Reading documents that are not full reports: heading, list and table marks (v2.8). */
-[data-ds-outline]:not([data-ds-report]) { counter-reset: ds-ch ds-sub ds-tb; }
-[data-ds-outline]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-ch; counter-set: ds-sub 0; }
-[data-ds-outline]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-sub; }
-[data-ds-outline]:not([data-ds-report]) :is(h2, h3, h4):not([data-ds-nomark], .card *, dialog *)::before {
+[data-ds-outline="number"]:not([data-ds-report]) { counter-reset: ds-ch ds-sub ds-tb; }
+[data-ds-outline="number"]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-ch; counter-set: ds-sub 0; }
+[data-ds-outline="number"]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-sub; }
+[data-ds-outline="number"]:not([data-ds-report]) :is(h2, h3, h4):not([data-ds-nomark], .card *, dialog *)::before {
   margin-right: .45em; color: var(--text-accent); font-variant-numeric: tabular-nums;
 }
 [data-ds-outline="number"]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-ch, decimal-leading-zero); }
 [data-ds-outline="number"]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-ch) "." counter(ds-sub); }
 [data-ds-outline="number"]:not([data-ds-report]) h4:not([data-ds-nomark], .card *, dialog *)::before { content: "◆"; font-size: .8em; }
-[data-ds-outline="official"]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *)::before { content: "□"; }
-[data-ds-outline="official"]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *)::before { content: "○"; }
-[data-ds-outline="official"]:not([data-ds-report]) h4:not([data-ds-nomark], .card *, dialog *)::before { content: "-"; }
 [data-ds-outline] ul:not([class], [data-ds-nomark], nav *) { list-style: "○  "; padding-left: 1.6em; }
 [data-ds-outline] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) { list-style: "-  "; }
-[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) { list-style: "-  "; }
-[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) { list-style: "·  "; }
 [data-ds-outline] :is(ul, ol):not([class], nav *) > li::marker { color: var(--text-accent); font-weight: 700; }
-[data-ds-outline]:not([data-ds-report]) table:not([data-ds-nomark]) > caption { counter-increment: ds-tb; font-weight: 700; padding: 0 0 .6em; }
-[data-ds-outline]:not([data-ds-report]) table:not([data-ds-nomark]) > caption::before { content: "표 " counter(ds-tb) "  "; color: var(--text-accent); }
+[data-ds-outline="number"]:not([data-ds-report]) table:not([data-ds-nomark]) > caption { counter-increment: ds-tb; font-weight: 700; padding: 0 0 .6em; }
+[data-ds-outline="number"]:not([data-ds-report]) table:not([data-ds-nomark]) > caption::before { content: "표 " counter(ds-tb) "  "; color: var(--text-accent); }
+
+/* Official documents: Ⅰ. > [1] or □ > ○ or ① > - > ·  (v2.9). Also works on data-ds-report. */
+@counter-style ds-roman { system: fixed; symbols: "Ⅰ" "Ⅱ" "Ⅲ" "Ⅳ" "Ⅴ" "Ⅵ" "Ⅶ" "Ⅷ" "Ⅸ" "Ⅹ" "Ⅺ" "Ⅻ"; suffix: ". "; }
+@counter-style ds-circled { system: fixed; symbols: "①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨" "⑩" "⑪" "⑫" "⑬" "⑭" "⑮" "⑯" "⑰" "⑱" "⑲" "⑳"; suffix: " "; }
+@counter-style ds-filled { system: fixed; symbols: "❶" "❷" "❸" "❹" "❺" "❻" "❼" "❽" "❾" "❿"; suffix: " "; }
+[data-ds-outline="official"][data-ds-outline] { counter-reset: ds-ch ds-at ds-task ds-sub ds-item chapter figure-table; }
+[data-ds-outline="official"][data-ds-outline] h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-ch; counter-set: ds-task 0 ds-sub 0 ds-item 0; }
+[data-ds-outline="official"][data-ds-outline] [data-ds-attach] h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-at; }
+[data-ds-outline="official"][data-ds-outline] h3:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-sub; counter-set: ds-item 0; }
+[data-ds-outline="official"][data-ds-outline] h3[data-ds-mark="task"]:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-task; counter-set: ds-sub 0 ds-item 0; }
+[data-ds-outline="official"][data-ds-outline] h3[data-ds-mark="square"]:not([data-ds-nomark], .card *, dialog *) { counter-increment: none; }
+[data-ds-outline="official"][data-ds-outline] h4:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-item; }
+[data-ds-outline="official"][data-ds-outline] :is(h2, h3, h4):not([data-ds-nomark], .card *, dialog *)::before {
+  margin-right: .4em; padding: 0; border: 0; background: none; color: inherit; font-size: 1em;
+}
+[data-ds-outline="official"][data-ds-outline] h2:not([data-ds-nomark], .card *, dialog *) { color: var(--text-accent); border-bottom: 2px solid currentColor; padding-bottom: .3em; }
+[data-ds-outline="official"][data-ds-outline] h2:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-ch, ds-roman) "."; }
+[data-ds-outline="official"][data-ds-outline] h3:not([data-ds-nomark], .card *, dialog *)::before,
+[data-ds-outline="official"][data-ds-outline] [data-ds-attach] h2:not([data-ds-nomark], .card *, dialog *)::before {
+  content: counter(ds-sub); display: inline-block; min-width: 1.45em; padding: 0 .2em; box-sizing: border-box;
+  border: 1.5px solid currentColor; font-size: .82em; line-height: 1.4; text-align: center;
+}
+[data-ds-outline="official"][data-ds-outline] [data-ds-attach] h2:not([data-ds-nomark], .card *, dialog *)::before { content: "붙임" counter(ds-at); padding-inline: .5em; }
+[data-ds-outline="official"][data-ds-outline] h3[data-ds-mark="task"]:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-task); background: var(--accent-strong); border-color: var(--accent-strong); color: var(--text-on-accent); }
+[data-ds-outline="official"][data-ds-outline] h3[data-ds-mark="square"]:not([data-ds-nomark], .card *, dialog *)::before { content: "□"; min-width: 0; padding: 0; border: 0; font-size: 1em; }
+[data-ds-outline="official"][data-ds-outline] h4:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-item, ds-circled); }
+[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) { list-style: "○  "; }
+[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]),
+[data-ds-outline="official"] h4 + ul:not([class], [data-ds-nomark], nav *) { list-style: "-  "; }
+[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) ul:not([class], [data-ds-nomark]),
+[data-ds-outline="official"] h4 + ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) { list-style: "·  "; }
+[data-ds-outline="official"] ol:not([class], [data-ds-nomark], nav *) { list-style: ds-filled; padding-left: 1.8em; }
+[data-ds-outline="official"] :is(ul, ol):not([class], nav *) > li::marker { color: inherit; font-weight: inherit; }
+[data-ds-outline="official"] table:not([data-ds-nomark]) > caption::before { content: "《"; color: inherit; }
+[data-ds-outline="official"] table:not([data-ds-nomark]) > caption::after { content: "》"; }
+[data-ds-outline] :is(.ds-note, .ds-star, .ds-result, .ds-goal) { margin: .3em 0 .6em; padding-left: 1.5em; text-indent: -1.5em; margin-left: 1.6em; }
+[data-ds-outline] :is(.ds-note, .ds-star) { font-size: var(--fs-hint); color: var(--text-2); }
+[data-ds-outline] :is(.ds-result, .ds-goal) { font-weight: 700; }
+[data-ds-outline] :is(.ds-note, .ds-star, .ds-result, .ds-goal)::before { display: inline-block; width: 1.5em; text-indent: 0; }
+[data-ds-outline] .ds-note::before { content: "※"; }
+[data-ds-outline] .ds-star::before { content: "*"; }
+[data-ds-outline] .ds-result::before { content: "⇒"; }
+[data-ds-outline] .ds-goal::before { content: "☞"; }
+[data-ds-outline] .ds-unit { margin: 0 0 .3em; text-align: right; font-size: var(--fs-hint); color: var(--text-2); }
 
 /* Long reports opt in. Ordinary screens and data grids keep their existing layout. */
 [data-ds-report] {
@@ -3180,7 +3268,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
         <li><div><b>아래 요청문을 붙이고, 만들 화면만 바꿔 적습니다</b><p>파일 맨 위에 AI용 안내 주석과 규칙 전문이 있어서, AI가 그 내용을 먼저 읽고 CSS·JS를 그대로 가져다 씁니다.</p></div></li>
         <li><div><b>결과를 확인합니다</b><p>오른쪽 아래 서명 워드마크가 있는지, 주요 버튼이 하나인지, 다크에서도 읽히는지, 휴대폰 폭에서 넘치지 않는지 봅니다. 점검 목록은 <a href="#g-rules">규칙</a> 끝의 '완료 전 확인'에 있습니다.</p></div></li>
       </ol>
-      <pre class="g-pre wrap" id="g-prompt">첨부한 lex6-design-guide.html은 제 디자인 표준(Lex6 디자인 스킬 v2.8)의 전부입니다.
+      <pre class="g-pre wrap" id="g-prompt">첨부한 lex6-design-guide.html은 제 디자인 표준(Lex6 디자인 스킬 v2.9)의 전부입니다.
 파일 맨 위의 'AI에게' 주석과 규칙 전문을 먼저 읽고, &lt;style id="ds-tokens"&gt;, &lt;style id="ds-components"&gt;, &lt;script id="ds-js"&gt;의 내용을 그대로 써서 아래 화면을 만들어 주세요.
 값을 지어내지 말고, 부품은 파일에 있는 클래스 이름만 쓰고, 오른쪽 아래 서명 워드마크는 지우지 마세요. 화면 구성은 파일 속 완성 화면(#web·#webapp·#app)을 참고하세요.
 
@@ -3394,7 +3482,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 <h3>파일과 불러오는 순서</h3>
 <ul><li><code>tokens.css</code>(값의 정본) → <code>components.css</code>(부품 모양) → <code>components.js</code>(동작, <code>&lt;/body&gt;</code> 바로 앞). 이 순서를 지킨다.</li><li>공·동·브루·심·단 디자인을 쓸 때만 <code>variants.css</code>를 components.css 다음에 추가로 불러오고 <code>&lt;html data-style="gong"&gt;</code>·<code>"dong"</code>·<code>"bru"</code>·<code>"sim"</code>·<code>"dan"</code> 중 하나를 단다. (공·동·브루·심·단은 아직 시안 단계)</li><li>색·글꼴·간격·모서리 값을 코드에 직접 쓰지 않는다. 역할 토큰만 쓴다: <code>--bg</code> <code>--bg-subtle</code> <code>--surface</code> <code>--surface-muted</code> <code>--text-1</code> <code>--text-2</code> <code>--text-3</code> <code>--accent</code> <code>--accent-strong</code> <code>--accent-soft</code> <code>--text-accent</code> <code>--line</code> <code>--line-strong</code> <code>--success</code> <code>--warning</code> <code>--danger</code>(+ <code>-soft</code>).</li><li>프레임워크별 연결법(Tailwind·React·Streamlit·React Native)은 <code>references/adapters.md</code>를 본다.</li></ul>
 <h3>디자인 고르기</h3>
-<ul><li>디자인마다 정해진 용도는 없다. 고른 디자인을 어떤 화면에나 쓴다.</li><li><strong>새로 만들기 전에 먼저 묻는다</strong>: 결 · 공 · 동 · 브루 · 심 · 단 · <strong>적용 안 함</strong> 중 무엇으로 할지. 읽는 문서면 구분 기호(숫자 / 공문서 □○- / 없음)도 함께 묻는다. 결을 기본값으로 삼지 않는다. 이미 디자인을 말했거나 기존 화면을 고치는 중이면 묻지 않는다. "알아서"라고 하면 내용에 맞게 골라 한 줄로 알린다.</li><li>"적용 안 함"이면 이 규칙의 토큰·부품·서명을 모두 쓰지 않는다. 그 작업에만 해당한다.</li><li><strong>결(기본)</strong>: 차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕도 원색 <code>--accent-strong</code>(#0084bb, 글자 굵게)이고, 링크 같은 작은 강조 글자만 <code>--text-accent</code>(#0077a8).</li><li><strong>공</strong>: 힘 있고 선명한 느낌. 버튼·카드·모서리·그림자는 결과 같은 틀이고 색과 색 배치만 다르다: 주요 버튼·선택·진행은 로열 블루→바이올렛 그라데이션, 남색 표 머리, 하늘→연보라 히어로, 밝은 사이드바. 알약 버튼·동그란 아이콘을 쓰지 않는다.</li><li><strong>동</strong>: 둥글고 부드러우면서 믿음직한 느낌. 하늘빛 바탕 위 흰 큰 판, 주요 버튼·사이드바·띠는 밝은 파랑(#1673e0) + 흰 글자, 테두리·안쪽 면은 하늘 계열, 현재·선택은 밝은 라임 하나, 진행 막대는 파랑→하늘→라임. 글꼴 나눔스퀘어라운드.</li><li><strong>브루</strong>: 눈에 띄고 재미있는 느낌. 노랑 팝 메뉴판형 네오브루탈리즘. <strong>메인 노랑, 서브 녹색.</strong> 복숭아빛 크림 바탕(첫 화면·사이드바 포함), 아이보리 종이 카드 위 색 띠(노랑·녹색·분홍 차례), 2.5px 먹선과 딱딱한 그림자, 둥근 모서리(조작 8 · 카드 12 · 큰 판 16, 칩·배지는 알약). 노랑 = 누르는 것(주요 버튼)·창 제목 띠·낱말 강조 상자·띠 구역·모바일 탭바, 먹 판 + 노랑 글자 = 고른 것·현재 위치(현재 메뉴·칩·탭·세그먼트·선택지. 주요 버튼과 같은 노랑을 쓰지 않는다), 녹색(#3ccf6e 하나) = 보조 버튼·체크·스위치·끝난 단계·수치 줄, 분홍 = 지금 단계·쪽 번호·진행 막대에만. 녹색은 큰 면에 쓰지 않는다(단의 청록과 구별). 아이콘 버튼은 동그란 ⊕, 이름표는 검정 알약에 노랑 글자. 색 면 위 글자는 모두 먹색.</li><li><strong>심</strong>: 격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.</li><li><strong>단</strong>: 깔끔하고 귀여운 느낌. 아주 옅은 회색 바탕 위 흰 판 + 1.5px 먹 외곽선(그림자 없음), 큰 둥근 모서리(조작 14 · 카드 20 · 큰 판 28), 판 안의 면은 민트·연분홍·버터·옅은 하늘 차례. 주요 버튼 청록 알약 · 보조 흰 알약 + 점선 · 선택 겨자 · 오늘·진행 막대 산호, 노랑 형광펜 강조, 대화상자·히어로 카드는 겹친 종이 두 장, 떠 있는 세이지 알약 탭바, 동그란 아이콘. 색 면 위 글자는 모두 먹색. 글꼴 주아(제목) + SUIT(본문).</li><li><strong>디자인별 글꼴</strong>(v2.2): 제목은 디자인 성격을, 본문은 가독성을 맡는다. 결 Pretendard · 공 제목 G마켓 산스 + 본문 Noto Sans KR · 동 제목 카페24 써라운드 + 본문 나눔스퀘어라운드 · 브루 제목 검은고딕(Black Han Sans) + 본문 Noto Sans KR · 심 제목 마루부리(명조) + 본문 Pretendard GOV · 단 제목 주아(Jua) + 본문 SUIT. 제목 글꼴은 <code>.display</code>·<code>.h1</code>~<code>.h4</code>·<code>.stat-value</code>·<code>.app-title</code>에만 쓰고 본문·표·입력칸에는 쓰지 않는다.</li><li>어느 디자인이든 색을 늘리지 않는다. 카드마다 다른 바탕색을 칠하지 않는다. 상태색(통과·검토·위험)은 상태에만 쓴다.</li></ul>
+<ul><li>디자인마다 정해진 용도는 없다. 고른 디자인을 어떤 화면에나 쓴다.</li><li><strong>새로 만들기 전에 먼저 묻는다</strong>: 결 · 공 · 동 · 브루 · 심 · 단 · <strong>적용 안 함</strong> 중 무엇으로 할지. 읽는 문서면 구분 기호(공문서형 Ⅰ. 1 ○ - / 숫자형 01 1.1 / 없음)도 함께 묻는다. 결을 기본값으로 삼지 않는다. 이미 디자인을 말했거나 기존 화면을 고치는 중이면 묻지 않는다. "알아서"라고 하면 내용에 맞게 골라 한 줄로 알린다.</li><li>"적용 안 함"이면 이 규칙의 토큰·부품·서명을 모두 쓰지 않는다. 그 작업에만 해당한다.</li><li><strong>결(기본)</strong>: 차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕도 원색 <code>--accent-strong</code>(#0084bb, 글자 굵게)이고, 링크 같은 작은 강조 글자만 <code>--text-accent</code>(#0077a8).</li><li><strong>공</strong>: 힘 있고 선명한 느낌. 버튼·카드·모서리·그림자는 결과 같은 틀이고 색과 색 배치만 다르다: 주요 버튼·선택·진행은 로열 블루→바이올렛 그라데이션, 남색 표 머리, 하늘→연보라 히어로, 밝은 사이드바. 알약 버튼·동그란 아이콘을 쓰지 않는다.</li><li><strong>동</strong>: 둥글고 부드러우면서 믿음직한 느낌. 하늘빛 바탕 위 흰 큰 판, 주요 버튼·사이드바·띠는 밝은 파랑(#1673e0) + 흰 글자, 테두리·안쪽 면은 하늘 계열, 현재·선택은 밝은 라임 하나, 진행 막대는 파랑→하늘→라임. 글꼴 나눔스퀘어라운드.</li><li><strong>브루</strong>: 눈에 띄고 재미있는 느낌. 노랑 팝 메뉴판형 네오브루탈리즘. <strong>메인 노랑, 서브 녹색.</strong> 복숭아빛 크림 바탕(첫 화면·사이드바 포함), 아이보리 종이 카드 위 색 띠(노랑·녹색·분홍 차례), 2.5px 먹선과 딱딱한 그림자, 둥근 모서리(조작 8 · 카드 12 · 큰 판 16, 칩·배지는 알약). 노랑 = 누르는 것(주요 버튼)·창 제목 띠·낱말 강조 상자·띠 구역·모바일 탭바, 먹 판 + 노랑 글자 = 고른 것·현재 위치(현재 메뉴·칩·탭·세그먼트·선택지. 주요 버튼과 같은 노랑을 쓰지 않는다), 녹색(#3ccf6e 하나) = 보조 버튼·체크·스위치·끝난 단계·수치 줄, 분홍 = 지금 단계·쪽 번호·진행 막대에만. 녹색은 큰 면에 쓰지 않는다(단의 청록과 구별). 아이콘 버튼은 동그란 ⊕, 이름표는 검정 알약에 노랑 글자. 색 면 위 글자는 모두 먹색.</li><li><strong>심</strong>: 격식 있고 믿음직한 느낌. 남색 그라데이션 첫 화면과 흰 대형 제목, 흰 알약 + 파랑 이중 테두리 버튼, 남색 채운 알약 주요 버튼, 노랑 형광펜 강조, 역할별 빛 번짐 면(파랑·청록·보라), 아이콘 타일, 4px 파랑 진행 밑줄, 쪽 번호 알약, Pretendard GOV.</li><li><strong>단</strong>: 깔끔하고 귀여운 느낌. 아주 옅은 회색 바탕 위 흰 판 + 1.5px 먹 외곽선(그림자 없음), 큰 둥근 모서리(조작 14 · 카드 20 · 큰 판 28), 판 안의 면은 민트·연분홍·버터·옅은 하늘 차례. 주요 버튼 청록 알약 · 보조 흰 알약 + 점선 · 선택 겨자 · 오늘·진행 막대 산호, 노랑 형광펜 강조, 대화상자·히어로 카드는 겹친 종이 두 장, 떠 있는 세이지 알약 탭바, 동그란 아이콘. 색 면 위 글자는 모두 먹색. 글꼴 주아(제목) + SUIT(본문).</li><li><strong>디자인별 글꼴</strong>(v2.2): 제목은 디자인 성격을, 본문은 가독성을 맡는다. 결 Pretendard · 공 제목 G마켓 산스 + 본문 Noto Sans KR · 동 제목 카페24 써라운드 + 본문 나눔스퀘어라운드 · 브루 제목 검은고딕(Black Han Sans) + 본문 Noto Sans KR · 심 제목 마루부리(명조) + 본문 Pretendard GOV · 단 제목 주아(Jua) + 본문 SUIT. 제목 글꼴은 <code>.display</code>·<code>.h1</code>~<code>.h4</code>·<code>.stat-value</code>·<code>.app-title</code>에만 쓰고 본문·표·입력칸에는 쓰지 않는다.</li><li>어느 디자인이든 색을 늘리지 않는다. 카드마다 다른 바탕색을 칠하지 않는다. 상태색(통과·검토·위험)은 상태에만 쓴다.</li></ul>
 <h3>규칙</h3>
 <ol><li>강조(주요) 버튼은 화면당 하나. 나머지 행동은 보조·외곽선·고스트 버튼.</li><li>히어로·마지막 행동 유도에만 <code>.btn-xl</code>(높이 64)을 쓰고, 주요 1개 + 보조 1개 한 묶음으로 둔다.</li><li>구조는 1px 괘선(inset 링)으로 보여 준다. 그림자는 떠 있는 요소(팝오버·대화상자·시트)에만 쓴다(결 기준).</li><li>읽는 글자는 대비 4.5:1 이상. <code>--text-disabled</code>는 비활성·자리표시자에만.</li><li>라이트·다크 둘 다 깨지지 않아야 한다(OS 설정 또는 <code>&lt;html data-theme="light|dark"&gt;</code>). <code>body</code> 배경은 토큰으로.</li><li>크기 단계: <code>&lt;html data-size="lg|xl"&gt;</code>이면 글자·버튼·입력칸이 함께 커진다. 버튼에 <code>data-ds-size="md|lg|xl"</code>을 달면 components.js가 바꾸고 기억한다(공공 누리집 '글자 크기').</li><li>서명은 의무다("적용 안 함"을 고른 작업은 제외). 결·공·동·브루·심·단 모든 디자인의 화면 오른쪽 아래에 워드마크 "© 2026 LEX6"(선으로 그린 SVG, <code>--sign-mark</code>)이 반투명하게 자동으로 붙는다(components.css <code>html::after</code>). 지우거나 가리거나 다른 모양·문구로 바꾸지 않는다. 아래 고정 탭바와 겹칠 때만 <code>--sign-bottom</code>으로 올린다. 낙관(<code>assets/brand/lex6-seal*.svg</code>)은 서명 자리에 쓰지 않는다.</li><li>한국어 문구: '-습니다'로 통일, 버튼은 동사로("저장", "요청 보내기"), 날짜는 "2026. 11. 27.(금)", 숫자는 천 단위 쉼표, <code>word-break: keep-all</code>.</li><li>1열로 접히는 격자는 <code>minmax(0, 1fr)</code>. 표는 <code>.table-wrap</code> 안에서 가로 스크롤(좁은 화면에서 칸을 짜부라뜨리지 않는다).</li><li>움직임은 상태가 바뀔 때만 짧게(150~300ms). 반복 움직임은 기다리는 동안에만. <code>prefers-reduced-motion</code>이면 끈다.</li><li>빈 화면은 이유(첫 사용·검색 결과 없음·필터 결과 없음·오프라인·권한·모두 완료·삭제 직후·오류·잠김)에 맞는 문구와 행동 하나를 둔다.</li></ol>
 <h3>금지</h3>
@@ -3408,9 +3496,27 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 <h4>웹에서 탐색하고 종이에서 비교하는 보고서</h4>
 <ul><li><code>data-ds-report="dashboard"</code>와 <code>data-ds-document</code>를 함께 둔다. 첫 화면에는 독자의 핵심 질문, 같은 기준으로 비교하는 차트, 시간이나 조건을 바꿔 보는 선택지를 둔다. 장마다 큰 테두리를 두르지 않는다. 본문은 한 흐름으로 읽게 하고 표에는 옅은 머리행과 교차 배경을 쓴다.</li><li><code>.report-cover</code>에 고유 id와 <code>data-toc</code>를 주면 첫 목차가 된다. 장 제목과 표지의 <code>data-icon</code>은 문서 안 SVG symbol의 id다. 현재 위치, 읽은 비율과 모바일 목차는 자동으로 갱신된다. 색만으로 선택 상태를 표현하지 않는다.</li><li><code>[data-report-choices]</code> 바로 아래에 <code>.report-options</code>와 <code>.report-panel</code>들을 둔다. 각 버튼의 <code>aria-controls</code>는 해당 패널 id로 연결한다. 시작값 하나만 <code>aria-pressed="true"</code>로 표시한다. 방향키·Home·End로 전환한다. 패널에 <code>data-print-label</code>을 주면 인쇄 시 모든 선택지에 제목이 붙는다.</li><li>인쇄에서는 컨트롤을 숨기고 모든 선택지를 펼친다. 별도 인쇄 도표가 있으면 화면용 영역에 <code>.report-screen</code>, 대체 도표에 <code>.report-print</code>를 붙인다. 인쇄 결과가 현재 선택에 따라 바뀌지 않아야 한다. 단위, 기준일, 관측과 가정의 구분, 근거로 가는 링크를 남긴다.</li><li>검수 시 좁은 화면에서 목차와 키보드 선택, PDF에서 모든 경로와 주석, 쪽 번호, 표 행과 머리글을 확인한다. 인쇄 전에 글꼴을 불러오고 최종 PDF의 실제 장 시작 쪽과 차례를 대조한다.</li></ul>
 <h3>구분 기호 (번호·글머리)</h3>
-<p>읽는 문서는 제목과 목록의 위계를 기호로 보여 준다. 본문을 감싸는 요소에 <code>data-ds-outline</code>을 붙이면 components.css가 자동으로 넣는다. 기호를 글자로 직접 쓰지 않는다(이중으로 나온다).</p>
-<div class="table-wrap"><table class="table"><thead><tr><th>값</th><th>h2</th><th>h3</th><th>h4</th><th>목록 1단계 → 2단계</th><th>표 제목</th></tr></thead><tbody><tr><td><code>data-ds-outline="number"</code></td><td>01</td><td>1.1</td><td>◆</td><td>○ → -</td><td>표 1</td></tr><tr><td><code>data-ds-outline="official"</code></td><td>□</td><td>○</td><td>-</td><td>- → ·</td><td>표 1</td></tr></tbody></table></div>
-<ul><li><code>data-ds-report</code> 문서는 숫자 기호가 이미 켜져 있으므로 <code>data-ds-outline</code>을 함께 쓰지 않는다. 공문서 기호가 필요하면 <code>data-ds-report</code> 대신 <code>data-ds-outline="official"</code>을 쓴다.</li><li>카드·대화상자 안의 제목에는 붙지 않는다. 빼고 싶은 제목·목록·표에는 <code>data-ds-nomark</code>를 붙인다.</li><li>업무 도구·대시보드·앱 화면·랜딩에는 쓰지 않는다. 아래 금지의 "의미 없는 01/02/03 번호" 금지는 이런 화면과 장식용 번호를 말하며, 읽는 문서의 장·절 번호는 해당하지 않는다.</li></ul>
+<p>읽는 문서는 제목과 목록의 위계를 기호로 보여 준다. 본문을 감싸는 요소에 <code>data-ds-outline</code>을 붙이면 components.css가 자동으로 넣는다. 기호를 글자로 직접 쓰지 않는다(이중으로 나온다). **기본은 공문서형 <code>official</code>이다.**</p>
+<h4>공문서형 <code>data-ds-outline="official"</code></h4>
+<p>도청 추진계획 보고서의 체계를 따른다. 위에서 아래로 내려가며, 단계를 건너뛰지 않는다.</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>단계</th><th>기호</th><th>쓰는 곳</th><th>HTML</th></tr></thead><tbody><tr><td>1 장</td><td>Ⅰ. Ⅱ. Ⅲ.</td><td>추진배경, 추진방향, 세부계획, 일정, 예산, 기대효과</td><td><code>h2</code></td></tr><tr><td>(과제)</td><td>색 채운 네모 숫자</td><td>세부계획 장에서 과제가 여럿일 때만. 장 안에서 이어 센다</td><td><code>h3 data-ds-mark="task"</code></td></tr><tr><td>2 절</td><td>네모 숫자 1 2 3</td><td>장(과제) 안의 절이 둘 이상일 때. 장이나 과제가 바뀌면 1부터</td><td><code>h3</code></td></tr><tr><td>2 절</td><td>□</td><td>절이 하나뿐인 장, 그리고 붙임 문서의 모든 절</td><td><code>h3 data-ds-mark="square"</code></td></tr><tr><td>3 항목</td><td>○</td><td>현황·문제점·효과처럼 <strong>설명하는</strong> 항목</td><td><code>ul &gt; li</code></td></tr><tr><td>3 항목</td><td>① ② ③</td><td>추진할 일처럼 <strong>차례나 개수가 있는</strong> 세부과제. 절마다 1부터</td><td><code>h4</code></td></tr><tr><td>4 내용</td><td>-</td><td>○·①의 내용</td><td>○ 아래 <code>ul</code>, 또는 <code>h4</code> 바로 다음 <code>ul</code></td></tr><tr><td>5 상세</td><td>·</td><td>-의 상세</td><td>한 단계 더 안쪽 <code>ul</code></td></tr></tbody></table></div>
+<ul><li>같은 절 안에서 ○와 ①을 형제로 섞지 않는다. 설명이면 ○, 실행 과제면 ①로 통일한다. ①을 더 풀어 쓸 때만 그 아래에 ○를 둘 수 있다.</li><li>절이 하나뿐인 짧은 장은 □도 생략하고 바로 ○로 시작해도 된다.</li><li>○와 -의 첫머리에는 괄호 핵심어를 붙이면 좋다: "(채용일정) 공고 → 선발 → 개발착수". 같은 묶음 안에서는 모두 붙이거나 모두 뺀다.</li><li>4단계의 - 가 하나뿐이면 가능한 한 윗줄에 합친다.</li></ul>
+<p>보조 기호:</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>기호</th><th>쓰는 곳</th><th>HTML</th></tr></thead><tbody><tr><td>※</td><td>근거·예외·출처 같은 덧붙임. 본문보다 작게. 짧으면 같은 줄 끝에 직접 쓴다</td><td><code>p.ds-note</code></td></tr><tr><td>*</td><td>표나 특정 낱말에 딸린 설명</td><td><code>p.ds-star</code></td></tr><tr><td>⇒</td><td>문제점 뒤의 개선방향·결론. 한 항목에 하나</td><td><code>p.ds-result</code></td></tr><tr><td>☞</td><td>과제 머리의 목표·연차별 단계 요약</td><td><code>p.ds-goal</code></td></tr><tr><td>→</td><td>절차·연차의 흐름</td><td>글자로 쓴다</td></tr><tr><td>❶ ❷ ❸</td><td>도식·표·문장 안에서 나란히 드는 것</td><td><code>ol</code>, 문장 안에서는 글자로</td></tr><tr><td>《 》</td><td>표·도식 제목. 가운데 정렬, "표 1" 번호는 붙이지 않는다</td><td><code>caption</code></td></tr><tr><td>(단위 : 억원)</td><td>표 오른쪽 위</td><td><code>p.ds-unit</code></td></tr><tr><td>「 」</td><td>사업·법령·조직의 고유 이름</td><td>글자로 쓴다</td></tr><tr><td>1) 2)</td><td>용어 풀이 각주. 문서 전체에서 이어 센다</td><td><code>sup</code>과 각주 목록</td></tr><tr><td>붙임1</td><td>본문 뒤 붙임 문서. 장 번호를 잇지 않는다</td><td><code>section[data-ds-attach] &gt; h2</code></td></tr></tbody></table></div>
+<pre class="g-pre"><code>&lt;main data-ds-outline="official" data-ds-document&gt;
+  &lt;section&gt;&lt;h2&gt;추진배경&lt;/h2&gt;
+    &lt;h3&gt;대내외 여건&lt;/h3&gt;
+    &lt;ul&gt;&lt;li&gt;(도정여건) 일하는 방식 전환 필요
+      &lt;ul&gt;&lt;li&gt;업무 전반으로 확산 미흡 &lt;ul&gt;&lt;li&gt;부서별 활용 편차&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;p class="ds-result"&gt;현업부서와 함께 개발하는 체계 도입&lt;/p&gt;
+    &lt;h3&gt;추진과제&lt;/h3&gt;
+    &lt;h4&gt;신속개발체계 도입&lt;/h4&gt;&lt;ul&gt;&lt;li&gt;(개발주기) 분석 → 개발 → 실증&lt;/li&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;section data-ds-attach&gt;&lt;h2&gt;채용 계획&lt;/h2&gt;&lt;h3 data-ds-mark="square"&gt;채용 개요&lt;/h3&gt;&lt;/section&gt;
+&lt;/main&gt;</code></pre>
+<h4>숫자형 <code>data-ds-outline="number"</code></h4>
+<p><code>h2</code> 01 · <code>h3</code> 1.1 · <code>h4</code> ◆ · 목록 ○ → - · 표 제목 "표 1". 대외용 설명자료나 교재에서 고른다.</p>
+<ul><li><code>data-ds-report</code> 문서는 숫자형이 이미 켜져 있다. 공문서형으로 하려면 같은 요소에 <code>data-ds-outline="official"</code>을 함께 붙인다(목차 번호도 Ⅰ.로 바뀐다). <code>"number"</code>는 함께 쓰지 않는다.</li><li>카드·대화상자 안의 제목에는 붙지 않는다. 빼고 싶은 제목·목록·표에는 <code>data-ds-nomark</code>를 붙인다.</li><li>업무 도구·대시보드·앱 화면·랜딩에는 쓰지 않는다. "의미 없는 01/02/03 번호" 금지는 이런 화면과 장식용 번호를 말하며, 읽는 문서의 장·절 번호는 해당하지 않는다.</li></ul>
 <h3>표 정렬과 문서 모션</h3>
 <p>일반 표에서는 표 제목(caption)·열 제목·첫 열을 가운데 정렬합니다. 보고서에서는 첫 열의 본문도 줄 수를 따릅니다. 다른 열은 셀의 실제 너비와 글꼴로 한 줄에 들어가면 가운데, 두 줄 이상이거나 칸을 넘치면 왼쪽 정렬합니다. 숫자에는 자릿수 고정 글꼴 옵션을 유지합니다. 너비·글자 크기·글꼴이 바뀌면 다시 측정합니다. 같은 문장도 넓은 칸에서는 가운데, 좁은 칸에서는 왼쪽이 될 수 있습니다. 강제 줄바꿈과 인라인 강조가 섞여 있어도 화면에 표시되는 줄을 기준으로 합니다.</p>
 <p>웹·모바일과 같은 규칙을 HTML 교재·보고서·책자에도 적용합니다. 문서의 <code>body</code>에 <code>data-ds-document</code>를 붙이고, 도식 컨테이너에는 <code>data-ds-figure="diagram"</code>과 자식 <code>data-ds-part</code>, 그래프에는 <code>data-ds-figure="chart"</code>와 막대·그림 영역 <code>data-ds-plot</code>을 붙입니다. 도식은 단계 순서대로, 그래프는 처음 화면에 들어올 때 한 번만 나타납니다. 버튼과 펼치기 제목은 누를 때만 짧게 반응합니다. 본문은 처음부터 읽을 수 있어야 하며 인쇄·움직임 줄이기·스크립트 비활성 환경에서는 최종 상태로 제공합니다.</p>
@@ -3453,7 +3559,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 <div class="table-wrap"><table class="table"><thead><tr><th>도구</th><th>넣는 곳</th><th>쓰는 파일</th></tr></thead><tbody><tr><td>Claude (claude.ai)</td><td>스킬 올리기</td><td><code>lex6-design-skill-v*.zip</code></td></tr><tr><td>Claude 프로젝트</td><td>프로젝트 지침 + 파일</td><td><code>integrations/claude-project-instructions.md</code></td></tr><tr><td>Claude Code</td><td><code>~/.claude/skills/</code></td><td>이 폴더 전체</td></tr><tr><td>ChatGPT</td><td>프로젝트 또는 GPT 지침 + 파일</td><td><code>integrations/chatgpt-instructions.md</code></td></tr><tr><td>Gemini</td><td>Gem 지침 + 파일</td><td><code>integrations/chatgpt-instructions.md</code></td></tr><tr><td>Codex 등 AGENTS.md 도구</td><td>저장소 루트 <code>AGENTS.md</code></td><td><code>integrations/AGENTS.md</code></td></tr><tr><td>Cursor</td><td><code>.cursor/rules/</code></td><td><code>integrations/cursor/lex6-design.mdc</code></td></tr><tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code></td><td><code>integrations/copilot-instructions.md</code></td></tr></tbody></table></div>
 <h3>1. Claude (claude.ai) — 스킬로 올리기 (가장 확실)</h3>
 <p>스킬은 화면 작업을 할 때 Claude가 스스로 꺼내 읽는 규칙 묶음입니다.</p>
-<ol><li>claude.ai에서 <strong>설정 → 기능(Capabilities)</strong> 으로 가서 <strong>스킬(Skills)</strong> 이 켜져 있는지 확인합니다.</li><li><strong>스킬 올리기(Upload skill)</strong> 를 누르고 <code>lex6-design-skill-v2.8.zip</code>을 고릅니다.</li><li>예전 이름(<code>gyeol-design-standard</code>)이나 예전 버전으로 올린 스킬이 있으면 먼저 지운 뒤 올립니다.</li><li>대화에서 "업무 신청 화면 만들어줘"처럼 요청하면 표준을 따릅니다. 확실히 하려면 "결 디자인으로", "공 디자인으로", "동 디자인으로", "브루 디자인으로", "심 디자인으로", "단 디자인으로"를 붙입니다.</li></ol>
+<ol><li>claude.ai에서 <strong>설정 → 기능(Capabilities)</strong> 으로 가서 <strong>스킬(Skills)</strong> 이 켜져 있는지 확인합니다.</li><li><strong>스킬 올리기(Upload skill)</strong> 를 누르고 <code>lex6-design-skill-v2.9.zip</code>을 고릅니다.</li><li>예전 이름(<code>gyeol-design-standard</code>)이나 예전 버전으로 올린 스킬이 있으면 먼저 지운 뒤 올립니다.</li><li>대화에서 "업무 신청 화면 만들어줘"처럼 요청하면 표준을 따릅니다. 확실히 하려면 "결 디자인으로", "공 디자인으로", "동 디자인으로", "브루 디자인으로", "심 디자인으로", "단 디자인으로"를 붙입니다.</li></ol>
 <p class="g-note">메뉴 이름은 claude.ai 화면 개편에 따라 조금 다를 수 있습니다. "스킬"을 찾으면 됩니다.</p>
 <h4>Claude 프로젝트만 쓸 때</h4>
 <p>스킬을 쓸 수 없는 환경이면 프로젝트에 넣습니다.</p>
@@ -3465,7 +3571,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 <p>셸에서는 <code>claude plugin marketplace add Lex6won/lex6-design-skill</code>, <code>claude plugin install lex6-design-skill@lex6</code>. 새 버전은 <code>/plugin marketplace update lex6</code> 다음 다시 설치합니다. 저장소가 비공개이면 GitHub에 로그인된 git이 있어야 합니다.</p>
 <h4>스킬 폴더에 직접 두기</h4>
 <pre class="g-pre"><code>git clone https://github.com/Lex6won/lex6-design-skill.git ~/.claude/skills/lex6-design-skill
-# 압축 파일로 받을 때: lex6-design-skill-v2.8.zip을 풀면 나오는 lex6-design-skill 폴더를
+# 압축 파일로 받을 때: lex6-design-skill-v2.9.zip을 풀면 나오는 lex6-design-skill 폴더를
 # ~/.claude/skills/ 아래에 둡니다 (Windows: C:\Users\&lt;사용자&gt;\.claude\skills\lex6-design-skill)</code></pre>
 <p>플러그인과 직접 두기를 함께 하면 같은 스킬이 두 번 보이니 한 가지만 씁니다. <code>~/.claude/CLAUDE.md</code>에 한 줄 넣어 두면 화면 작업마다 스킬을 먼저 읽습니다.</p>
 <pre class="g-pre"><code>화면이 있는 개발은 lex6-design-skill 스킬(Lex6 디자인 스킬)을 먼저 읽고 적용한다.</code></pre>
@@ -3493,10 +3599,10 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 <div class="table-wrap"><table class="table"><thead><tr><th>프로젝트</th><th>방법</th></tr></thead><tbody><tr><td>HTML·FastAPI·Jinja</td><td><code>static/</code> 등에 <code>tokens.css</code>, <code>components.css</code>, <code>components.js</code>를 복사해 <code>&lt;link&gt;</code>·<code>&lt;script&gt;</code>로 불러오기</td></tr><tr><td>Tailwind</td><td><code>tailwind-preset.js</code>를 프리셋으로 등록하고 <code>tokens.css</code>도 불러오기</td></tr><tr><td>React·Next.js</td><td>전역 CSS에서 <code>tokens.css</code>, <code>components.css</code>를 불러오기</td></tr><tr><td>Streamlit</td><td><code>.streamlit/config.toml</code> 색 설정 + 서명 CSS(<code>references/adapters.md</code> 5절)</td></tr><tr><td>React Native·Expo</td><td><code>tokens.ts</code>를 <code>src/theme/</code>에 복사</td></tr></tbody></table></div>
 <p>자세한 코드는 <code>references/adapters.md</code>에 있습니다.</p>
 <h4>저장소를 공개하면 CDN으로도 쓸 수 있습니다</h4>
-<p>GitHub 저장소를 공개로 두고 버전 태그(예: <code>v2.8</code>)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.</p>
-<pre class="g-pre"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.8/tokens.css"&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.8/components.css"&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.8/components.js"&gt;&lt;/script&gt;</code></pre>
+<p>GitHub 저장소를 공개로 두고 버전 태그(예: <code>v2.9</code>)를 달면, 파일을 복사하지 않고 바로 불러올 수 있습니다.</p>
+<pre class="g-pre"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.9/tokens.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.9/components.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Lex6won/lex6-design-skill@v2.9/components.js"&gt;&lt;/script&gt;</code></pre>
 <p>폐쇄망(내부망) 서비스는 CDN 대신 파일을 복사해 쓰고, Pretendard 글꼴 파일도 함께 둡니다.</p>
 <h3>디자인·크기 고르기 (모든 도구 공통)</h3>
 <pre class="g-pre"><code>&lt;html lang="ko" data-style="gong" data-size="lg" data-theme="dark"&gt;</code></pre>
@@ -3513,7 +3619,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
       <details class="g-src"><summary><code>tokens.css</code><span>정본 값: 색·글꼴·간격·모서리·움직임·크기 단계·서명</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-tokens">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-tokens" data-name="tokens.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-tokens"></pre></details><details class="g-src"><summary><code>components.css</code><span>부품 모양</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-components">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-components" data-name="components.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-components"></pre></details><details class="g-src"><summary><code>variants.css</code><span>공·동·브루·심·단 값(시안)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-variants">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-variants" data-name="variants.css">파일로 저장</button></div><pre class="g-pre" data-fill="ds-variants"></pre></details><details class="g-src"><summary><code>components.js</code><span>동작(의존성 없음)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="ds-js">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="ds-js" data-name="components.js">파일로 저장</button></div><pre class="g-pre" data-fill="ds-js"></pre></details><details class="g-src"><summary><code>integrations/core-rules.md</code><span>AI 도구용 규칙 정본(어떤 AI에든 그대로 붙여 넣는 글)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-core-rules">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-core-rules" data-name="core-rules.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-core-rules"></pre></details><details class="g-src"><summary><code>SKILL.md</code><span>규칙 전체(토큰 표·부품 규칙·문구·금지·체크리스트·변경 이력)</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-skill">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-skill" data-name="SKILL.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-skill"></pre></details><details class="g-src"><summary><code>references/controls.md</code><span>폼·도구(선택 상자·날짜·메뉴·대화상자·표 도구) 고르는 기준과 마크업</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-controls">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-controls" data-name="controls.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-controls"></pre></details><details class="g-src"><summary><code>references/web.md</code><span>웹 랜딩·업무앱 레이아웃</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-web">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-web" data-name="web.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-web"></pre></details><details class="g-src"><summary><code>references/app.md</code><span>모바일 앱 레이아웃</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-app">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-app" data-name="app.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-app"></pre></details><details class="g-src"><summary><code>references/adapters.md</code><span>Tailwind·React·FastAPI·Streamlit·React Native 연결법</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-adapters">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-adapters" data-name="adapters.md">파일로 저장</button></div><pre class="g-pre" data-fill="src-adapters"></pre></details><details class="g-src"><summary><code>tailwind-preset.js</code><span>Tailwind v3 프리셋</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-tailwind">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-tailwind" data-name="tailwind-preset.js">파일로 저장</button></div><pre class="g-pre" data-fill="src-tailwind"></pre></details><details class="g-src"><summary><code>tokens.ts</code><span>React Native·Expo용 토큰</span></summary><div class="g-src-bar"><button type="button" class="btn btn-secondary btn-sm" data-copy-src="src-tokens-ts">전체 복사</button><button type="button" class="btn btn-ghost btn-sm" data-save-src="src-tokens-ts" data-name="tokens.ts">파일로 저장</button></div><pre class="g-pre" data-fill="src-tokens-ts"></pre></details>
     </section>
 
-    <footer class="g-foot">© 2026 Lex6 · Lex6 디자인 스킬 v2.8 · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>가 비교 시안(variants.html)에 안내를 더해 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
+    <footer class="g-foot">© 2026 Lex6 · Lex6 디자인 스킬 v2.9 · 이 파일은 표준 폴더의 <code>tools/build-guide.py</code>가 비교 시안(variants.html)에 안내를 더해 만들었습니다. 표준을 고친 뒤에는 다시 만듭니다.</footer>
   </div>
 </section>
 
@@ -5384,6 +5490,8 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
     const summary = doc.createElement("summary");
     summary.textContent = "목차";
     details.append(summary);
+    const official = report.dataset.dsOutline === "official";
+    let chapterNo = 0, attachNo = 0;
     const links = chapters.map((heading, index) => {
       if (!heading.id) {
         let id = "ds-chapter-" + (index + 1);
@@ -5405,7 +5513,9 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
         }
       }
       if (heading !== overview) {
-        number.textContent = String(index + (dashboard && overview ? 0 : 1)).padStart(2, "0") + " ";
+        if (official) {
+          number.textContent = heading.closest("[data-ds-attach]") ? "붙임" + ++attachNo + " " : (["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ", "Ⅹ", "Ⅺ", "Ⅻ"][chapterNo++] || chapterNo) + ". ";
+        } else number.textContent = String(index + (dashboard && overview ? 0 : 1)).padStart(2, "0") + " ";
         link.append(number);
       }
       link.append(heading.dataset.toc || heading.textContent);
@@ -5745,7 +5855,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 })();
 </script>
 <script type="text/plain" id="src-core-rules" data-lang="md">
-# Lex6 디자인 스킬 — AI 도구용 규칙 (v2.8)
+# Lex6 디자인 스킬 — AI 도구용 규칙 (v2.9)
 
 화면이 있는 개발(웹페이지, 랜딩, 대시보드, 업무 도구, 모바일 앱, HTML 시안)과 책자형 문서·카드뉴스(HTML)를 만들 때 이 규칙을 따른다.
 이 내용은 ChatGPT·Claude 프로젝트 지침, AGENTS.md, Cursor 규칙, Copilot 지침에 그대로 붙여 쓴다.
@@ -5758,7 +5868,7 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 
 ## 디자인 고르기
 - 디자인마다 정해진 용도는 없다. 고른 디자인을 어떤 화면에나 쓴다.
-- **새로 만들기 전에 먼저 묻는다**: 결 · 공 · 동 · 브루 · 심 · 단 · **적용 안 함** 중 무엇으로 할지. 읽는 문서면 구분 기호(숫자 / 공문서 □○- / 없음)도 함께 묻는다. 결을 기본값으로 삼지 않는다. 이미 디자인을 말했거나 기존 화면을 고치는 중이면 묻지 않는다. "알아서"라고 하면 내용에 맞게 골라 한 줄로 알린다.
+- **새로 만들기 전에 먼저 묻는다**: 결 · 공 · 동 · 브루 · 심 · 단 · **적용 안 함** 중 무엇으로 할지. 읽는 문서면 구분 기호(공문서형 Ⅰ. 1 ○ - / 숫자형 01 1.1 / 없음)도 함께 묻는다. 결을 기본값으로 삼지 않는다. 이미 디자인을 말했거나 기존 화면을 고치는 중이면 묻지 않는다. "알아서"라고 하면 내용에 맞게 골라 한 줄로 알린다.
 - "적용 안 함"이면 이 규칙의 토큰·부품·서명을 모두 쓰지 않는다. 그 작업에만 해당한다.
 - **결(기본)**: 차분하고 단정한 느낌. 흰 바탕과 쿨 그레이 위에 경기 혁신 하늘(#0084bb) 하나만 강조한다. 주요 버튼 바탕도 원색 `--accent-strong`(#0084bb, 글자 굵게)이고, 링크 같은 작은 강조 글자만 `--text-accent`(#0077a8).
 - **공**: 힘 있고 선명한 느낌. 버튼·카드·모서리·그림자는 결과 같은 틀이고 색과 색 배치만 다르다: 주요 버튼·선택·진행은 로열 블루→바이올렛 그라데이션, 남색 표 머리, 하늘→연보라 히어로, 밝은 사이드바. 알약 버튼·동그란 아이콘을 쓰지 않는다.
@@ -5810,16 +5920,65 @@ html[data-style="dan"] :is(.sw i, .radii i, .scale i) { box-shadow: var(--dan-ri
 
 ## 구분 기호 (번호·글머리)
 
-읽는 문서는 제목과 목록의 위계를 기호로 보여 준다. 본문을 감싸는 요소에 `data-ds-outline`을 붙이면 components.css가 자동으로 넣는다. 기호를 글자로 직접 쓰지 않는다(이중으로 나온다).
+읽는 문서는 제목과 목록의 위계를 기호로 보여 준다. 본문을 감싸는 요소에 `data-ds-outline`을 붙이면 components.css가 자동으로 넣는다. 기호를 글자로 직접 쓰지 않는다(이중으로 나온다). **기본은 공문서형 `official`이다.**
 
-| 값 | h2 | h3 | h4 | 목록 1단계 → 2단계 | 표 제목 |
-|---|---|---|---|---|---|
-| `data-ds-outline="number"` | 01 | 1.1 | ◆ | ○ → - | 표 1 |
-| `data-ds-outline="official"` | □ | ○ | - | - → · | 표 1 |
+### 공문서형 `data-ds-outline="official"`
 
-- `data-ds-report` 문서는 숫자 기호가 이미 켜져 있으므로 `data-ds-outline`을 함께 쓰지 않는다. 공문서 기호가 필요하면 `data-ds-report` 대신 `data-ds-outline="official"`을 쓴다.
+도청 추진계획 보고서의 체계를 따른다. 위에서 아래로 내려가며, 단계를 건너뛰지 않는다.
+
+| 단계 | 기호 | 쓰는 곳 | HTML |
+|---|---|---|---|
+| 1 장 | Ⅰ. Ⅱ. Ⅲ. | 추진배경, 추진방향, 세부계획, 일정, 예산, 기대효과 | `h2` |
+| (과제) | 색 채운 네모 숫자 | 세부계획 장에서 과제가 여럿일 때만. 장 안에서 이어 센다 | `h3 data-ds-mark="task"` |
+| 2 절 | 네모 숫자 1 2 3 | 장(과제) 안의 절이 둘 이상일 때. 장이나 과제가 바뀌면 1부터 | `h3` |
+| 2 절 | □ | 절이 하나뿐인 장, 그리고 붙임 문서의 모든 절 | `h3 data-ds-mark="square"` |
+| 3 항목 | ○ | 현황·문제점·효과처럼 **설명하는** 항목 | `ul > li` |
+| 3 항목 | ① ② ③ | 추진할 일처럼 **차례나 개수가 있는** 세부과제. 절마다 1부터 | `h4` |
+| 4 내용 | - | ○·①의 내용 | ○ 아래 `ul`, 또는 `h4` 바로 다음 `ul` |
+| 5 상세 | · | -의 상세 | 한 단계 더 안쪽 `ul` |
+
+- 같은 절 안에서 ○와 ①을 형제로 섞지 않는다. 설명이면 ○, 실행 과제면 ①로 통일한다. ①을 더 풀어 쓸 때만 그 아래에 ○를 둘 수 있다.
+- 절이 하나뿐인 짧은 장은 □도 생략하고 바로 ○로 시작해도 된다.
+- ○와 -의 첫머리에는 괄호 핵심어를 붙이면 좋다: "(채용일정) 공고 → 선발 → 개발착수". 같은 묶음 안에서는 모두 붙이거나 모두 뺀다.
+- 4단계의 - 가 하나뿐이면 가능한 한 윗줄에 합친다.
+
+보조 기호:
+
+| 기호 | 쓰는 곳 | HTML |
+|---|---|---|
+| ※ | 근거·예외·출처 같은 덧붙임. 본문보다 작게. 짧으면 같은 줄 끝에 직접 쓴다 | `p.ds-note` |
+| * | 표나 특정 낱말에 딸린 설명 | `p.ds-star` |
+| ⇒ | 문제점 뒤의 개선방향·결론. 한 항목에 하나 | `p.ds-result` |
+| ☞ | 과제 머리의 목표·연차별 단계 요약 | `p.ds-goal` |
+| → | 절차·연차의 흐름 | 글자로 쓴다 |
+| ❶ ❷ ❸ | 도식·표·문장 안에서 나란히 드는 것 | `ol`, 문장 안에서는 글자로 |
+| 《 》 | 표·도식 제목. 가운데 정렬, "표 1" 번호는 붙이지 않는다 | `caption` |
+| (단위 : 억원) | 표 오른쪽 위 | `p.ds-unit` |
+| 「 」 | 사업·법령·조직의 고유 이름 | 글자로 쓴다 |
+| 1) 2) | 용어 풀이 각주. 문서 전체에서 이어 센다 | `sup`과 각주 목록 |
+| 붙임1 | 본문 뒤 붙임 문서. 장 번호를 잇지 않는다 | `section[data-ds-attach] > h2` |
+
+```html
+<main data-ds-outline="official" data-ds-document>
+  <section><h2>추진배경</h2>
+    <h3>대내외 여건</h3>
+    <ul><li>(도정여건) 일하는 방식 전환 필요
+      <ul><li>업무 전반으로 확산 미흡 <ul><li>부서별 활용 편차</li></ul></li></ul></li></ul>
+    <p class="ds-result">현업부서와 함께 개발하는 체계 도입</p>
+    <h3>추진과제</h3>
+    <h4>신속개발체계 도입</h4><ul><li>(개발주기) 분석 → 개발 → 실증</li></ul>
+  </section>
+  <section data-ds-attach><h2>채용 계획</h2><h3 data-ds-mark="square">채용 개요</h3></section>
+</main>
+```
+
+### 숫자형 `data-ds-outline="number"`
+
+`h2` 01 · `h3` 1.1 · `h4` ◆ · 목록 ○ → - · 표 제목 "표 1". 대외용 설명자료나 교재에서 고른다.
+
+- `data-ds-report` 문서는 숫자형이 이미 켜져 있다. 공문서형으로 하려면 같은 요소에 `data-ds-outline="official"`을 함께 붙인다(목차 번호도 Ⅰ.로 바뀐다). `"number"`는 함께 쓰지 않는다.
 - 카드·대화상자 안의 제목에는 붙지 않는다. 빼고 싶은 제목·목록·표에는 `data-ds-nomark`를 붙인다.
-- 업무 도구·대시보드·앱 화면·랜딩에는 쓰지 않는다. 아래 금지의 "의미 없는 01/02/03 번호" 금지는 이런 화면과 장식용 번호를 말하며, 읽는 문서의 장·절 번호는 해당하지 않는다.
+- 업무 도구·대시보드·앱 화면·랜딩에는 쓰지 않는다. "의미 없는 01/02/03 번호" 금지는 이런 화면과 장식용 번호를 말하며, 읽는 문서의 장·절 번호는 해당하지 않는다.
 
 ## 표 정렬과 문서 모션
 
@@ -5840,7 +5999,7 @@ name: lex6-design-skill
 description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 맞춘 개인 디자인 표준(웹·앱 공통). 디자인 여섯 가지 결(기본, 차분·단정)·공(힘 있고 선명)·동(둥글고 친근)·브루(노랑 팝 메뉴판, 눈에 띄게)·심(격식·믿음직)·단(깔끔·귀여움)을 같은 부품으로 제공하고, 용도와 관계없이 골라 쓴다. 화면이 있는 모든 개발(웹페이지, 랜딩, 대시보드, 관리자·업무 도구, Streamlit, React/Next, 모바일 앱, HTML 시안)과 책자형 문서·카드뉴스(HTML)에서 UI를 만들거나 고칠 때 먼저 읽는다. 새로 만들 때는 여섯 디자인 중 무엇을 쓸지, 또는 적용하지 않을지를 사용자에게 먼저 묻고 고른 대로 만든다. 토큰·컴포넌트·레이아웃 규칙과 의무 서명 워드마크 포함. 트리거 — "화면 만들어", "UI", "웹페이지", "랜딩", "대시보드", "앱 화면", "디자인 적용", "시안", "프론트엔드", "스타일", "디자인 표준", "Lex6 디자인", "결 디자인", "공 디자인", "동 디자인", "브루 디자인", "심 디자인", "단 디자인", "카드뉴스", "책자", "공공기관", "지자체". 발표 덱·영상은 대상이 아니다(deck-forge·hyperframes 소관).
 ---
 
-# Lex6 디자인 스킬 v2.8
+# Lex6 디자인 스킬 v2.9
 
 > 정본 파일: [tokens.css](tokens.css) · [components.css](components.css) · [components.js](components.js) · 시안: [preview.html](preview.html)
 > 제정 2026-11-21. 근거 분석은 [references/sources.md](references/sources.md).
@@ -5857,12 +6016,12 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 - "적용 안 함"은 언제나 선택지에 넣는다.
 
 **질문 2 · 제목 앞 구분 기호를 어떻게 할까요?** (보고서·설명자료·교재처럼 읽는 문서일 때만 함께 묻는다)
-- 숫자(01 · 1.1 · ◆) / 공문서 기호(□ · ○ · -) / 없음
+- 공문서형(Ⅰ. · 네모 1 · ○/① · - · ·) / 숫자형(01 · 1.1 · ◆) / 없음. 공문서형을 첫 번째에 놓는다.
 
 **묻지 않는 경우**
 - 사용자가 이번 요청에서 디자인 이름을 말했거나 "디자인 스킬 빼고"라고 했다 → 그대로 따른다.
 - 이미 만든 화면을 고친다 → 그 화면의 디자인을 유지한다.
-- "알아서 해 줘"라고 했거나 답할 사람이 없는 예약 작업이다 → 내용에 맞는 디자인을 골라 무엇을 골랐는지 한 줄로 알린다. 문서면 숫자 기호를 쓴다.
+- "알아서 해 줘"라고 했거나 답할 사람이 없는 예약 작업이다 → 내용에 맞는 디자인을 골라 무엇을 골랐는지 한 줄로 알린다. 문서면 공문서형 기호를 쓴다.
 
 **"적용 안 함"을 고르면** 이 스킬의 토큰·부품·규칙·서명을 모두 쓰지 않는다. 그 작업에서는 3절부터의 규칙도 적용하지 않고, 내용에 맞는 디자인을 새로 정한다. 이 선택은 그 작업에만 해당하며, 다음 새 작업에서는 다시 묻는다.
 
@@ -6021,16 +6180,65 @@ description: Lex6 디자인 스킬 — 지자체·공공기관 업무 화면에 
 
 ## 구분 기호 (번호·글머리)
 
-읽는 문서는 제목과 목록의 위계를 기호로 보여 준다. 본문을 감싸는 요소에 `data-ds-outline`을 붙이면 components.css가 자동으로 넣는다. 기호를 글자로 직접 쓰지 않는다(이중으로 나온다).
+읽는 문서는 제목과 목록의 위계를 기호로 보여 준다. 본문을 감싸는 요소에 `data-ds-outline`을 붙이면 components.css가 자동으로 넣는다. 기호를 글자로 직접 쓰지 않는다(이중으로 나온다). **기본은 공문서형 `official`이다.**
 
-| 값 | h2 | h3 | h4 | 목록 1단계 → 2단계 | 표 제목 |
-|---|---|---|---|---|---|
-| `data-ds-outline="number"` | 01 | 1.1 | ◆ | ○ → - | 표 1 |
-| `data-ds-outline="official"` | □ | ○ | - | - → · | 표 1 |
+### 공문서형 `data-ds-outline="official"`
 
-- `data-ds-report` 문서는 숫자 기호가 이미 켜져 있으므로 `data-ds-outline`을 함께 쓰지 않는다. 공문서 기호가 필요하면 `data-ds-report` 대신 `data-ds-outline="official"`을 쓴다.
+도청 추진계획 보고서의 체계를 따른다. 위에서 아래로 내려가며, 단계를 건너뛰지 않는다.
+
+| 단계 | 기호 | 쓰는 곳 | HTML |
+|---|---|---|---|
+| 1 장 | Ⅰ. Ⅱ. Ⅲ. | 추진배경, 추진방향, 세부계획, 일정, 예산, 기대효과 | `h2` |
+| (과제) | 색 채운 네모 숫자 | 세부계획 장에서 과제가 여럿일 때만. 장 안에서 이어 센다 | `h3 data-ds-mark="task"` |
+| 2 절 | 네모 숫자 1 2 3 | 장(과제) 안의 절이 둘 이상일 때. 장이나 과제가 바뀌면 1부터 | `h3` |
+| 2 절 | □ | 절이 하나뿐인 장, 그리고 붙임 문서의 모든 절 | `h3 data-ds-mark="square"` |
+| 3 항목 | ○ | 현황·문제점·효과처럼 **설명하는** 항목 | `ul > li` |
+| 3 항목 | ① ② ③ | 추진할 일처럼 **차례나 개수가 있는** 세부과제. 절마다 1부터 | `h4` |
+| 4 내용 | - | ○·①의 내용 | ○ 아래 `ul`, 또는 `h4` 바로 다음 `ul` |
+| 5 상세 | · | -의 상세 | 한 단계 더 안쪽 `ul` |
+
+- 같은 절 안에서 ○와 ①을 형제로 섞지 않는다. 설명이면 ○, 실행 과제면 ①로 통일한다. ①을 더 풀어 쓸 때만 그 아래에 ○를 둘 수 있다.
+- 절이 하나뿐인 짧은 장은 □도 생략하고 바로 ○로 시작해도 된다.
+- ○와 -의 첫머리에는 괄호 핵심어를 붙이면 좋다: "(채용일정) 공고 → 선발 → 개발착수". 같은 묶음 안에서는 모두 붙이거나 모두 뺀다.
+- 4단계의 - 가 하나뿐이면 가능한 한 윗줄에 합친다.
+
+보조 기호:
+
+| 기호 | 쓰는 곳 | HTML |
+|---|---|---|
+| ※ | 근거·예외·출처 같은 덧붙임. 본문보다 작게. 짧으면 같은 줄 끝에 직접 쓴다 | `p.ds-note` |
+| * | 표나 특정 낱말에 딸린 설명 | `p.ds-star` |
+| ⇒ | 문제점 뒤의 개선방향·결론. 한 항목에 하나 | `p.ds-result` |
+| ☞ | 과제 머리의 목표·연차별 단계 요약 | `p.ds-goal` |
+| → | 절차·연차의 흐름 | 글자로 쓴다 |
+| ❶ ❷ ❸ | 도식·표·문장 안에서 나란히 드는 것 | `ol`, 문장 안에서는 글자로 |
+| 《 》 | 표·도식 제목. 가운데 정렬, "표 1" 번호는 붙이지 않는다 | `caption` |
+| (단위 : 억원) | 표 오른쪽 위 | `p.ds-unit` |
+| 「 」 | 사업·법령·조직의 고유 이름 | 글자로 쓴다 |
+| 1) 2) | 용어 풀이 각주. 문서 전체에서 이어 센다 | `sup`과 각주 목록 |
+| 붙임1 | 본문 뒤 붙임 문서. 장 번호를 잇지 않는다 | `section[data-ds-attach] > h2` |
+
+```html
+<main data-ds-outline="official" data-ds-document>
+  <section><h2>추진배경</h2>
+    <h3>대내외 여건</h3>
+    <ul><li>(도정여건) 일하는 방식 전환 필요
+      <ul><li>업무 전반으로 확산 미흡 <ul><li>부서별 활용 편차</li></ul></li></ul></li></ul>
+    <p class="ds-result">현업부서와 함께 개발하는 체계 도입</p>
+    <h3>추진과제</h3>
+    <h4>신속개발체계 도입</h4><ul><li>(개발주기) 분석 → 개발 → 실증</li></ul>
+  </section>
+  <section data-ds-attach><h2>채용 계획</h2><h3 data-ds-mark="square">채용 개요</h3></section>
+</main>
+```
+
+### 숫자형 `data-ds-outline="number"`
+
+`h2` 01 · `h3` 1.1 · `h4` ◆ · 목록 ○ → - · 표 제목 "표 1". 대외용 설명자료나 교재에서 고른다.
+
+- `data-ds-report` 문서는 숫자형이 이미 켜져 있다. 공문서형으로 하려면 같은 요소에 `data-ds-outline="official"`을 함께 붙인다(목차 번호도 Ⅰ.로 바뀐다). `"number"`는 함께 쓰지 않는다.
 - 카드·대화상자 안의 제목에는 붙지 않는다. 빼고 싶은 제목·목록·표에는 `data-ds-nomark`를 붙인다.
-- 업무 도구·대시보드·앱 화면·랜딩에는 쓰지 않는다. 7절의 "의미 없는 01/02/03 번호" 금지는 이런 화면과 장식용 번호를 말하며, 읽는 문서의 장·절 번호는 해당하지 않는다.
+- 업무 도구·대시보드·앱 화면·랜딩에는 쓰지 않는다. "의미 없는 01/02/03 번호" 금지는 이런 화면과 장식용 번호를 말하며, 읽는 문서의 장·절 번호는 해당하지 않는다.
 
 ## 표 정렬과 문서 모션
 
@@ -6130,6 +6338,7 @@ T=~/.claude/skills/lex6-design-skill/tools
 
 ## 10. 변경 이력
 
+- v2.9 (2026-12-31) 공문서형 구분 기호를 도청 추진계획 보고서 체계(Ⅰ. → 네모 숫자·□ → ○·① → - → ·)로 다시 만들고 기본으로 삼았다. ※·⇒·☞·《》·붙임 표시와 보고서 목차 번호도 맞췄다.
 - v2.8 (2026-12-31) 만들기 전에 디자인을 묻는다("적용 안 함" 포함). 결로 자동 결정하던 규칙을 뺐다. 보고서가 아닌 문서에도 쓰는 구분 기호 `data-ds-outline`(숫자·공문서)을 더했다.
 - v2.7 (2026-12-28) 탐색형 보고서의 화면과 인쇄 방식을 분리했다. 아이콘 목차, 읽은 위치, 키보드로 전환하는 비교 패널과 인쇄용 전체 비교를 추가했다.
 
