@@ -687,25 +687,64 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
 }
 
 /* Reading documents that are not full reports: heading, list and table marks (v2.8). */
-[data-ds-outline]:not([data-ds-report]) { counter-reset: ds-ch ds-sub ds-tb; }
-[data-ds-outline]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-ch; counter-set: ds-sub 0; }
-[data-ds-outline]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-sub; }
-[data-ds-outline]:not([data-ds-report]) :is(h2, h3, h4):not([data-ds-nomark], .card *, dialog *)::before {
+[data-ds-outline="number"]:not([data-ds-report]) { counter-reset: ds-ch ds-sub ds-tb; }
+[data-ds-outline="number"]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-ch; counter-set: ds-sub 0; }
+[data-ds-outline="number"]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-sub; }
+[data-ds-outline="number"]:not([data-ds-report]) :is(h2, h3, h4):not([data-ds-nomark], .card *, dialog *)::before {
   margin-right: .45em; color: var(--text-accent); font-variant-numeric: tabular-nums;
 }
 [data-ds-outline="number"]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-ch, decimal-leading-zero); }
 [data-ds-outline="number"]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-ch) "." counter(ds-sub); }
 [data-ds-outline="number"]:not([data-ds-report]) h4:not([data-ds-nomark], .card *, dialog *)::before { content: "◆"; font-size: .8em; }
-[data-ds-outline="official"]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *)::before { content: "□"; }
-[data-ds-outline="official"]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *)::before { content: "○"; }
-[data-ds-outline="official"]:not([data-ds-report]) h4:not([data-ds-nomark], .card *, dialog *)::before { content: "-"; }
 [data-ds-outline] ul:not([class], [data-ds-nomark], nav *) { list-style: "○  "; padding-left: 1.6em; }
 [data-ds-outline] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) { list-style: "-  "; }
-[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) { list-style: "-  "; }
-[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) { list-style: "·  "; }
 [data-ds-outline] :is(ul, ol):not([class], nav *) > li::marker { color: var(--text-accent); font-weight: 700; }
-[data-ds-outline]:not([data-ds-report]) table:not([data-ds-nomark]) > caption { counter-increment: ds-tb; font-weight: 700; padding: 0 0 .6em; }
-[data-ds-outline]:not([data-ds-report]) table:not([data-ds-nomark]) > caption::before { content: "표 " counter(ds-tb) "  "; color: var(--text-accent); }
+[data-ds-outline="number"]:not([data-ds-report]) table:not([data-ds-nomark]) > caption { counter-increment: ds-tb; font-weight: 700; padding: 0 0 .6em; }
+[data-ds-outline="number"]:not([data-ds-report]) table:not([data-ds-nomark]) > caption::before { content: "표 " counter(ds-tb) "  "; color: var(--text-accent); }
+
+/* Official documents: Ⅰ. > [1] or □ > ○ or ① > - > ·  (v2.9). Also works on data-ds-report. */
+@counter-style ds-roman { system: fixed; symbols: "Ⅰ" "Ⅱ" "Ⅲ" "Ⅳ" "Ⅴ" "Ⅵ" "Ⅶ" "Ⅷ" "Ⅸ" "Ⅹ" "Ⅺ" "Ⅻ"; suffix: ". "; }
+@counter-style ds-circled { system: fixed; symbols: "①" "②" "③" "④" "⑤" "⑥" "⑦" "⑧" "⑨" "⑩" "⑪" "⑫" "⑬" "⑭" "⑮" "⑯" "⑰" "⑱" "⑲" "⑳"; suffix: " "; }
+@counter-style ds-filled { system: fixed; symbols: "❶" "❷" "❸" "❹" "❺" "❻" "❼" "❽" "❾" "❿"; suffix: " "; }
+[data-ds-outline="official"][data-ds-outline] { counter-reset: ds-ch ds-at ds-task ds-sub ds-item chapter figure-table; }
+[data-ds-outline="official"][data-ds-outline] h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-ch; counter-set: ds-task 0 ds-sub 0 ds-item 0; }
+[data-ds-outline="official"][data-ds-outline] [data-ds-attach] h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-at; }
+[data-ds-outline="official"][data-ds-outline] h3:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-sub; counter-set: ds-item 0; }
+[data-ds-outline="official"][data-ds-outline] h3[data-ds-mark="task"]:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-task; counter-set: ds-sub 0 ds-item 0; }
+[data-ds-outline="official"][data-ds-outline] h3[data-ds-mark="square"]:not([data-ds-nomark], .card *, dialog *) { counter-increment: none; }
+[data-ds-outline="official"][data-ds-outline] h4:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-item; }
+[data-ds-outline="official"][data-ds-outline] :is(h2, h3, h4):not([data-ds-nomark], .card *, dialog *)::before {
+  margin-right: .4em; padding: 0; border: 0; background: none; color: inherit; font-size: 1em;
+}
+[data-ds-outline="official"][data-ds-outline] h2:not([data-ds-nomark], .card *, dialog *) { color: var(--text-accent); border-bottom: 2px solid currentColor; padding-bottom: .3em; }
+[data-ds-outline="official"][data-ds-outline] h2:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-ch, ds-roman) "."; }
+[data-ds-outline="official"][data-ds-outline] h3:not([data-ds-nomark], .card *, dialog *)::before,
+[data-ds-outline="official"][data-ds-outline] [data-ds-attach] h2:not([data-ds-nomark], .card *, dialog *)::before {
+  content: counter(ds-sub); display: inline-block; min-width: 1.45em; padding: 0 .2em; box-sizing: border-box;
+  border: 1.5px solid currentColor; font-size: .82em; line-height: 1.4; text-align: center;
+}
+[data-ds-outline="official"][data-ds-outline] [data-ds-attach] h2:not([data-ds-nomark], .card *, dialog *)::before { content: "붙임" counter(ds-at); padding-inline: .5em; }
+[data-ds-outline="official"][data-ds-outline] h3[data-ds-mark="task"]:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-task); background: var(--accent-strong); border-color: var(--accent-strong); color: var(--text-on-accent); }
+[data-ds-outline="official"][data-ds-outline] h3[data-ds-mark="square"]:not([data-ds-nomark], .card *, dialog *)::before { content: "□"; min-width: 0; padding: 0; border: 0; font-size: 1em; }
+[data-ds-outline="official"][data-ds-outline] h4:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-item, ds-circled); }
+[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) { list-style: "○  "; }
+[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]),
+[data-ds-outline="official"] h4 + ul:not([class], [data-ds-nomark], nav *) { list-style: "-  "; }
+[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) ul:not([class], [data-ds-nomark]),
+[data-ds-outline="official"] h4 + ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) { list-style: "·  "; }
+[data-ds-outline="official"] ol:not([class], [data-ds-nomark], nav *) { list-style: ds-filled; padding-left: 1.8em; }
+[data-ds-outline="official"] :is(ul, ol):not([class], nav *) > li::marker { color: inherit; font-weight: inherit; }
+[data-ds-outline="official"] table:not([data-ds-nomark]) > caption::before { content: "《"; color: inherit; }
+[data-ds-outline="official"] table:not([data-ds-nomark]) > caption::after { content: "》"; }
+[data-ds-outline] :is(.ds-note, .ds-star, .ds-result, .ds-goal) { margin: .3em 0 .6em; padding-left: 1.5em; text-indent: -1.5em; margin-left: 1.6em; }
+[data-ds-outline] :is(.ds-note, .ds-star) { font-size: var(--fs-hint); color: var(--text-2); }
+[data-ds-outline] :is(.ds-result, .ds-goal) { font-weight: 700; }
+[data-ds-outline] :is(.ds-note, .ds-star, .ds-result, .ds-goal)::before { display: inline-block; width: 1.5em; text-indent: 0; }
+[data-ds-outline] .ds-note::before { content: "※"; }
+[data-ds-outline] .ds-star::before { content: "*"; }
+[data-ds-outline] .ds-result::before { content: "⇒"; }
+[data-ds-outline] .ds-goal::before { content: "☞"; }
+[data-ds-outline] .ds-unit { margin: 0 0 .3em; text-align: right; font-size: var(--fs-hint); color: var(--text-2); }
 
 /* Long reports opt in. Ordinary screens and data grids keep their existing layout. */
 [data-ds-report] {

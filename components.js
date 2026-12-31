@@ -846,6 +846,8 @@
     const summary = doc.createElement("summary");
     summary.textContent = "목차";
     details.append(summary);
+    const official = report.dataset.dsOutline === "official";
+    let chapterNo = 0, attachNo = 0;
     const links = chapters.map((heading, index) => {
       if (!heading.id) {
         let id = "ds-chapter-" + (index + 1);
@@ -867,7 +869,9 @@
         }
       }
       if (heading !== overview) {
-        number.textContent = String(index + (dashboard && overview ? 0 : 1)).padStart(2, "0") + " ";
+        if (official) {
+          number.textContent = heading.closest("[data-ds-attach]") ? "붙임" + ++attachNo + " " : (["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ", "Ⅹ", "Ⅺ", "Ⅻ"][chapterNo++] || chapterNo) + ". ";
+        } else number.textContent = String(index + (dashboard && overview ? 0 : 1)).padStart(2, "0") + " ";
         link.append(number);
       }
       link.append(heading.dataset.toc || heading.textContent);
