@@ -686,6 +686,27 @@ details.accordion .body { padding: 0 0 16px; font-size: var(--ctl-fs); color: va
   .ds-static-lines { display: inline-block; max-width: 100%; text-align: left; vertical-align: middle; }
 }
 
+/* Reading documents that are not full reports: heading, list and table marks (v2.8). */
+[data-ds-outline]:not([data-ds-report]) { counter-reset: ds-ch ds-sub ds-tb; }
+[data-ds-outline]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-ch; counter-set: ds-sub 0; }
+[data-ds-outline]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *) { counter-increment: ds-sub; }
+[data-ds-outline]:not([data-ds-report]) :is(h2, h3, h4):not([data-ds-nomark], .card *, dialog *)::before {
+  margin-right: .45em; color: var(--text-accent); font-variant-numeric: tabular-nums;
+}
+[data-ds-outline="number"]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-ch, decimal-leading-zero); }
+[data-ds-outline="number"]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *)::before { content: counter(ds-ch) "." counter(ds-sub); }
+[data-ds-outline="number"]:not([data-ds-report]) h4:not([data-ds-nomark], .card *, dialog *)::before { content: "◆"; font-size: .8em; }
+[data-ds-outline="official"]:not([data-ds-report]) h2:not([data-ds-nomark], .card *, dialog *)::before { content: "□"; }
+[data-ds-outline="official"]:not([data-ds-report]) h3:not([data-ds-nomark], .card *, dialog *)::before { content: "○"; }
+[data-ds-outline="official"]:not([data-ds-report]) h4:not([data-ds-nomark], .card *, dialog *)::before { content: "-"; }
+[data-ds-outline] ul:not([class], [data-ds-nomark], nav *) { list-style: "○  "; padding-left: 1.6em; }
+[data-ds-outline] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) { list-style: "-  "; }
+[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) { list-style: "-  "; }
+[data-ds-outline="official"] ul:not([class], [data-ds-nomark], nav *) ul:not([class], [data-ds-nomark]) { list-style: "·  "; }
+[data-ds-outline] :is(ul, ol):not([class], nav *) > li::marker { color: var(--text-accent); font-weight: 700; }
+[data-ds-outline]:not([data-ds-report]) table:not([data-ds-nomark]) > caption { counter-increment: ds-tb; font-weight: 700; padding: 0 0 .6em; }
+[data-ds-outline]:not([data-ds-report]) table:not([data-ds-nomark]) > caption::before { content: "표 " counter(ds-tb) "  "; color: var(--text-accent); }
+
 /* Long reports opt in. Ordinary screens and data grids keep their existing layout. */
 [data-ds-report] {
   --report-border: var(--dan-bw, 1px) solid var(--line-strong);
